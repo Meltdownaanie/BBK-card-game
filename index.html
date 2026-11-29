@@ -600,7 +600,9 @@ function configureEndgameBlocks(){
 }
 function playedCards(p){return S.slots[p].filter(Boolean).length}
 function isShortened(){return S.endgameBlocked.length>0||S.blocked.some(v=>v!==null)||S.slots.some(slots=>slots.some(c=>!c))}
-function roundWinner(wins,outcomes){if(isShortened())return wins[0]===wins[1]?-1:(wins[0]>wins[1]?0:1);if(wins[0]>=2)return 0;if(wins[1]>=2)return 1;if(wins[0]===1&&wins[1]===1&&outcomes){const d=[0,1].map(p=>outcomes.filter(o=>o.w===p).reduce((t,o)=>t+o.dmg,0));return d[0]===d[1]?-1:d[0]>d[1]?0:1}return -1}
+function roundWinner(wins,outcomes){const byDmg=()=>{if(!outcomes)return -1;const d=[0,1].map(p=>outcomes.filter(o=>o.w===p).reduce((t,o)=>t+o.dmg,0));return d[0]===d[1]?-1:d[0]>d[1]?0:1};
+ /* locked / empty slots: more slots won wins; same number of slots won: more damage dealt wins */
+ if(isShortened())return wins[0]===wins[1]?byDmg():(wins[0]>wins[1]?0:1);if(wins[0]>=2)return 0;if(wins[1]>=2)return 1;if(wins[0]===1&&wins[1]===1&&outcomes){const d=[0,1].map(p=>outcomes.filter(o=>o.w===p).reduce((t,o)=>t+o.dmg,0));return d[0]===d[1]?-1:d[0]>d[1]?0:1}return -1}
 function isTriple(p,n){return S.slots[p].every(c=>c&&c.n===n)}
 function blockText(){const labels=[];if(S.endgameBlocked.length)labels.push(`FINAL ROUND: Both players have locked slots ${S.endgameBlocked.map(i=>i+1).join(', ')}`);for(let p=0;p<2;p++)if(S.blocked[p]!==null&&!S.endgameBlocked.includes(S.blocked[p]))labels.push(`${p===0?'YOU':'AI'} has slot ${S.blocked[p]+1} locked`);return labels.join(' · ')}
 function hpAlertClass(hp){if(hp<=5)return 'hp-c5';if(hp<=10)return 'hp-c10';if(hp<=15)return 'hp-c15';if(hp<=25)return 'hp-c25';if(hp<=50)return 'hp-c50';if(hp<=70)return 'hp-c70';return 'hp-c100'}
@@ -745,7 +747,7 @@ async function endReveal(wins,outcomes){
   if(fullSweep){const loser=wins[0]===3?1:0,before=S.hp[loser];S.hp[loser]-=5;renderHud();animateHpHit(loser,5,before);msg('⚡ PERFECT SWEEP — +5 BONUS DAMAGE!');await sleep(reducedMotion()?100:650);}
   recordRound(wins,outcomes,winner,fullSweep);
   // Secret victory combo wins the match; risky combo doubles round damage and grants an extra draw.
-  const packWinner=[0,1].find(p=>winner===p&&isTriple(p,7));
+  const packWinner=S.hp[0]<=0&&S.hp[1]<=0?undefined:[0,1].find(p=>winner===p&&isTriple(p,7));   // 777 only for the round winner; both at 0 HP is a draw
   const kiantsLoser=undefined;   // KIANTS GILLER (999) has been removed from the game
   if(packWinner!==undefined){
     countCombo(packWinner,'777');S.stats.finish='777';
