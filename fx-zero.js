@@ -45,7 +45,9 @@ const css=`
 @keyframes zfxBlinkTxt{50%{opacity:0}}
 /* locked slot: pixel red slot with two pixel chains corner to corner, no text */
 .slot.is-blocked{background:url('${SLASH}') center/100% 100% no-repeat,url('${BACK}') center/100% 100% no-repeat,url('${BG}') center/100% 100% no-repeat!important;
- image-rendering:pixelated;border-style:solid!important;border-color:#ff4d4d!important;box-shadow:inset 0 0 0 2px #0c0614!important}
+ image-rendering:pixelated;border-style:solid!important;border-color:#ff4d4d!important;box-shadow:none!important}
+/* the same red frame while a lock / unlock animation runs, so the slot looks identical before and after */
+.slot.zfx-frame{border-style:solid!important;border-color:#ff4d4d!important;box-shadow:none!important}
 .slot.is-blocked{overflow:hidden}
 .slot.is-blocked:before,.slot.is-blocked:after{content:none!important;display:none!important}
 .zfx-bd{position:absolute;z-index:3;pointer-events:none;background:#c40a18;box-shadow:1px 0 0 #120810,-1px 0 0 #120810,0 1px 0 #120810,inset 1px 1px 0 #ff5a4e;transform-origin:top center}
@@ -84,9 +86,9 @@ window.zeroLockFX=async function(winner,target,slot,mine){
  const tr=innerRect(tSlot),W=tr.width,H=tr.height,cx=tr.left+W/2,cy=tr.top+H/2,px=Math.max(2,Math.round(W/32)),gx=W/GW,gy=H/GH;
  const box=slotBox(tSlot);
  const bg=spr(box,BG),back=spr(box,BACK),slash=spr(box,SLASH),hot=spr(box,HOT),stubs=spr(box,DRIPS);
- const cleanup=()=>{srcSlots.forEach(s=>s.classList.remove('zfx-glow'));layer.remove();box.remove()};
+ const cleanup=()=>{srcSlots.forEach(s=>s.classList.remove('zfx-glow'));layer.remove();box.remove();tSlot.classList.remove('zfx-frame')};
  try{
-  if(reduced()){[bg,slash,back,stubs].forEach(s=>s.style.opacity=1);await wait(700);await notice(slot,mine);return}
+  if(reduced()){[bg,slash,back,stubs].forEach(s=>s.style.opacity=1);tSlot.classList.add('zfx-frame');await wait(700);await notice(slot,mine);return}
   // 1. the three 0 cards blink, their 0s pop up in the card's suit colour
   srcSlots.forEach(s=>s.classList.add('zfx-glow'));
   await wait(480);
@@ -111,7 +113,7 @@ window.zeroLockFX=async function(winner,target,slot,mine){
   hot.style.opacity=1;
   hot.animate([{clipPath:'inset(20% 20% 20% 20%)',opacity:0},{clipPath:'inset(0 0 0 0)',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
   zeros.forEach(z=>z.animate([{opacity:1,transform:getComputedStyle(z).transform},{opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'}));
-  bg.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out',fill:'forwards'});
+  bg.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out',fill:'forwards'});tSlot.classList.add('zfx-frame');
   await wait(420);
   slash.style.opacity=1;
   hot.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'});
@@ -176,7 +178,7 @@ function notice(slot,mine){if(window.zfxNotice)return window.zfxNotice(slot,mine
 window.zeroUnlockFX=async function(row,slot){
  inject();const tSlot=document.getElementById('slot'+row+slot);if(!tSlot)return;
  const tr=innerRect(tSlot),W=tr.width,H=tr.height,px=Math.max(2,Math.round(W/32));
- const layer=el('div','zfx-layer'),box=slotBox(tSlot);
+ const layer=el('div','zfx-layer'),box=slotBox(tSlot);tSlot.classList.add('zfx-frame');
  const bg=spr(box,BG),back=spr(box,BACK),slash=spr(box,SLASH);[bg,back,slash].forEach(e=>e.style.opacity=1);
  try{
   if(reduced()){await bg.parentNode.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).finished;return}
@@ -188,13 +190,13 @@ window.zeroUnlockFX=async function(row,slot){
   const gl=el('div','zfx-spr',box);gl.style.opacity=1;gl.style.boxShadow=`inset 0 0 0 ${px*2}px #fff4e2`;
   gl.animate([{opacity:1},{opacity:0}],{duration:300,easing:'ease-out',fill:'forwards'});
   await bg.animate([{opacity:1},{opacity:0}],{duration:360,easing:'ease-out',fill:'forwards'}).finished;
- }finally{layer.remove();box.remove()}
+ }finally{layer.remove();box.remove();tSlot.classList.remove('zfx-frame')}
 };
 // Any slot-block effect (not the 000 combo): just the two chains slam across the slot in an X, the slot turns red, blood drips.
 window.chainLockFX=async function(row,slot){
  inject();const tSlot=document.getElementById('slot'+row+slot);if(!tSlot)return;
  const tr=innerRect(tSlot),W=tr.width,H=tr.height,cx=tr.left+W/2,cy=tr.top+H/2,px=Math.max(2,Math.round(W/32)),gx=W/GW,gy=H/GH;
- const layer=el('div','zfx-layer'),box=slotBox(tSlot);
+ const layer=el('div','zfx-layer'),box=slotBox(tSlot);tSlot.classList.add('zfx-frame');
  const bg=spr(box,BG),back=spr(box,BACK),slash=spr(box,SLASH);
  try{
   if(reduced()){[bg,back,slash].forEach(e=>e.style.opacity=1);await wait(500);return}
@@ -210,7 +212,7 @@ window.chainLockFX=async function(row,slot){
   await wait(300);
   await bleed(box,gx,gy,H);
   await wait(200);
- }finally{layer.remove();box.remove()}
+ }finally{layer.remove();box.remove();tSlot.classList.remove('zfx-frame')}
 };
 
 /* ---- shared chain helpers: pixel chain drawn on any grid, drip points, falling blood drops ---- */
