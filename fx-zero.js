@@ -46,6 +46,8 @@ const css=`
 /* locked slot: pixel red slot with two pixel chains corner to corner, no text */
 .slot.is-blocked{background:url('${SLASH}') center/100% 100% no-repeat,url('${BACK}') center/100% 100% no-repeat,url('${BG}') center/100% 100% no-repeat!important;
  image-rendering:pixelated;border-style:solid!important;border-color:#ff4d4d!important;box-shadow:none!important}
+/* no lock banner above the board: it pushed the board down and changed its size; the red chained slot says it all */
+#blockAlert,.block-alert{display:none!important}
 /* the same red frame while a lock / unlock animation runs, so the slot looks identical before and after */
 .slot.zfx-frame{border-style:solid!important;border-color:#ff4d4d!important;box-shadow:none!important}
 .slot.is-blocked{overflow:hidden}
