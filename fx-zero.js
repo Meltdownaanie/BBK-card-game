@@ -156,7 +156,7 @@ async function bleed(box,gx,gy,H){const jobs=DRIP.map(([x,y,n],i)=>(async()=>{
    await wait(120+Math.random()*200)}
   stub.remove()})());
  await Promise.all(jobs)}
-function notice(slot,mine){return new Promise(done=>{
+function notice(slot,mine){if(window.zfxNotice)return window.zfxNotice(window.ZFX_NOTE||'bars',slot,mine);return new Promise(done=>{
  const n=el('div','zfx-note '+(mine?'win':'lose'));
  n.innerHTML=`<div class="box"><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i><u class="tl"></u><u class="tr"></u><u class="bl"></u><u class="br"></u><em>000 · ZERO TO HERO</em><div class="in"><span class="mini"></span>`+(mine
   ?`<b>WHEN THE WEAK FIGHT BACK!!</b><span>OPPONENT SLOT ${slot+1} IS LOCKED NEXT ROUND</span>`
