@@ -5,8 +5,9 @@
 # and prints the link/drip positions (fractions of the slot) used by fx-zero.js.
 from PIL import Image
 import math,json
-GW,GH=30,45
-HI=(255,124,112,255);RED=(232,38,46,255);SH=(150,16,26,255);OUT=(18,8,16,255);T=(0,0,0,0)
+GW,GH=40,60
+HI=(168,170,184,255);RED=(98,98,112,255);SH=(54,54,66,255);OUT=(10,8,14,255);T=(0,0,0,0)
+BLOOD=(220,30,40,255)
 HHI=(255,255,255,255);HRED=(255,240,214,255);HSH=(255,190,120,255)
 L=math.hypot(GW,GH);ux,uy=GW/L,-GH/L;nx,ny=-uy,ux        # along "/" (up-right); normal points down-right
 cx,cy=GW/2,GH/2;STEP=(4,-6)
@@ -21,7 +22,7 @@ def chain(hot=False):
                 px_=x+(i+.5)/SS;py_=y+(j+.5)/SS;n+=test(px_,py_)
         return n/(SS*SS)
     links=[]
-    for k in range(-6,7):
+    for k in range(-8,9):
         lx,ly=cx+k*STEP[0],cy+k*STEP[1];links.append((k,lx,ly))
     for k,lx,ly in links:
         isface=k%2==0
@@ -58,7 +59,7 @@ back=slash.transpose(Image.FLIP_LEFT_RIGHT);back.save('icons/chain-back.png')
 bg=Image.new('RGBA',(GW,GH))
 for y in range(GH):
     for x in range(GW):
-        c=(74,12,22,255) if ((x+y)//4)%2==0 else (60,9,18,255)
+        c=(74,12,22,255) if ((x+y)//5)%2==0 else (60,9,18,255)
         if x in(0,GW-1) or y in(0,GH-1): c=(255,77,77,255)
         bg.putpixel((x,y),c)
 bg.save('icons/lock-bg.png')
@@ -74,18 +75,33 @@ for k,lx,ly in links:
 print(json.dumps({'zeros':zeros,'drips':sorted(set(map(tuple,drips)))}))
 prev=bg.copy();prev.alpha_composite(back);prev.alpha_composite(slash)
 prev.resize((GW*8,GH*8),Image.NEAREST).save('/home/claude/work/chains-prev.png')
-# short blood stubs under the rings (both chains), shown on the locked slot after the drip animation
-DR=[(6,40,3),(7,16,2),(14,28,3),(22,16,2),(23,40,3)]
+# a few short blood stubs under the rings, shown on the locked slot after the drip animation
+DR=[(12,24,2),(27,24,2),(19,36,2)]
 dimg=Image.new('RGBA',(GW,GH),T);dp=dimg.load();body=set()
 for x,y,n in DR:
-    for j in range(n):
+    for j in range(n+1):
         if y+j<GH: body.add((x,y+j))
-    if y+n<GH: body.add((x,y+n));body.add((x+1,y+n)) if n>2 else None
-for p in body: dp[p]=RED
+for p in body: dp[p]=BLOOD
 for y in range(GH):
     for x in range(GW):
         if (x,y) in body: continue
         if any((x+dx,y+dy) in body for dx,dy in((1,0),(-1,0),(0,1))): dp[x,y]=OUT
 dimg.save('icons/chain-drips.png')
 prev=bg.copy();prev.alpha_composite(back);prev.alpha_composite(slash);prev.alpha_composite(dimg)
-prev.resize((GW*8,GH*8),Image.NEAREST).save('/home/claude/work/chains-prev.png')
+prev.resize((GW*6,GH*6),Image.NEAREST).save('/home/claude/work/chains-prev.png')
+# straight chain strip for the notice window frame (horizontal + vertical), same iron palette
+ROWS=[".OOOOOOO....",
+      "OHHHHHHHO...",
+      "OMOOOOOMOOOO",
+      "OMO...OMHHHH",
+      "OMOOOOOMOOOO",
+      "OSSSSSSSO...",
+      ".OOOOOOO...."]
+cmap={'O':OUT,'H':HI,'M':RED,'S':SH,'.':T}
+th=Image.new('RGBA',(12,7),T)
+for y,row in enumerate(ROWS):
+    for x,ch in enumerate(row): th.putpixel((x,y),cmap[ch])
+th.save('icons/chain-h.png');th.transpose(Image.ROTATE_90).save('icons/chain-v.png')
+pv=Image.new('RGBA',(12*6,7),(120,20,30,255))
+for i in range(6):pv.alpha_composite(th,(i*12,0))
+pv.resize((12*6*8,7*8),Image.NEAREST).save('/home/claude/work/chain-h-prev.png')
