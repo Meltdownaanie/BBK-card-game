@@ -269,9 +269,8 @@ function resolve(g, rows) {
   let winner = -1;
   /* same number of slots won (1 win · 1 tie · 1 loss, or locked / empty slots): more damage dealt wins the round */
   const byDmg = () => { let d0 = 0, d1 = 0; for (let i = 0; i < 3; i++) if (out[i]) { if (out[i][0] === 0) d0 += slotDmg[i]; else if (out[i][0] === 1) d1 += slotDmg[i]; } return d0 === d1 ? -1 : d0 > d1 ? 0 : 1; };
-  if (shortened) winner = wins[0] === wins[1] ? byDmg() : wins[0] > wins[1] ? 0 : 1;
-  else if (wins[0] >= 2) winner = 0; else if (wins[1] >= 2) winner = 1;
-  else if (wins[0] === 1 && wins[1] === 1) winner = byDmg();
+  /* more slots won wins the round (1 win + 2 ties is a win); same number of slots won: more damage dealt wins */
+  winner = wins[0] === wins[1] ? byDmg() : wins[0] > wins[1] ? 0 : 1;
   const triple = (p, n) => rows[p][0] >= 0 && rows[p][1] >= 0 && rows[p][2] >= 0 && N(rows[p][0]) === n && N(rows[p][1]) === n && N(rows[p][2]) === n;
   const combo = { pack: -1, zero: -1, charge: [false, false], messup: [false, false] };
   if (winner >= 0 && triple(winner, 7) && !(g.hp[0] <= 0 && g.hp[1] <= 0)) {   // 777 only for the round winner; both at 0 HP is a draw

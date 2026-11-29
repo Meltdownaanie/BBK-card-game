@@ -90,8 +90,8 @@ function finishByHp(room){const g=room.game;endGame(room,g.players[0].hp===g.pla
 function isShortened(g){return g.sharedBlocked.length>0||g.blocked.some(x=>x!==null)||g.players.some(p=>p.slots.some(x=>!x));}
 // 2+ slot wins takes the round; with one win each and a tied slot, the bigger total damage dealt wins it.
 function roundWins(g,wins,dealt){const byDmg=()=>!dealt||dealt[0]===dealt[1]?-1:dealt[0]>dealt[1]?0:1;
- /* locked / empty slots: more slots won wins; same number of slots won: more damage dealt wins */
- if(isShortened(g))return wins[0]===wins[1]?byDmg():wins[0]>wins[1]?0:1;if(wins[0]>=2)return 0;if(wins[1]>=2)return 1;if(wins[0]===1&&wins[1]===1&&dealt)return dealt[0]===dealt[1]?-1:dealt[0]>dealt[1]?0:1;return -1;}
+ /* more slots won wins the round (1 win + 2 ties is a win); same number of slots won: more damage dealt wins; same damage: draw */
+ return wins[0]===wins[1]?byDmg():wins[0]>wins[1]?0:1;}
 function resolveRound(room){
  const g=room.game;if(!g||g.phase!=='plan')return;
  stopTimer(room);   // time is up: slots left empty stay empty (no random auto-fill)
