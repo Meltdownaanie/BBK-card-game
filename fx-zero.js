@@ -1,116 +1,111 @@
-/* 184 · ZERO TO HERO (000 combo) board animation + chained-lock slot.
-   zeroLockFX(winner, target, slot) -> Promise<void>
-   winner: 0 = player row (slot0i), 1 = AI row (slot1i); target: the row that gets locked; slot: 0..2
-   Sequence (~4.2 s): the three 0s glow and lift off the winner's cards, fly in an arc to the
-   target slot, merge into a shockwave, two red chains slam across the slot in an X, the chained
-   no-entry sign stamps in, then a ZERO TO HERO banner sweeps the board. */
+/* 184 · ZERO TO HERO (000 combo) end-of-round animation + chained locked slot.
+   zeroLockFX(winner, target, slot, mine) -> Promise<void>
+   winner: row of the 000 cards (0 = slot0i player row, 1 = slot1i AI row)
+   target: row that gets locked; slot: 0..2; mine: true when the local player made the combo.
+   Sequence: the three 0s (in their card's suit colour) lift off, fly to the target slot and line up
+   on the "/" diagonal like chain links, turn into the red chain from the tier LOCK icon, the second
+   chain slams across on the "\" diagonal, the slot turns red, then a notice window for each side. */
 (function(){
-const ICON='./icons/slot-lock.png';
-const CHAIN='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="26" height="18" shape-rendering="crispEdges"><rect x="1" y="2" width="18" height="14" fill="#120810"/><rect x="3" y="4" width="14" height="10" fill="#e8262e"/><rect x="6" y="7" width="8" height="4" fill="#120810"/><rect x="4" y="5" width="6" height="2" fill="#ff7a6b"/><rect x="17" y="6" width="10" height="6" fill="#120810"/><rect x="17" y="8" width="10" height="2" fill="#96101a"/></svg>`);
+const ICON='./icons/fx-lock.png',ARM_A='./icons/lock-arm-a.png',ARM_B='./icons/lock-arm-b.png';
+// link centres of the "/" arm inside the 64px lock icon, bottom-left to top-right
+const LINKS=[[15/64,47.3/64],[31.3/64,31.2/64],[48.2/64,13.5/64]];
+const OUTLINE='drop-shadow(2px 0 0 #120810) drop-shadow(-2px 0 0 #120810) drop-shadow(0 2px 0 #120810) drop-shadow(0 -2px 0 #120810)';
 const css=`
-.zfx-dim{position:fixed;inset:0;z-index:140;background:radial-gradient(circle at 50% 50%,#0a1a3a55,#05000fcc);opacity:0;pointer-events:none}
+.zfx-dim{position:fixed;inset:0;z-index:140;background:#05000f;opacity:0;pointer-events:none}
 .zfx-layer{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden}
-.zfx-zero{position:fixed;left:0;top:0;font-family:'184 Pixel',var(--pn,monospace);color:#bff6ff;line-height:1;will-change:transform;
- text-shadow:3px 0 0 #0a2a4a,-3px 0 0 #0a2a4a,0 3px 0 #0a2a4a,0 -3px 0 #0a2a4a,0 0 14px #48d8ff,0 0 28px #48d8ff}
-.slot.zfx-glow .card{box-shadow:0 0 0 3px #0c0614,0 0 0 6px #6fe3ff,0 0 26px 6px #48d8ffaa!important;animation:zfxPulse .32s steps(2) infinite}
-@keyframes zfxPulse{50%{filter:brightness(1.35)}}
-.zfx-box{position:fixed;overflow:hidden;border-radius:10px}
-.zfx-flash{position:absolute;inset:0;background:#e9fdff}
-.zfx-chain{position:absolute;left:50%;top:50%;height:26px;background:url("${CHAIN}") repeat-x left center/38px 26px;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #0006)}
-.zfx-icon{position:fixed;image-rendering:pixelated;filter:drop-shadow(0 4px 0 #0009)}
+.zfx-zero{position:fixed;left:0;top:0;font-family:var(--pn,'184 Pixel',monospace);line-height:1;will-change:transform;
+ text-shadow:3px 0 0 #120810,-3px 0 0 #120810,0 3px 0 #120810,0 -3px 0 #120810,0 0 12px currentColor}
+.slot.zfx-glow .card{box-shadow:0 0 0 3px #0c0614,0 0 0 6px var(--sc),0 0 24px 6px var(--sc)!important;animation:zfxPulse .3s steps(2) infinite}
+@keyframes zfxPulse{50%{filter:brightness(1.3)}}
+.zfx-red{position:fixed;border-radius:10px;background:repeating-linear-gradient(135deg,#8c1624 0 8px,#771220 8px 16px);box-shadow:inset 0 0 0 2px #ff4d4d,0 0 18px #ff2a2a66}
+.zfx-arm{position:fixed;image-rendering:pixelated;filter:${OUTLINE};will-change:transform}
 .zfx-spark{position:fixed;width:6px;height:6px;background:#ff3b3b;box-shadow:0 0 0 2px #120810}
-.zfx-spark.c{background:#8ff0ff}
-.zfx-ring{position:fixed;border-radius:50%;border:6px solid #8ff0ff;box-shadow:0 0 0 3px #0a2a4a,0 0 24px #48d8ff,inset 0 0 0 3px #0a2a4a}
-.zfx-band{position:fixed;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0 10px;
- background:repeating-linear-gradient(0deg,#0b1430 0 3px,#0e1a3c 3px 6px);border-top:3px solid #6fe3ff;border-bottom:3px solid #6fe3ff;box-shadow:0 0 0 3px #0c0614,0 0 30px #48d8ff66}
-.zfx-band b{font:400 clamp(22px,7.4vw,40px)/1 '184 Pixel',var(--pn,monospace);color:#bff6ff;letter-spacing:.06em;text-shadow:3px 3px 0 #0a2a4a,0 0 16px #48d8ff;white-space:nowrap}
-.zfx-band small{font:400 clamp(10px,3.1vw,14px)/1.2 '184 Pixel',var(--pf,monospace);color:#ffb3ae;letter-spacing:.1em;text-shadow:2px 2px 0 #3a0610;white-space:nowrap}
-.zfx-shake{animation:zfxShake .32s steps(6)}
-@keyframes zfxShake{0%{transform:translate(0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,3px)}100%{transform:translate(0)}}
-/* locked slot: the no-entry sign wrapped in red chains */
-.slot.is-blocked{background:repeating-linear-gradient(135deg,#3a0f1a 0 8px,#2a0a14 8px 16px)!important;border:2px dashed #ff4d4d!important;box-shadow:inset 0 0 0 2px #0c0614,inset 0 0 26px #ff2a2a33!important}
-.slot.is-blocked:after{content:'LOCKED'!important;position:absolute;inset:0;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding-bottom:8px;
- background:url('${ICON}') center 42%/min(74%,82px) auto no-repeat;image-rendering:pixelated;color:#ffb3ae!important;font:400 11px/1 '184 Pixel',var(--pf,monospace)!important;letter-spacing:.12em;text-shadow:2px 2px 0 #120810;z-index:2;pointer-events:none}
-.slot.is-blocked.zfx-new:after{animation:zfxStamp .42s cubic-bezier(.2,1.6,.4,1)}
-@keyframes zfxStamp{from{transform:scale(1.8);opacity:0}to{transform:scale(1);opacity:1}}
+.zfx-shake{animation:zfxShake .3s steps(6)}
+@keyframes zfxShake{0%,100%{transform:translate(0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,3px)}}
+.zfx-note{position:fixed;inset:0;z-index:160;display:flex;align-items:center;justify-content:center;padding:18px;pointer-events:auto}
+.zfx-note .box{width:min(92vw,400px);display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 16px 16px;text-align:center;border-radius:14px;background:#1c1533;border:3px solid #0c0614;box-shadow:0 0 0 3px var(--zc),0 6px 0 3px #0c0614,0 0 40px var(--zc)}
+.zfx-note.win{--zc:#ffcf33}.zfx-note.lose{--zc:#ff4d4d}
+.zfx-note img{width:64px;height:64px;image-rendering:pixelated;filter:${OUTLINE}}
+.zfx-note b{font:400 clamp(17px,5.4vw,24px)/1.25 var(--pn,'184 Pixel',monospace);color:var(--zc);text-shadow:3px 3px 0 #0c0614;letter-spacing:.02em}
+.zfx-note span{font:400 13px/1.4 var(--pf,'184 Pixel',monospace);color:#efe6ff;letter-spacing:.06em}
+.zfx-note small{font:400 10px/1 var(--pf,'184 Pixel',monospace);color:#9d8fc4;letter-spacing:.1em}
+/* locked slot: red slot with the crossed red chains, no text */
+.slot.is-blocked{background:repeating-linear-gradient(135deg,#8c1624 0 8px,#771220 8px 16px)!important;border:2px solid #ff4d4d!important;box-shadow:inset 0 0 0 2px #0c0614,0 0 14px #ff2a2a55!important}
+.slot.is-blocked:after{content:''!important;position:absolute;inset:6px;display:block!important;background:url('${ICON}') center/contain no-repeat;image-rendering:pixelated;filter:${OUTLINE};z-index:2;pointer-events:none}
+.slot.is-blocked.zfx-new:after{animation:zfxStamp .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes zfxStamp{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
 `;
 function inject(){if(document.getElementById('zfxStyle'))return;const s=document.createElement('style');s.id='zfxStyle';s.textContent=css;document.head.appendChild(s)}
 inject();
+[ICON,ARM_A,ARM_B].forEach(src=>{const i=new Image();i.src=src});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const el=(cls,parent)=>{const e=document.createElement('div');e.className=cls;(parent||document.body).appendChild(e);return e};
-const center=r=>({x:r.left+r.width/2,y:r.top+r.height/2});
+const el=(tag,cls,parent)=>{const e=document.createElement(tag);e.className=cls;(parent||document.body).appendChild(e);return e};
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function shake(){const b=document.querySelector('.board')||document.body;b.classList.remove('zfx-shake');void b.offsetWidth;b.classList.add('zfx-shake');setTimeout(()=>b.classList.remove('zfx-shake'),360)}
-function sparks(layer,x,y,n,cyan){for(let i=0;i<n;i++){const s=el('zfx-spark'+(cyan&&i%2?' c':''),layer);const a=Math.PI*2*i/n+Math.random()*.5,d=40+Math.random()*60;
- s.style.left=x+'px';s.style.top=y+'px';s.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+20}px))`,opacity:0}],{duration:520+Math.random()*200,easing:'steps(7)',fill:'forwards'})}}
+function shake(){const b=document.querySelector('.board')||document.body;b.classList.remove('zfx-shake');void b.offsetWidth;b.classList.add('zfx-shake');setTimeout(()=>b.classList.remove('zfx-shake'),340)}
+function sparks(layer,x,y,n){for(let i=0;i<n;i++){const s=el('div','zfx-spark',layer);const a=Math.PI*2*i/n+Math.random()*.5,d=30+Math.random()*55;
+ s.style.left=x+'px';s.style.top=y+'px';s.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+18}px))`,opacity:0}],{duration:480+Math.random()*200,easing:'steps(7)',fill:'forwards'})}}
+function place(e,x,y,w,h){Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'})}
 
-window.zeroLockFX=async function(winner,target,slot){
+window.zeroLockFX=async function(winner,target,slot,mine){
  inject();
  const tSlot=document.getElementById('slot'+target+slot);if(!tSlot)return;
  const srcSlots=[0,1,2].map(i=>document.getElementById('slot'+winner+i)).filter(Boolean);
- const dim=el('zfx-dim');const layer=el('zfx-layer');
- dim.animate([{opacity:0},{opacity:1}],{duration:260,fill:'forwards'});
- const tr=tSlot.getBoundingClientRect(),tc=center(tr);
+ const dim=el('div','zfx-dim'),layer=el('div','zfx-layer');
+ dim.animate([{opacity:0},{opacity:.45}],{duration:240,fill:'forwards'});
+ const tr=tSlot.getBoundingClientRect();
+ const S=Math.min(tr.width,tr.height)-12,bx=tr.left+(tr.width-S)/2,by=tr.top+(tr.height-S)/2;
+ const red=el('div','zfx-red',layer);place(red,tr.left,tr.top,tr.width,tr.height);red.style.opacity=0;
+ const armB=el('img','zfx-arm',layer),armA=el('img','zfx-arm',layer);armB.src=ARM_B;armA.src=ARM_A;
+ [armB,armA].forEach(a=>{place(a,bx,by,S,S);a.style.opacity=0});
  const cleanup=()=>{srcSlots.forEach(s=>s.classList.remove('zfx-glow'));layer.remove();dim.remove()};
  try{
- if(reduced()){
-  stamp(layer,tr);await band(layer,target,slot,tr,1400);
-  await dim.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}).finished;return;
- }
- // 1. the three 0s glow, then lift off the winner's cards
- srcSlots.forEach(s=>s.classList.add('zfx-glow'));
- await wait(420);
- const zeros=srcSlots.map((s,i)=>{const num=s.querySelector('.number')||s;const r=num.getBoundingClientRect(),c=center(r);
-  const z=el('zfx-zero',layer);z.textContent='0';z.style.fontSize=Math.max(28,r.height*1.05)+'px';
-  const zr=z.getBoundingClientRect();z._w=zr.width;z._h=zr.height;z._x=c.x;z._y=c.y;
-  z.style.transform=`translate(${c.x-z._w/2}px,${c.y-z._h/2}px)`;return z});
- await Promise.all(zeros.map((z,i)=>z.animate([
-  {transform:`translate(${z._x-z._w/2}px,${z._y-z._h/2}px) scale(1)`},
-  {transform:`translate(${z._x-z._w/2}px,${z._y-z._h/2-26}px) scale(1.55) rotate(${(i-1)*8}deg)`}],
-  {duration:300,delay:i*110,easing:'cubic-bezier(.2,1.5,.4,1)',fill:'forwards'}).finished));
- srcSlots.forEach(s=>s.classList.remove('zfx-glow'));
- // 2. arc flight into the target slot
- const lift=winner===target?-160:(tc.y<zeros[0]._y?-60:60);
- await Promise.all(zeros.map((z,i)=>{const sx=z._x-z._w/2,sy=z._y-z._h/2-26,ex=tc.x-z._w/2,ey=tc.y-z._h/2;
-  const mx=(sx+ex)/2+(i-1)*70,my=Math.min(sy,ey)+lift;
-  return z.animate([
-   {transform:`translate(${sx}px,${sy}px) scale(1.55) rotate(0deg)`,opacity:1},
-   {transform:`translate(${mx}px,${my}px) scale(1.25) rotate(${180*(i%2?1:-1)}deg)`,opacity:1,offset:.5},
-   {transform:`translate(${ex}px,${ey}px) scale(.7) rotate(${360*(i%2?1:-1)}deg)`,opacity:.9}],
-   {duration:620,delay:i*90,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'}).finished}));
- zeros.forEach(z=>z.remove());
- // 3. impact: flash, shockwave rings, shake
- const box=el('zfx-box',layer);Object.assign(box.style,{left:tr.left+'px',top:tr.top+'px',width:tr.width+'px',height:tr.height+'px'});
- const fl=el('zfx-flash',box);fl.animate([{opacity:.95},{opacity:0}],{duration:260,easing:'steps(4)',fill:'forwards'});
- for(let k=0;k<2;k++){const r=el('zfx-ring',layer);const d=Math.min(tr.width,tr.height)*.6;Object.assign(r.style,{left:tc.x-d/2+'px',top:tc.y-d/2+'px',width:d+'px',height:d+'px'});
-  r.animate([{transform:'scale(.4)',opacity:1},{transform:`scale(${2.6+k})`,opacity:0}],{duration:520,delay:k*120,easing:'steps(8)',fill:'forwards'})}
- sparks(layer,tc.x,tc.y,10,true);shake();
- await wait(220);
- // 4. two chains slam across the slot in an X
- const len=Math.hypot(tr.width,tr.height)*1.25;
- const chains=[38,-38].map(a=>{const c=el('zfx-chain',box);c.style.width=len+'px';c._a=a;return c});
- for(let k=0;k<2;k++){const c=chains[k],from=k?1:-1;
-  await c.animate([{transform:`translate(-50%,-50%) rotate(${c._a}deg) translateX(${from*len}px)`},{transform:`translate(-50%,-50%) rotate(${c._a}deg) translateX(${-from*8}px)`,offset:.8},{transform:`translate(-50%,-50%) rotate(${c._a}deg) translateX(0)`}],
-   {duration:240,easing:'cubic-bezier(.3,0,.3,1)',fill:'forwards'}).finished;
-  shake();sparks(layer,tc.x,tc.y,6,false)}
- await wait(120);
- // 5. the chained no-entry sign stamps in
- stamp(layer,tr);shake();sparks(layer,tc.x,tc.y,12,false);
- await wait(380);
- // 6. banner sweep
- await band(layer,target,slot,tr,1500);
- await Promise.all([layer.animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards'}).finished,dim.animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards'}).finished]);
+  if(reduced()){red.style.opacity=1;armB.style.opacity=1;armA.style.opacity=1;await wait(700);await notice(target,slot,mine);return}
+  // 1. the three 0 cards glow, their 0s lift off in the card's suit colour
+  srcSlots.forEach(s=>s.classList.add('zfx-glow'));
+  await wait(380);
+  const zeros=srcSlots.map(s=>{const card=s.querySelector('.card'),num=s.querySelector('.number')||s;const r=num.getBoundingClientRect();
+   const z=el('div','zfx-zero',layer);z.textContent='0';z.style.fontSize=Math.max(28,r.height)+'px';
+   z.style.color=(card&&getComputedStyle(card).getPropertyValue('--sc').trim())||'#bff6ff';
+   const zr=z.getBoundingClientRect();z._w=zr.width;z._h=zr.height;z._x=r.left+r.width/2-zr.width/2;z._y=r.top+r.height/2-zr.height/2;
+   z.style.transform=`translate(${z._x}px,${z._y}px)`;return z});
+  await Promise.all(zeros.map((z,i)=>z.animate([{transform:`translate(${z._x}px,${z._y}px) scale(1)`},{transform:`translate(${z._x}px,${z._y-30}px) scale(1.5)`}],
+   {duration:280,delay:i*110,easing:'cubic-bezier(.2,1.5,.4,1)',fill:'forwards'}).finished));
+  srcSlots.forEach(s=>s.classList.remove('zfx-glow'));
+  // 2. fly up and line up on the "/" diagonal like chain links, rotated to the link angle
+  const linkLen=S*.52;
+  await Promise.all(zeros.map((z,i)=>{const [fx,fy]=LINKS[i],ex=bx+fx*S-z._w/2,ey=by+fy*S-z._h/2,sx=z._x,sy=z._y-30;
+   const k=linkLen/z._h,mx=(sx+ex)/2+(i-1)*50,my=Math.min(sy,ey)-90;
+   return z.animate([{transform:`translate(${sx}px,${sy}px) scale(1.5) rotate(0deg)`},
+    {transform:`translate(${mx}px,${my}px) scale(1.2) rotate(${i%2?-200:200}deg)`,offset:.55},
+    {transform:`translate(${ex}px,${ey}px) scale(${k}) rotate(405deg)`}],
+    {duration:640,delay:i*100,easing:'cubic-bezier(.45,0,.4,1)',fill:'forwards'}).finished}));
+  shake();await wait(160);
+  // 3. the three 0s turn red and become the first chain
+  zeros.forEach((z,i)=>z.animate([{color:z.style.color},{color:'#fff4e2',offset:.4},{color:'#e8262e'}],{duration:260,delay:i*70,fill:'forwards'}));
+  await wait(360);
+  armB.animate([{opacity:0,filter:'brightness(3) '+OUTLINE},{opacity:1,filter:'brightness(1) '+OUTLINE}],{duration:240,easing:'steps(4)',fill:'forwards'});
+  zeros.forEach(z=>z.animate([{opacity:1},{opacity:0}],{duration:200,easing:'steps(3)',fill:'forwards'}));
+  red.animate([{opacity:0},{opacity:1}],{duration:300,fill:'forwards'});
+  await wait(420);
+  // 4. the second chain slams across on the "\" diagonal
+  armA.style.opacity=1;
+  await armA.animate([{transform:`translate(${-S*.9}px,${-S*.9}px)`},{transform:'translate(4px,4px)',offset:.8},{transform:'translate(0,0)'}],{duration:230,easing:'cubic-bezier(.3,0,.3,1)',fill:'forwards'}).finished;
+  shake();sparks(layer,tr.left+tr.width/2,tr.top+tr.height/2,12);
+  await wait(650);
+  // 5. notice window for each side
+  await notice(target,slot,mine);
+  await Promise.all([layer.animate([{opacity:1},{opacity:0}],{duration:240,fill:'forwards'}).finished,dim.animate([{opacity:.45},{opacity:0}],{duration:240,fill:'forwards'}).finished]);
  }finally{cleanup()}
 };
-function stamp(layer,tr){const img=document.createElement('img');img.src=ICON;img.alt='';img.className='zfx-icon';layer.appendChild(img);
- const s=Math.min(tr.width*.86,tr.height*.7,96);const c=center(tr);Object.assign(img.style,{width:s+'px',height:s+'px',left:c.x-s/2+'px',top:c.y-s/2+'px'});
- img.animate([{transform:'scale(2.4)',opacity:0},{transform:'scale(.86)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:360,easing:'ease-out',fill:'forwards'})}
-async function band(layer,target,slot,tr,hold){const b=el('zfx-band',layer);
- b.innerHTML=`<b>ZERO TO HERO</b><small>${target===1?'AI':'YOUR'} SLOT ${slot+1} LOCKED NEXT ROUND</small>`;
- const board=(document.querySelector('.board')||document.body).getBoundingClientRect();
- const y=target===1?Math.min(innerHeight-90,board.top+board.height*.62):Math.max(10,board.top+board.height*.12);
- b.style.top=y+'px';
- await b.animate([{transform:'translateX(-110%) skewX(-12deg)'},{transform:'translateX(4%) skewX(-6deg)',offset:.75},{transform:'translateX(0) skewX(0)'}],{duration:320,easing:'ease-out',fill:'forwards'}).finished;
- await wait(hold);
- await b.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX(110%)',opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'}).finished}
+function notice(target,slot,mine){return new Promise(done=>{
+ const n=el('div','zfx-note '+(mine?'win':'lose'));
+ const who=mine?'OPPONENT':'YOUR';
+ n.innerHTML=`<div class="box"><img src="${ICON}" alt="">`+(mine
+  ?`<b>WHEN THE WEAK FIGHT BACK!!</b>`
+  :`<b>YOU HAVE BEEN LOCKED AWAY.<br>SUFFER YOUR FATE.</b>`)+
+  `<span>${who} SLOT ${slot+1} IS LOCKED NEXT ROUND</span><small>TAP TO CONTINUE</small></div>`;
+ const box=n.firstElementChild;box.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:280,easing:'ease-out'});
+ let closed=false;const close=()=>{if(closed)return;closed=true;clearTimeout(t);box.animate([{opacity:1},{opacity:0,transform:'scale(.9)'}],{duration:180,fill:'forwards'}).finished.then(()=>{n.remove();done()})};
+ const t=setTimeout(close,2800);n.addEventListener('click',close);
+})}
 })();
