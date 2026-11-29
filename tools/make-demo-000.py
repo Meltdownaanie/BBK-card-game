@@ -2,7 +2,7 @@
 import re,sys
 s=open('index.html',encoding='utf-8').read()
 demo=r"""
-<script src="./fx-zero.js?v=demo2"></script>
+<script src="./fx-zero.js?v=demo3"></script>
 <style>
 #zDemo{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:200;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:min(96vw,460px);padding:8px;background:#1c1533ee;border:3px solid #0c0614;border-radius:12px;box-shadow:0 4px 0 #0c0614}
 #zDemo button{flex:1 1 30%;min-height:40px;padding:4px 6px;border-radius:9px;border:2px solid #0c0614;background:#ffcf33;color:#1b0d22;font:400 11px/1.1 '184 Pixel',var(--pf),monospace;box-shadow:0 3px 0 #0c0614;cursor:pointer}
@@ -54,5 +54,7 @@ s=s[:k]+'\nwindow.__G={get S(){return S},renderSlots:()=>renderSlots(),msg:t=>ms
 i=s.rindex('</body>')
 s=s[:i]+demo+s[i:]
 s=s.replace('<title>','<title>DEMO 000 · ',1)
+assert "'🔒 '+(i+1)" in s
+s=s.replace("'🔒 '+(i+1)","'LOCKED'")
 open('demo-000.html','w',encoding='utf-8').write(s)
 print('ok')
