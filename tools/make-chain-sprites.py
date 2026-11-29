@@ -60,7 +60,6 @@ bg=Image.new('RGBA',(GW,GH))
 for y in range(GH):
     for x in range(GW):
         c=(74,12,22,255) if ((x+y)//5)%2==0 else (60,9,18,255)
-        if x in(0,GW-1) or y in(0,GH-1): c=(255,77,77,255)
         bg.putpixel((x,y),c)
 bg.save('icons/lock-bg.png')
 # zero landing spots: the 3 face rings around the centre (k=-2,0,2); drip spots: bottom pixel of each visible face ring, both chains

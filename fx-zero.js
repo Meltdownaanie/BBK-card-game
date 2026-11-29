@@ -17,6 +17,7 @@ const css=`
 .slot.zfx-glow .card{box-shadow:0 0 0 3px #0c0614,0 0 0 6px var(--sc),0 0 0 9px #0c0614!important;animation:zfxBlink .5s ease-in-out infinite alternate}
 @keyframes zfxBlink{to{box-shadow:0 0 0 3px #0c0614,0 0 0 6px #fff4e2,0 0 0 9px #0c0614}}
 .zfx-box{position:fixed;overflow:hidden;border-radius:6px}
+.zfx-box.in{position:absolute;inset:0;left:0;top:0;width:auto;height:auto;border-radius:inherit;z-index:5;pointer-events:none}
 .zfx-spr{position:absolute;inset:0;background:center/100% 100% no-repeat;image-rendering:pixelated;opacity:0}
 .zfx-rect{position:fixed;pointer-events:none;border-radius:2px}
 .zfx-drip{position:absolute;background:#c40a18;box-shadow:1px 0 0 #120810,-1px 0 0 #120810,0 1px 0 #120810;transform-origin:top center}
@@ -44,7 +45,7 @@ const css=`
 @keyframes zfxBlinkTxt{50%{opacity:0}}
 /* locked slot: pixel red slot with two pixel chains corner to corner, no text */
 .slot.is-blocked{background:url('${SLASH}') center/100% 100% no-repeat,url('${BACK}') center/100% 100% no-repeat,url('${BG}') center/100% 100% no-repeat!important;
- image-rendering:pixelated;border:2px solid #0c0614!important;box-shadow:0 0 0 2px #ff4d4d!important}
+ image-rendering:pixelated;border-style:solid!important;border-color:#ff4d4d!important;box-shadow:inset 0 0 0 2px #0c0614!important}
 .slot.is-blocked{overflow:hidden}
 .slot.is-blocked:before,.slot.is-blocked:after{content:none!important;display:none!important}
 .zfx-bd{position:absolute;z-index:3;pointer-events:none;background:#c40a18;box-shadow:1px 0 0 #120810,-1px 0 0 #120810,0 1px 0 #120810,inset 1px 1px 0 #ff5a4e;transform-origin:top center}
@@ -67,6 +68,11 @@ function debris(layer,x,y,n,spread,px){const cols=['#ff3b3b','#ff8a3d','#fff1c9'
  const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.7,d=spread*(.45+Math.random()*.8),vx=Math.cos(a)*d,vy=Math.sin(a)*d,snap=v=>Math.round(v/px)*px;
  s.animate([{transform:`translate(${snap(x)}px,${snap(y)}px)`},{transform:`translate(${snap(x+vx*.6)}px,${snap(y+vy*.6)}px)`,offset:.4},{transform:`translate(${snap(x+vx)}px,${snap(y+vy+spread*.9)}px)`,opacity:1,offset:.9},{transform:`translate(${snap(x+vx)}px,${snap(y+vy+spread)}px)`,opacity:0}],
   {duration:680+Math.random()*260,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'})}}
+// the slot's inner box (inside its border) and corner radius, so overlays fit the slot frame exactly
+function innerRect(slotEl){const r=slotEl.getBoundingClientRect(),cs=getComputedStyle(slotEl),bl=parseFloat(cs.borderLeftWidth)||0,bt=parseFloat(cs.borderTopWidth)||0,br=parseFloat(cs.borderRightWidth)||0,bb=parseFloat(cs.borderBottomWidth)||0;
+ const rad=Math.max(0,(parseFloat(cs.borderTopLeftRadius)||0)-Math.max(bl,bt));return {left:r.left+bl,top:r.top+bt,width:r.width-bl-br,height:r.height-bt-bb,radius:rad}}
+// overlay box living inside the slot itself, so it always sits exactly in the slot frame even if the board moves
+function slotBox(slotEl){const b=document.createElement('div');b.className='zfx-box in';slotEl.appendChild(b);return b}
 function place(e,x,y,w,h){Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'})}
 function spr(parent,src){const s=el('div','zfx-spr',parent);s.style.backgroundImage=`url('${src}')`;return s}
 
@@ -75,10 +81,10 @@ window.zeroLockFX=async function(winner,target,slot,mine){
  const tSlot=document.getElementById('slot'+target+slot);if(!tSlot)return;
  const srcSlots=[0,1,2].map(i=>document.getElementById('slot'+winner+i)).filter(Boolean);
  const layer=el('div','zfx-layer');
- const tr=tSlot.getBoundingClientRect(),W=tr.width,H=tr.height,cx=tr.left+W/2,cy=tr.top+H/2,px=Math.max(2,Math.round(W/32)),gx=W/GW,gy=H/GH;
- const box=el('div','zfx-box',layer);place(box,tr.left,tr.top,W,H);
+ const tr=innerRect(tSlot),W=tr.width,H=tr.height,cx=tr.left+W/2,cy=tr.top+H/2,px=Math.max(2,Math.round(W/32)),gx=W/GW,gy=H/GH;
+ const box=slotBox(tSlot);
  const bg=spr(box,BG),back=spr(box,BACK),slash=spr(box,SLASH),hot=spr(box,HOT),stubs=spr(box,DRIPS);
- const cleanup=()=>{srcSlots.forEach(s=>s.classList.remove('zfx-glow'));layer.remove()};
+ const cleanup=()=>{srcSlots.forEach(s=>s.classList.remove('zfx-glow'));layer.remove();box.remove()};
  try{
   if(reduced()){[bg,slash,back,stubs].forEach(s=>s.style.opacity=1);await wait(700);await notice(slot,mine);return}
   // 1. the three 0 cards blink, their 0s pop up in the card's suit colour
@@ -169,8 +175,8 @@ function notice(slot,mine){if(window.zfxNotice)return window.zfxNotice(slot,mine
 // Call when a locked slot opens again (the slot should already be rendered unlocked).
 window.zeroUnlockFX=async function(row,slot){
  inject();const tSlot=document.getElementById('slot'+row+slot);if(!tSlot)return;
- const tr=tSlot.getBoundingClientRect(),W=tr.width,H=tr.height,px=Math.max(2,Math.round(W/32));
- const layer=el('div','zfx-layer'),box=el('div','zfx-box',layer);place(box,tr.left,tr.top,W,H);
+ const tr=innerRect(tSlot),W=tr.width,H=tr.height,px=Math.max(2,Math.round(W/32));
+ const layer=el('div','zfx-layer'),box=slotBox(tSlot);
  const bg=spr(box,BG),back=spr(box,BACK),slash=spr(box,SLASH);[bg,back,slash].forEach(e=>e.style.opacity=1);
  try{
   if(reduced()){await bg.parentNode.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).finished;return}
@@ -179,23 +185,23 @@ window.zeroUnlockFX=async function(row,slot){
   await Promise.all(out.map(([c,x,y],k)=>c.animate([{transform:'translate(0,0)'},{transform:`translate(${-x*.04}px,${-y*.04}px)`,offset:.3},{transform:`translate(${x*.02}px,${y*.02}px)`,offset:.55},{transform:'translate(0,0)'}],
    {duration:360,delay:k*60,easing:'ease-in-out'}).finished));
   await Promise.all(out.map(([c,x,y],k)=>c.animate([{transform:'translate(0,0)'},{transform:`translate(${x}px,${y}px)`}],{duration:420,delay:k*140,easing:'cubic-bezier(.5,0,.9,.4)',fill:'forwards'}).finished));
-  const gl=el('div','zfx-rect',layer);place(gl,tr.left,tr.top,W,H);gl.style.boxShadow=`inset 0 0 0 ${px*2}px #fff4e2`;
+  const gl=el('div','zfx-spr',box);gl.style.opacity=1;gl.style.boxShadow=`inset 0 0 0 ${px*2}px #fff4e2`;
   gl.animate([{opacity:1},{opacity:0}],{duration:300,easing:'ease-out',fill:'forwards'});
   await bg.animate([{opacity:1},{opacity:0}],{duration:360,easing:'ease-out',fill:'forwards'}).finished;
- }finally{layer.remove()}
+ }finally{layer.remove();box.remove()}
 };
 // Any slot-block effect (not the 000 combo): just the two chains slam across the slot in an X, the slot turns red, blood drips.
 window.chainLockFX=async function(row,slot){
  inject();const tSlot=document.getElementById('slot'+row+slot);if(!tSlot)return;
- const tr=tSlot.getBoundingClientRect(),W=tr.width,H=tr.height,cx=tr.left+W/2,cy=tr.top+H/2,px=Math.max(2,Math.round(W/32)),gx=W/GW,gy=H/GH;
- const layer=el('div','zfx-layer'),box=el('div','zfx-box',layer);place(box,tr.left,tr.top,W,H);
+ const tr=innerRect(tSlot),W=tr.width,H=tr.height,cx=tr.left+W/2,cy=tr.top+H/2,px=Math.max(2,Math.round(W/32)),gx=W/GW,gy=H/GH;
+ const layer=el('div','zfx-layer'),box=slotBox(tSlot);
  const bg=spr(box,BG),back=spr(box,BACK),slash=spr(box,SLASH);
  try{
   if(reduced()){[bg,back,slash].forEach(e=>e.style.opacity=1);await wait(500);return}
   bg.animate([{opacity:0},{opacity:1}],{duration:300,easing:'ease-out',fill:'forwards'});
   const hit=async(c,fx,fy,power)=>{c.style.opacity=1;
    await c.animate([{transform:`translate(${fx}px,${fy}px)`},{transform:'translate(0,0)'}],{duration:200,easing:'cubic-bezier(.6,0,1,.6)',fill:'forwards'}).finished;
-   const fl=el('div','zfx-rect',layer);place(fl,tr.left,tr.top,W,H);fl.style.background='#fff4e2';fl.animate([{opacity:.85},{opacity:0}],{duration:220,easing:'ease-out',fill:'forwards'});
+   const fl=el('div','zfx-spr',box);fl.style.background='#fff4e2';fl.animate([{opacity:.85},{opacity:0}],{duration:220,easing:'ease-out',fill:'forwards'});
    box.animate([{transform:'scale(1)'},{transform:'scale(.92)',offset:.2},{transform:'scale(1.04)',offset:.55},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
    shake([board(),layer],px,power,460);debris(layer,cx,cy,12,Math.max(60,W),px)};
   await hit(slash,W*1.1,-H*1.1,4);
@@ -204,7 +210,7 @@ window.chainLockFX=async function(row,slot){
   await wait(300);
   await bleed(box,gx,gy,H);
   await wait(200);
- }finally{layer.remove()}
+ }finally{layer.remove();box.remove()}
 };
 
 /* ---- shared chain helpers: pixel chain drawn on any grid, drip points, falling blood drops ---- */
@@ -250,6 +256,6 @@ function loadSlotPts(){const imgs=['./icons/chain-slash.png','./icons/chain-back
 loadSlotPts();
 setInterval(()=>{if(!slotPts||!slotPts.pts.length||document.hidden||reduced())return;
  document.querySelectorAll('.slot.is-blocked').forEach(s=>{if(Math.random()>.4||s.querySelectorAll('.zfx-bd').length>2)return;
-  const r=s.getBoundingClientRect(),cw=r.width/slotPts.gw,ch=r.height/slotPts.gh,[x,y]=slotPts.pts[Math.floor(Math.random()*slotPts.pts.length)];
-  drop(s,x*cw-2,y*ch-2,cw,r.height-4)})},450);
+  const r=innerRect(s),cw=r.width/slotPts.gw,ch=r.height/slotPts.gh,[x,y]=slotPts.pts[Math.floor(Math.random()*slotPts.pts.length)];
+  drop(s,x*cw,y*ch,cw,r.height)})},450);
 })();
