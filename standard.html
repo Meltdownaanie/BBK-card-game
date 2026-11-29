@@ -1435,7 +1435,7 @@ async function reveal(timeout=false){
  await sleep(300);if(tok!==S.token)return;
  for(let i=0;i<3;i++)if(S.slots[1][i])$('slot1'+i).innerHTML=cardHTML(S.slots[1][i]);
  const out=C.outcomes(rows),gen=++STD.anim;
- STD.h9show=[rows[0].includes(9)&&!g.h9[0],rows[1].includes(9)&&!g.h9[1]];
+ STD.h9show=[0,1].map(p=>rows[p].includes(9)&&!!(g.active[p]&C.bit(9))&&!g.h9[p]);   // only an effect (Tier 3) Hammer 9 gets the USED / LOST tag
  const pill=(i,w,direct,d)=>{const v=$('vs'+i);v.className='versus '+(w===0?'me':w===1?'ai':'tie');v.innerHTML=`<span class="pill">${w<0?'Tie':(direct?'Direct hit ':w===0?'Deals ':'Received ')+d}</span>`};
  // Slot by slot (1 -> 3): the clash decides the slot, then that slot's effects fire at once (winner first, loser second) before the next slot clashes.
  // A dry run tells which cards will fire, so the TRIGGERED tag can show at the clash.
