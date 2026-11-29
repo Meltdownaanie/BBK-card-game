@@ -89,7 +89,9 @@ function startPlan(room,first=false){
 function finishByHp(room){const g=room.game;endGame(room,g.players[0].hp===g.players[1].hp?-1:g.players[0].hp>g.players[1].hp?0:1,'No playable cards remain');}
 function isShortened(g){return g.sharedBlocked.length>0||g.blocked.some(x=>x!==null)||g.players.some(p=>p.slots.some(x=>!x));}
 // 2+ slot wins takes the round; with one win each and a tied slot, the bigger total damage dealt wins it.
-function roundWins(g,wins,dealt){if(isShortened(g))return wins[0]===wins[1]?-1:wins[0]>wins[1]?0:1;if(wins[0]>=2)return 0;if(wins[1]>=2)return 1;if(wins[0]===1&&wins[1]===1&&dealt)return dealt[0]===dealt[1]?-1:dealt[0]>dealt[1]?0:1;return -1;}
+function roundWins(g,wins,dealt){const byDmg=()=>!dealt||dealt[0]===dealt[1]?-1:dealt[0]>dealt[1]?0:1;
+ /* more slots won wins the round (1 win + 2 ties is a win); same number of slots won: more damage dealt wins; same damage: draw */
+ return wins[0]===wins[1]?byDmg():wins[0]>wins[1]?0:1;}
 function resolveRound(room){
  const g=room.game;if(!g||g.phase!=='plan')return;
  stopTimer(room);   // time is up: slots left empty stay empty (no random auto-fill)
@@ -106,7 +108,7 @@ function resolveRound(room){
  const bothPick=winner===-1&&!isShortened(g)&&outcomes.length===3&&outcomes.every(o=>o.winner<0);
  if(wins[0]===3||wins[1]===3){const loser=wins[0]===3?1:0;g.players[loser].hp-=5;damageTaken[loser]+=5;}
  const combo=[];
- const pack=[0,1].find(i=>winner===i&&isTriple(g.players[i],7));
+ const pack=g.players[0].hp<=0&&g.players[1].hp<=0?undefined:[0,1].find(i=>winner===i&&isTriple(g.players[i],7));   // both at 0 HP: draw, even with 777
  if(pack!==undefined)combo.push({kind:'pack',owner:pack,title:'PACK JOT WIN',description:'Instant victory'});
  for(let p=0;p<2;p++)if(winner===p&&isTriple(g.players[p],0)){const target=1-p,slot=crypto.randomInt(3);g.players[target].nextLocked=slot;combo.push({kind:'zero',owner:p,title:'ZERO TO HERO CALL',description:'One enemy slot sealed next round',slot});}
  for(let p=0;p<2;p++){   // these two fire whether or not the round was won
