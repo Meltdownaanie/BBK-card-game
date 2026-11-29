@@ -2,8 +2,8 @@
 import re,sys
 s=open('index.html',encoding='utf-8').read()
 demo=r"""
-<script src="./fx-zero.js?v=demo15"></script>
-<script src="./fx-zero-notes.js?v=demo15"></script>
+<script src="./fx-zero.js?v=demo16"></script>
+<script src="./fx-zero-notes.js?v=demo16"></script>
 <style>
 #zDemo{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:200;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:min(96vw,460px);padding:8px;background:#1c1533ee;border:3px solid #0c0614;border-radius:12px;box-shadow:0 4px 0 #0c0614}
 #zDemo button{flex:1 1 22%;}#zDemo button.zs{flex:1 1 22%;min-height:34px}#zDemo button.zs.on{background:#ffcf33}#zDemo button{min-height:40px;padding:4px 6px;border-radius:9px;border:2px solid #0c0614;background:#ffcf33;color:#1b0d22;font:400 11px/1.1 '184 Pixel',var(--pf),monospace;box-shadow:0 3px 0 #0c0614;cursor:pointer}
