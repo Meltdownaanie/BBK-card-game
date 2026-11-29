@@ -19,27 +19,39 @@ const css=`
 .zfx-box{position:fixed;overflow:hidden;border-radius:6px}
 .zfx-spr{position:absolute;inset:0;background:center/100% 100% no-repeat;image-rendering:pixelated;opacity:0}
 .zfx-rect{position:fixed;pointer-events:none;border-radius:2px}
-.zfx-drip{position:absolute;background:#e8262e;box-shadow:1px 0 0 #120810,-1px 0 0 #120810,0 1px 0 #120810;transform-origin:top center}
+.zfx-drip{position:absolute;background:#c40a18;box-shadow:1px 0 0 #120810,-1px 0 0 #120810,0 1px 0 #120810;transform-origin:top center}
 .zfx-px{position:fixed;left:0;top:0;box-shadow:0 0 0 2px #120810}
 .zfx-note{position:fixed;inset:0;z-index:160;display:flex;align-items:center;justify-content:center;padding:18px;pointer-events:auto}
-.zfx-note .box{position:relative;width:min(92vw,400px);display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 30px 26px;text-align:center;border-radius:6px;
- background:repeating-linear-gradient(0deg,#7a1220 0 3px,#6a0f1b 3px 6px);border:3px solid #0c0614;box-shadow:0 0 0 3px #ff4d4d,0 0 0 6px #0c0614,0 9px 0 6px #0c0614}
+.zfx-note .box{position:relative;width:min(92vw,380px);padding:30px;border-radius:4px;background:#8c1624;border:3px solid #0c0614;
+ box-shadow:inset 3px 3px 0 #d23a48,inset -3px -3px 0 #5a0d18,0 0 0 3px #ff4d4d,0 0 0 6px #0c0614,0 10px 0 6px #0c0614}
 .zfx-note .box>i{position:absolute;image-rendering:pixelated;pointer-events:none}
-.zfx-note .box>i.t,.zfx-note .box>i.b{left:-4px;right:-4px;height:21px;background:url('./icons/chain-h.png') 0 0/36px 21px repeat-x}
-.zfx-note .box>i.t{top:-12px}.zfx-note .box>i.b{bottom:-12px}
-.zfx-note .box>i.l,.zfx-note .box>i.r{top:-4px;bottom:-4px;width:21px;background:url('./icons/chain-v.png') 0 0/21px 36px repeat-y}
-.zfx-note .box>i.l{left:-12px}.zfx-note .box>i.r{right:-12px}
+.zfx-note .box>i.t,.zfx-note .box>i.b{left:28px;right:28px;height:21px;background:url('./icons/chain-h.png') center 0/36px 21px repeat-x}
+.zfx-note .box>i.t{top:3px}.zfx-note .box>i.b{bottom:3px}
+.zfx-note .box>i.l,.zfx-note .box>i.r{top:28px;bottom:28px;width:21px;background:url('./icons/chain-v.png') 0 center/21px 36px repeat-y}
+.zfx-note .box>i.l{left:3px}.zfx-note .box>i.r{right:3px}
+.zfx-note .box>u{position:absolute;width:24px;height:24px;background:#2a0a10;border:3px solid #0c0614;box-shadow:inset 3px 3px 0 #ff6a5e,inset -3px -3px 0 #96101a;z-index:1}
+.zfx-note .box>u:after{content:'';position:absolute;left:5px;top:5px;width:6px;height:6px;background:#0c0614;box-shadow:2px 2px 0 #ff6a5e}
+.zfx-note .box>u.tl{left:-6px;top:-6px}.zfx-note .box>u.tr{right:-6px;top:-6px}.zfx-note .box>u.bl{left:-6px;bottom:-6px}.zfx-note .box>u.br{right:-6px;bottom:-6px}
+.zfx-note .box>em{position:absolute;left:50%;top:-16px;transform:translateX(-50%);z-index:2;padding:6px 12px 5px;background:#0c0614;border:3px solid #ff4d4d;box-shadow:0 3px 0 #0c0614;
+ font:400 11px/1 var(--pn,'184 Pixel',monospace);font-style:normal;color:#ffcf33;letter-spacing:.12em;white-space:nowrap}
+.zfx-note .in{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 14px 16px;text-align:center;background:repeating-linear-gradient(0deg,#3d0811 0 3px,#45091a 3px 6px);
+ border:3px solid #0c0614;box-shadow:inset 3px 3px 0 #250409,inset -3px -3px 0 #5e1220}
 .zfx-note.win{--zc:#ffcf33}.zfx-note.lose{--zc:#fff0e0}
-.zfx-note .mini{display:block;flex:none;width:48px;height:72px;border:2px solid #0c0614;border-radius:5px;box-shadow:0 0 0 2px #ff4d4d;image-rendering:pixelated;background:url('${DRIPS}') center/100% 100% no-repeat,url('${SLASH}') center/100% 100% no-repeat,url('${BACK}') center/100% 100% no-repeat,url('${BG}') center/100% 100% no-repeat}
-.zfx-note img{width:64px;height:64px;image-rendering:pixelated;filter:drop-shadow(2px 0 0 #120810) drop-shadow(-2px 0 0 #120810) drop-shadow(0 2px 0 #120810) drop-shadow(0 -2px 0 #120810)}
-.zfx-note b{font:400 clamp(17px,5.4vw,24px)/1.3 var(--pn,'184 Pixel',monospace);color:var(--zc);text-shadow:3px 3px 0 #0c0614;letter-spacing:.02em;-webkit-font-smoothing:none}
-.zfx-note span{font:400 13px/1.4 var(--pf,'184 Pixel',monospace);color:#ffd9d4;letter-spacing:.06em}
+.zfx-note .mini{display:block;flex:none;width:46px;height:69px;border:3px solid #0c0614;border-radius:4px;image-rendering:pixelated;background:url('${DRIPS}') center/100% 100% no-repeat,url('${SLASH}') center/100% 100% no-repeat,url('${BACK}') center/100% 100% no-repeat,url('${BG}') center/100% 100% no-repeat}
+.zfx-note b{font:400 clamp(16px,5vw,22px)/1.35 var(--pn,'184 Pixel',monospace);color:var(--zc);text-shadow:3px 3px 0 #0c0614;letter-spacing:.02em;-webkit-font-smoothing:none}
+.zfx-note .in>span:not(.mini){font:400 12px/1.4 var(--pf,'184 Pixel',monospace);color:#ffd9d4;letter-spacing:.06em;padding:5px 8px;background:#0c061466;border-radius:3px}
 .zfx-note small{font:400 10px/1 var(--pf,'184 Pixel',monospace);color:#ff9d94;letter-spacing:.1em;animation:zfxBlinkTxt 1s steps(1) infinite}
 @keyframes zfxBlinkTxt{50%{opacity:0}}
 /* locked slot: pixel red slot with two pixel chains corner to corner, no text */
 .slot.is-blocked{background:url('${DRIPS}') center/100% 100% no-repeat,url('${SLASH}') center/100% 100% no-repeat,url('${BACK}') center/100% 100% no-repeat,url('${BG}') center/100% 100% no-repeat!important;
  image-rendering:pixelated;border:2px solid #0c0614!important;box-shadow:0 0 0 2px #ff4d4d!important}
-.slot.is-blocked:before,.slot.is-blocked:after{content:none!important;display:none!important}
+.slot.is-blocked{overflow:hidden}
+/* idle blood: two pixel drops keep forming under the rings and falling to the bottom of the slot */
+.slot.is-blocked:before,.slot.is-blocked:after{content:''!important;display:block!important;position:absolute;width:3.5%;min-width:3px;height:5%;background:#e0101f;box-shadow:1px 0 0 #120810,-1px 0 0 #120810,0 1px 0 #120810,inset 1px 1px 0 #ff6a5e;border-radius:0 0 2px 2px;
+ left:29.5%;top:43%;z-index:3;pointer-events:none;transform-origin:top center;animation:zfxIdleDrip 3.2s cubic-bezier(.55,0,1,.45) .4s infinite;font-size:0}
+.slot.is-blocked:after{left:67%;top:43%;animation-duration:4.1s;animation-delay:1.9s}
+@keyframes zfxIdleDrip{0%{transform:scaleY(0);top:43%;opacity:1}30%{transform:scaleY(1);top:43%}42%{transform:scaleY(1.5);top:43.5%}80%{transform:scaleY(1.2);top:93%;opacity:1}81%,100%{top:93%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.slot.is-blocked:before,.slot.is-blocked:after{animation:none;opacity:0}}
 .slot.is-blocked.zfx-new{animation:zfxIn .35s ease-out both}
 @keyframes zfxIn{from{opacity:0}to{opacity:1}}
 `;
@@ -146,10 +158,10 @@ async function bleed(box,gx,gy,H){const jobs=DRIP.map(([x,y,n],i)=>(async()=>{
  await Promise.all(jobs)}
 function notice(slot,mine){return new Promise(done=>{
  const n=el('div','zfx-note '+(mine?'win':'lose'));
- n.innerHTML=`<div class="box"><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i><span class="mini"></span>`+(mine
+ n.innerHTML=`<div class="box"><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i><u class="tl"></u><u class="tr"></u><u class="bl"></u><u class="br"></u><em>000 · ZERO TO HERO</em><div class="in"><span class="mini"></span>`+(mine
   ?`<b>WHEN THE WEAK FIGHT BACK!!</b><span>OPPONENT SLOT ${slot+1} IS LOCKED NEXT ROUND</span>`
   :`<b>YOU HAVE BEEN LOCKED AWAY.<br>SUFFER YOUR FATE.</b><span>YOUR SLOT ${slot+1} IS LOCKED NEXT ROUND</span>`)+
-  `<small>TAP TO CONTINUE</small></div>`;
+  `<small>TAP TO CONTINUE</small></div></div>`;
  const box=n.firstElementChild;box.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1)'});
  let closed=false;const close=()=>{if(closed)return;closed=true;clearTimeout(t);box.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.then(()=>{n.remove();done()})};
  const t=setTimeout(close,2800);n.addEventListener('click',close);

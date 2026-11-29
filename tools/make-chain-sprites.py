@@ -6,8 +6,8 @@
 from PIL import Image
 import math,json
 GW,GH=40,60
-HI=(168,170,184,255);RED=(98,98,112,255);SH=(54,54,66,255);OUT=(10,8,14,255);T=(0,0,0,0)
-BLOOD=(220,30,40,255)
+HI=(255,124,112,255);RED=(232,38,46,255);SH=(150,16,26,255);OUT=(18,8,16,255);T=(0,0,0,0)
+BLOOD=(196,10,24,255)
 HHI=(255,255,255,255);HRED=(255,240,214,255);HSH=(255,190,120,255)
 L=math.hypot(GW,GH);ux,uy=GW/L,-GH/L;nx,ny=-uy,ux        # along "/" (up-right); normal points down-right
 cx,cy=GW/2,GH/2;STEP=(4,-6)
