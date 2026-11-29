@@ -67,7 +67,7 @@ newGame=function(){CL.hist=[];CL.cur=null;const b=$('stdLogBtn');if(b)b.classLis
 
 const SUITN={hammer:'Hammer',paper:'Paper',scissors:'Scissors'};
 function clChip(c){return c?'<span class="lg-card '+c.suit+'">'+SUITS[c.suit].icon+'<b>'+c.n+'</b></span>':'<span class="lg-card none">—</span>'}
-const COMBO={'777':['7 7 7','won the match with three sevens'],'000':['ZERO TO HERO','locks one opponent slot next round'],'CHARGE!!!':['CHARGE!!!','draws 2 cards next round'],'MESS UP!!!':['MESS UP!!!','a random card from the opponent\'s hand goes back into the deck']};
+const COMBO={'777':['7 7 7','won the match with three sevens'],'000':['FATE SEALED','locks one opponent slot next round'],'CHARGE!!!':['CHARGE!!!','draws 2 cards next round'],'MESS UP!!!':['MESS UP!!!','a random card from the opponent\'s hand goes back into the deck']};
 function clRow(x){const o=x.o||{},who=o.w===0?'me':o.w===1?'ai':'tie';
  const res=o.w<0?'<span class="fxt num">TIE</span>':(o.direct?'DIRECT HIT ':'')+(o.w===0?'<span class="lg-who me">YOU</span> deal':'<span class="lg-who ai">AI</span> deals')+' <span class="fxt bonus">'+o.dmg+'</span>';
  return '<div class="lg-row cl-slot '+who+'">'+clChip(x.me)+'<span class="cl-vs">VS</span>'+clChip(x.ai)+'<div class="lg-main"><div class="lg-cap">SLOT '+(x.i+1)+(x.me?' · '+SUITN[x.me.suit]+' '+x.me.n:' · empty')+' vs '+(x.ai?SUITN[x.ai.suit]+' '+x.ai.n:'empty')+'</div><div class="lg-txt">'+res+'</div></div></div>'}

@@ -482,7 +482,7 @@ async function reveal(timeout=false){
  await sleep(reducedMotion()?150:700);if(tok!==S.token)return;
  if(ctx.combo.pack>=0){const desc=ctx.combo.pack===0?'You won the round with three sevens — instant victory!':'AI won the round with three sevens — instant victory!';if(!await stdJackpot(ctx.combo.pack,S.token))return;stdGameOver();return}
  if(t.over){stdGameOver();return}
- if(ctx.combo.zero>=0){if(!await celebrateCombo('zero',ctx.combo.zero,`${ctx.combo.zero===0?'You locked an AI slot':'AI locked one of your slots'} for the next round!`,S.token))return}
+ if(ctx.combo.zero>=0){const w=ctx.combo.zero;S.pendingZero={w,t:1-w,s:t.nextBlocked[1-w]}}
  for(let p=0;p<2;p++){if(ctx.combo.charge[p]){if(!await flashCombo('charge',S.token))return}if(ctx.combo.messup[p]){if(!await flashCombo('messup',S.token))return}}
  S.phase='discard';S.result={wins:ctx.wins,winner:ctx.winner,bothPick:ctx.bothPick};S.pickIdx=[null,null];
  S.canPick=(ctx.winner===0||ctx.bothPick)&&S.slots[0].some(Boolean);
