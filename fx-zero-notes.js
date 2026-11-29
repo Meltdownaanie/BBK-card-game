@@ -1,7 +1,7 @@
 /* 184 · FATE SEALED (000 combo) notice, shown to both players after the slot is chained.
    zfxNotice(slot, mine) -> Promise   (mine: true for the player who made the combo)
    The screen darkens like the 777 jackpot, two red pixel chains slam in from the screen corners and cross,
-   FATE SEALED appears in the chain's red, then a flavour line, a plain explanation and TAP TO CONTINUE.
+   FATE SEALED appears in white with a red aura, then a flavour line, a plain explanation and TAP TO CONTINUE.
    Closes by itself after 6 s, or on tap. The chains are drawn like the locked-slot chains and drip blood at random. */
 (function(){
 const HOLD=6000;
@@ -19,7 +19,7 @@ const css=`
 .zfate .txt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,380px);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
  padding:0;z-index:2}
 .zfate .t{font:400 clamp(30px,10vw,48px)/1 var(--pn,'184 Pixel',monospace);letter-spacing:.04em;-webkit-font-smoothing:none;
- color:#e8262e;background:linear-gradient(180deg,#ff7c70 0 28%,#e8262e 28% 72%,#96101a 72%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ color:#ffffff;background:linear-gradient(180deg,#ffffff 0 30%,#f3eefc 30% 72%,#cfc6e2 72%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
  filter:drop-shadow(3px 0 0 #120810) drop-shadow(-3px 0 0 #120810) drop-shadow(0 3px 0 #120810) drop-shadow(0 -3px 0 #120810) drop-shadow(0 4px 0 #3a0610) drop-shadow(0 0 10px #ff2a2acc) drop-shadow(0 0 22px #ff2a2a88)}
 .zfate .m{font:400 clamp(13px,4vw,16px)/1.35 var(--pn,'184 Pixel',monospace);color:var(--zc);text-shadow:2px 0 0 #05030c,-2px 0 0 #05030c,0 2px 0 #05030c,0 -2px 0 #05030c,3px 3px 0 #05030c}
 .zfate .e{font:400 12px/1.5 var(--pf,'184 Pixel',monospace);color:#e6e0f2;letter-spacing:.04em;max-width:32ch;text-shadow:2px 0 0 #05030c,-2px 0 0 #05030c,0 2px 0 #05030c,0 -2px 0 #05030c}

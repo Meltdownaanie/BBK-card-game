@@ -2,16 +2,16 @@
 import re,sys
 s=open('index.html',encoding='utf-8').read()
 demo=r"""
-<script src="./fx-zero.js?v=demo12"></script>
-<script src="./fx-zero-notes.js?v=demo12"></script>
+<script src="./fx-zero.js?v=demo13"></script>
+<script src="./fx-zero-notes.js?v=demo13"></script>
 <style>
 #zDemo{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:200;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:min(96vw,460px);padding:8px;background:#1c1533ee;border:3px solid #0c0614;border-radius:12px;box-shadow:0 4px 0 #0c0614}
-#zDemo button{flex:1 1 30%;}#zDemo button.zs{flex:1 1 22%;min-height:34px}#zDemo button.zs.on{background:#ffcf33}#zDemo button{min-height:40px;padding:4px 6px;border-radius:9px;border:2px solid #0c0614;background:#ffcf33;color:#1b0d22;font:400 11px/1.1 '184 Pixel',var(--pf),monospace;box-shadow:0 3px 0 #0c0614;cursor:pointer}
+#zDemo button{flex:1 1 22%;}#zDemo button.zs{flex:1 1 22%;min-height:34px}#zDemo button.zs.on{background:#ffcf33}#zDemo button{min-height:40px;padding:4px 6px;border-radius:9px;border:2px solid #0c0614;background:#ffcf33;color:#1b0d22;font:400 11px/1.1 '184 Pixel',var(--pf),monospace;box-shadow:0 3px 0 #0c0614;cursor:pointer}
 #zDemo button.alt{background:#6fe3ff}#zDemo button.ghost{background:#c8b8f0}
 #zDemo button:disabled{opacity:.5}
 #zDemo p{flex-basis:100%;margin:0;text-align:center;color:#efe6ff;font:400 10px/1.3 '184 Pixel',var(--pf),monospace;letter-spacing:.06em}
 </style>
-<div id="zDemo" hidden><p>DEMO · 000 FATE SEALED</p><button id="zYou">▶ YOU 000</button><button id="zAi" class="alt">▶ AI 000</button><button id="zLock" class="ghost">LOCKED SLOT</button></div>
+<div id="zDemo" hidden><p>DEMO · 000 FATE SEALED</p><button id="zYou">▶ YOU 000</button><button id="zAi" class="alt">▶ AI 000</button><button id="zLock" class="ghost">LOCKED SLOT</button><button id="zUnlock" class="ghost">▶ UNLOCK</button></div>
 <script>
 (function(){
 const G=()=>window.__G;const renderSlots=()=>G().renderSlots(),msg=t=>G().msg(t);
@@ -41,10 +41,12 @@ function showLock(){const S=G().S;
  renderSlots();const el=document.getElementById('slot'+last.target+last.slot);el.classList.add('zfx-new');setTimeout(()=>el.classList.remove('zfx-new'),600);
  try{msg('Next round: '+(last.target===1?'AI':'your')+' slot '+(last.slot+1)+' is locked.')}catch(e){}
 }
-function btns(d){['zYou','zAi','zLock'].forEach(id=>document.getElementById(id).disabled=d);document.querySelectorAll('#zDemo .zs').forEach(b=>b.disabled=d)}
+function btns(d){['zYou','zAi','zLock','zUnlock'].forEach(id=>document.getElementById(id).disabled=d);document.querySelectorAll('#zDemo .zs').forEach(b=>b.disabled=d)}
 document.getElementById('zYou').onclick=()=>play(0);
 document.getElementById('zAi').onclick=()=>play(1);
 document.getElementById('zLock').onclick=()=>{if(!busy)showLock()};
+document.getElementById('zUnlock').onclick=async()=>{if(busy)return;busy=true;btns(true);const S=G().S;if(S.blocked[last.target]===null)showLock(),await new Promise(r=>setTimeout(r,700));
+ S.blocked=[null,null];renderSlots();msg('Round 2: the chains break, slot '+(last.slot+1)+' is open again.');await zeroUnlockFX(last.target,last.slot);busy=false;btns(false)};
 
 window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('menuAI').click();
  setTimeout(()=>{document.getElementById('zDemo').hidden=false;setBoard(0);setTimeout(()=>play(0),700)},1400)},400)});

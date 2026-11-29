@@ -165,6 +165,32 @@ function notice(slot,mine){if(window.zfxNotice)return window.zfxNotice(slot,mine
  const t=setTimeout(close,2800);n.addEventListener('click',close);
 })}
 
+// The round after: the chains rattle, crack in the middle and fall off the slot, the red fades away.
+// Call when a locked slot opens again (the slot should already be rendered unlocked).
+window.zeroUnlockFX=async function(row,slot){
+ inject();const tSlot=document.getElementById('slot'+row+slot);if(!tSlot)return;
+ const tr=tSlot.getBoundingClientRect(),W=tr.width,H=tr.height,px=Math.max(2,Math.round(W/32));
+ const layer=el('div','zfx-layer'),box=el('div','zfx-box',layer);place(box,tr.left,tr.top,W,H);box.style.overflow='visible';
+ const bg=spr(box,BG),back=spr(box,BACK),slash=spr(box,SLASH);[bg,back,slash].forEach(e=>e.style.opacity=1);
+ try{
+  if(reduced()){await bg.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).finished;return}
+  // rattle
+  const rk=[];for(let i=0;i<=8;i++){const f=(i%2?1:-1)*Math.round(px*(1+(i%3)));rk.push({transform:i===8?'none':`translate(${f}px,${-Math.abs(f)/2}px)`})}
+  await Promise.all([back,slash].map((c,k)=>c.animate(rk,{duration:420,delay:k*40,easing:'linear'}).finished));
+  // crack
+  const fl=el('div','zfx-rect',layer);place(fl,tr.left+W/2-W*.2,tr.top+H/2-W*.2,W*.4,W*.4);fl.style.background='#fff4e2';fl.style.borderRadius='2px';
+  fl.animate([{opacity:1,transform:'scale(.4)'},{opacity:0,transform:'scale(1.6)'}],{duration:240,easing:'ease-out',fill:'forwards'});
+  debris(layer,tr.left+W/2,tr.top+H/2,10,Math.max(50,W*.8),px);
+  // each chain breaks into a left and right half that drop away
+  const halves=[];[back,slash].forEach(c=>{['inset(0 50% 0 0)','inset(0 0 0 50%)'].forEach((clip,k)=>{const h=spr(box,c===back?BACK:SLASH);h.style.opacity=1;h.style.clipPath=clip;halves.push([h,k])});c.remove()});
+  const fallTo=innerHeight-tr.top+40;
+  await Promise.all([
+   bg.animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-out',fill:'forwards'}).finished,
+   ...halves.map(([h,k],i)=>h.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${(k?1:-1)*W*.18}px,${-H*.06}px) rotate(${(k?1:-1)*8}deg)`,opacity:1,offset:.18},{transform:`translate(${(k?1:-1)*W*.5}px,${fallTo}px) rotate(${(k?1:-1)*(40+i*6)}deg)`,opacity:0}],
+     {duration:820+i*60,easing:'cubic-bezier(.45,0,.9,.5)',fill:'forwards'}).finished)]);
+ }finally{layer.remove()}
+};
+
 /* ---- shared chain helpers: pixel chain drawn on any grid, drip points, falling blood drops ---- */
 const PAL={HI:'#ff7c70',RED:'#e8262e',SH:'#96101a',OUT:'#120810'};
 // "/" chain from bottom-left to top-right of a gw x gh grid, links every 7.2 cells (face rings alternate with edge links)
