@@ -165,29 +165,45 @@ function notice(slot,mine){if(window.zfxNotice)return window.zfxNotice(slot,mine
  const t=setTimeout(close,2800);n.addEventListener('click',close);
 })}
 
-// The round after: the chains rattle, crack in the middle and fall off the slot, the red fades away.
+// The round after: the chains are pulled back out through the slot corners they came from, the red fades, the slot opens.
 // Call when a locked slot opens again (the slot should already be rendered unlocked).
 window.zeroUnlockFX=async function(row,slot){
  inject();const tSlot=document.getElementById('slot'+row+slot);if(!tSlot)return;
  const tr=tSlot.getBoundingClientRect(),W=tr.width,H=tr.height,px=Math.max(2,Math.round(W/32));
- const layer=el('div','zfx-layer'),box=el('div','zfx-box',layer);place(box,tr.left,tr.top,W,H);box.style.overflow='visible';
+ const layer=el('div','zfx-layer'),box=el('div','zfx-box',layer);place(box,tr.left,tr.top,W,H);
  const bg=spr(box,BG),back=spr(box,BACK),slash=spr(box,SLASH);[bg,back,slash].forEach(e=>e.style.opacity=1);
  try{
-  if(reduced()){await bg.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).finished;return}
-  // rattle
-  const rk=[];for(let i=0;i<=8;i++){const f=(i%2?1:-1)*Math.round(px*(1+(i%3)));rk.push({transform:i===8?'none':`translate(${f}px,${-Math.abs(f)/2}px)`})}
-  await Promise.all([back,slash].map((c,k)=>c.animate(rk,{duration:420,delay:k*40,easing:'linear'}).finished));
-  // crack
-  const fl=el('div','zfx-rect',layer);place(fl,tr.left+W/2-W*.2,tr.top+H/2-W*.2,W*.4,W*.4);fl.style.background='#fff4e2';fl.style.borderRadius='2px';
-  fl.animate([{opacity:1,transform:'scale(.4)'},{opacity:0,transform:'scale(1.6)'}],{duration:240,easing:'ease-out',fill:'forwards'});
-  debris(layer,tr.left+W/2,tr.top+H/2,10,Math.max(50,W*.8),px);
-  // each chain breaks into a left and right half that drop away
-  const halves=[];[back,slash].forEach(c=>{['inset(0 50% 0 0)','inset(0 0 0 50%)'].forEach((clip,k)=>{const h=spr(box,c===back?BACK:SLASH);h.style.opacity=1;h.style.clipPath=clip;halves.push([h,k])});c.remove()});
-  const fallTo=innerHeight-tr.top+40;
-  await Promise.all([
-   bg.animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-out',fill:'forwards'}).finished,
-   ...halves.map(([h,k],i)=>h.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${(k?1:-1)*W*.18}px,${-H*.06}px) rotate(${(k?1:-1)*8}deg)`,opacity:1,offset:.18},{transform:`translate(${(k?1:-1)*W*.5}px,${fallTo}px) rotate(${(k?1:-1)*(40+i*6)}deg)`,opacity:0}],
-     {duration:820+i*60,easing:'cubic-bezier(.45,0,.9,.5)',fill:'forwards'}).finished)]);
+  if(reduced()){await bg.parentNode.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'}).finished;return}
+  // a short tug, then each chain is reeled out along its own diagonal
+  const out=[[slash,W*1.15,-H*1.15],[back,-W*1.15,-H*1.15]];
+  await Promise.all(out.map(([c,x,y],k)=>c.animate([{transform:'translate(0,0)'},{transform:`translate(${-x*.04}px,${-y*.04}px)`,offset:.3},{transform:`translate(${x*.02}px,${y*.02}px)`,offset:.55},{transform:'translate(0,0)'}],
+   {duration:360,delay:k*60,easing:'ease-in-out'}).finished));
+  await Promise.all(out.map(([c,x,y],k)=>c.animate([{transform:'translate(0,0)'},{transform:`translate(${x}px,${y}px)`}],{duration:420,delay:k*140,easing:'cubic-bezier(.5,0,.9,.4)',fill:'forwards'}).finished));
+  const gl=el('div','zfx-rect',layer);place(gl,tr.left,tr.top,W,H);gl.style.boxShadow=`inset 0 0 0 ${px*2}px #fff4e2`;
+  gl.animate([{opacity:1},{opacity:0}],{duration:300,easing:'ease-out',fill:'forwards'});
+  await bg.animate([{opacity:1},{opacity:0}],{duration:360,easing:'ease-out',fill:'forwards'}).finished;
+ }finally{layer.remove()}
+};
+// Any slot-block effect (not the 000 combo): just the two chains slam across the slot in an X, the slot turns red, blood drips.
+window.chainLockFX=async function(row,slot){
+ inject();const tSlot=document.getElementById('slot'+row+slot);if(!tSlot)return;
+ const tr=tSlot.getBoundingClientRect(),W=tr.width,H=tr.height,cx=tr.left+W/2,cy=tr.top+H/2,px=Math.max(2,Math.round(W/32)),gx=W/GW,gy=H/GH;
+ const layer=el('div','zfx-layer'),box=el('div','zfx-box',layer);place(box,tr.left,tr.top,W,H);
+ const bg=spr(box,BG),back=spr(box,BACK),slash=spr(box,SLASH);
+ try{
+  if(reduced()){[bg,back,slash].forEach(e=>e.style.opacity=1);await wait(500);return}
+  bg.animate([{opacity:0},{opacity:1}],{duration:300,easing:'ease-out',fill:'forwards'});
+  const hit=async(c,fx,fy,power)=>{c.style.opacity=1;
+   await c.animate([{transform:`translate(${fx}px,${fy}px)`},{transform:'translate(0,0)'}],{duration:200,easing:'cubic-bezier(.6,0,1,.6)',fill:'forwards'}).finished;
+   const fl=el('div','zfx-rect',layer);place(fl,tr.left,tr.top,W,H);fl.style.background='#fff4e2';fl.animate([{opacity:.85},{opacity:0}],{duration:220,easing:'ease-out',fill:'forwards'});
+   box.animate([{transform:'scale(1)'},{transform:'scale(.92)',offset:.2},{transform:'scale(1.04)',offset:.55},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
+   shake([board(),layer],px,power,460);debris(layer,cx,cy,12,Math.max(60,W),px)};
+  await hit(slash,W*1.1,-H*1.1,4);
+  await wait(140);
+  await hit(back,-W*1.1,-H*1.1,6);
+  await wait(300);
+  await bleed(box,gx,gy,H);
+  await wait(200);
  }finally{layer.remove()}
 };
 
