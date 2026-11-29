@@ -43,15 +43,11 @@ const css=`
 .zfx-note small{font:400 10px/1 var(--pf,'184 Pixel',monospace);color:#ff9d94;letter-spacing:.1em;animation:zfxBlinkTxt 1s steps(1) infinite}
 @keyframes zfxBlinkTxt{50%{opacity:0}}
 /* locked slot: pixel red slot with two pixel chains corner to corner, no text */
-.slot.is-blocked{background:url('${DRIPS}') center/100% 100% no-repeat,url('${SLASH}') center/100% 100% no-repeat,url('${BACK}') center/100% 100% no-repeat,url('${BG}') center/100% 100% no-repeat!important;
+.slot.is-blocked{background:url('${SLASH}') center/100% 100% no-repeat,url('${BACK}') center/100% 100% no-repeat,url('${BG}') center/100% 100% no-repeat!important;
  image-rendering:pixelated;border:2px solid #0c0614!important;box-shadow:0 0 0 2px #ff4d4d!important}
 .slot.is-blocked{overflow:hidden}
-/* idle blood: two pixel drops keep forming under the rings and falling to the bottom of the slot */
-.slot.is-blocked:before,.slot.is-blocked:after{content:''!important;display:block!important;position:absolute;width:3.5%;min-width:3px;height:5%;background:#e0101f;box-shadow:1px 0 0 #120810,-1px 0 0 #120810,0 1px 0 #120810,inset 1px 1px 0 #ff6a5e;border-radius:0 0 2px 2px;
- left:29.5%;top:43%;z-index:3;pointer-events:none;transform-origin:top center;animation:zfxIdleDrip 3.2s cubic-bezier(.55,0,1,.45) .4s infinite;font-size:0}
-.slot.is-blocked:after{left:67%;top:43%;animation-duration:4.1s;animation-delay:1.9s}
-@keyframes zfxIdleDrip{0%{transform:scaleY(0);top:43%;opacity:1}30%{transform:scaleY(1);top:43%}42%{transform:scaleY(1.5);top:43.5%}80%{transform:scaleY(1.2);top:93%;opacity:1}81%,100%{top:93%;opacity:0}}
-@media (prefers-reduced-motion:reduce){.slot.is-blocked:before,.slot.is-blocked:after{animation:none;opacity:0}}
+.slot.is-blocked:before,.slot.is-blocked:after{content:none!important;display:none!important}
+.zfx-bd{position:absolute;z-index:3;pointer-events:none;background:#c40a18;box-shadow:1px 0 0 #120810,-1px 0 0 #120810,0 1px 0 #120810,inset 1px 1px 0 #ff5a4e;transform-origin:top center}
 .slot.is-blocked.zfx-new{animation:zfxIn .35s ease-out both}
 @keyframes zfxIn{from{opacity:0}to{opacity:1}}
 `;
@@ -134,7 +130,7 @@ window.zeroLockFX=async function(winner,target,slot,mine){
   debris(layer,cx,cy,24,Math.max(70,W*1.25),px);
   await wait(420);
   // 5. pixel blood drips from the rings and falls to the bottom of the slot
-  await bleed(box,gx,gy,H);stubs.style.opacity=1;
+  await bleed(box,gx,gy,H);
   await wait(250);
   // 6. notice window for each side
   await notice(slot,mine);
@@ -142,7 +138,9 @@ window.zeroLockFX=async function(winner,target,slot,mine){
  }finally{cleanup()}
 };
 // blood: each drip point swells into a stub, a drop stretches, breaks off, falls with gravity and splats
-async function bleed(box,gx,gy,H){const jobs=DRIP.map(([x,y,n],i)=>(async()=>{
+async function bleed(box,gx,gy,H){const src=(window.__zfxSlotPts&&window.__zfxSlotPts.length)?window.__zfxSlotPts:null;
+ const picks=src?Array.from({length:3+Math.floor(Math.random()*3)},()=>{const p=src[Math.floor(Math.random()*src.length)];return [p[0],p[1]-1,1+Math.floor(Math.random()*2)]}):DRIP;
+ const jobs=picks.map(([x,y,n],i)=>(async()=>{
   await wait(i*110+Math.random()*120);
   const w=Math.max(2,Math.round(gx)),stub=el('div','zfx-drip',box);Object.assign(stub.style,{left:Math.round(x*gx)+'px',top:Math.round(y*gy)+'px',width:w+'px',height:Math.round(n*gy)+'px'});
   await stub.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:320,easing:'ease-out',fill:'forwards'}).finished;
@@ -166,4 +164,50 @@ function notice(slot,mine){if(window.zfxNotice)return window.zfxNotice(slot,mine
  let closed=false;const close=()=>{if(closed)return;closed=true;clearTimeout(t);box.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.then(()=>{n.remove();done()})};
  const t=setTimeout(close,2800);n.addEventListener('click',close);
 })}
+
+/* ---- shared chain helpers: pixel chain drawn on any grid, drip points, falling blood drops ---- */
+const PAL={HI:'#ff7c70',RED:'#e8262e',SH:'#96101a',OUT:'#120810'};
+// "/" chain from bottom-left to top-right of a gw x gh grid, links every 7.2 cells (face rings alternate with edge links)
+function chainCanvas(gw,gh){const L=Math.hypot(gw,gh),ux=gw/L,uy=-gh/L,nx=-uy,ny=ux,cx=gw/2,cy=gh/2,STEP=7.2;
+ const face=new Int8Array(gw*gh),edge=new Int8Array(gw*gh),shade=new Float32Array(gw*gh),SS=3;
+ const stad=(u,v,a,b)=>{const d=Math.max(Math.abs(u)-(a-b),0);return Math.hypot(d,v)};
+ for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const i=y*gw+x;let fc=0,ec=0;
+  for(let sy=0;sy<SS;sy++)for(let sx=0;sx<SS;sx++){const dx=x+(sx+.5)/SS-cx,dy=y+(sy+.5)/SS-cy,u=dx*ux+dy*uy,v=dx*nx+dy*ny,k0=Math.round(u/STEP);
+   for(let k=k0-1;k<=k0+1;k++){const du=u-k*STEP;if(k%2===0){const d=stad(du,v,5.6,3.5);if(d>1.45&&d<=3.5){fc++;break}}else{if(stad(du,v,5,1.5)<=1.5){ec++;break}}}}
+  const dx=x+.5-cx,dy=y+.5-cy;shade[i]=dx*nx+dy*ny;
+  if(fc>=SS*SS/2)face[i]=1;else if(ec>=SS*SS/2)edge[i]=1}
+ const c=document.createElement('canvas');c.width=gw;c.height=gh;const g=c.getContext('2d');
+ const put=(x,y,col)=>{g.fillStyle=col;g.fillRect(x,y,1,1)};
+ const body=i=>face[i]||edge[i];
+ for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const i=y*gw+x;
+  if(body(i)){put(x,y,PAL.RED);continue}
+  const n=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const X=x+a,Y=y+b;return X>=0&&Y>=0&&X<gw&&Y<gh&&body(Y*gw+X)});if(n)put(x,y,PAL.OUT)}
+ // highlight / shadow rows: top edge of the chain body lighter, bottom edge darker
+ const img=g.getImageData(0,0,gw,gh),d=img.data,isRed=i=>d[i*4]===232&&d[i*4+1]===38,isT=i=>d[i*4+3]===0;
+ for(let y=1;y<gh-1;y++)for(let x=0;x<gw;x++){const i=y*gw+x;if(!isRed(i))continue;
+  const up=(y-1)*gw+x,dn=(y+1)*gw+x;if(!body(up)){d[i*4]=255;d[i*4+1]=124;d[i*4+2]=112}else if(!body(dn)){d[i*4]=150;d[i*4+1]=16;d[i*4+2]=26}}
+ // dark rim where an edge link passes under a face ring
+ for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const i=y*gw+x;if(!edge[i])continue;
+  if([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const X=x+a,Y=y+b;return X>=0&&Y>=0&&X<gw&&Y<gh&&face[Y*gw+X]})){d[i*4]=18;d[i*4+1]=8;d[i*4+2]=16}}
+ g.putImageData(img,0,0);c._face=face;return c}
+function mirror(src){const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const g=c.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(src,0,0);return c}
+// cells of a chain image where blood can gather: chain pixels with empty space right below them
+function dripPoints(canvas){const g=canvas.getContext('2d'),w=canvas.width,h=canvas.height,d=g.getImageData(0,0,w,h).data,a=i=>d[i*4+3],red=i=>d[i*4]>140&&d[i*4+1]<130;
+ const pts=[];for(let y=0;y<h-3;y++)for(let x=0;x<w;x++){const i=y*w+x;if(red(i)&&a((y+1)*w+x)&&!red((y+1)*w+x)&&!a((y+2)*w+x))pts.push([x,y+1])}return pts}
+// one drop: swells under the chain, stretches, falls with gravity to `floor` (px), splats, then is removed
+function drop(host,x,y,cell,floor){const w=Math.max(2,Math.round(cell)),h=Math.max(3,Math.round(cell*2)),e=document.createElement('div');e.className='zfx-bd';
+ Object.assign(e.style,{left:Math.round(x)+'px',top:Math.round(y)+'px',width:w+'px',height:h+'px'});host.appendChild(e);
+ const fall=Math.max(0,floor-y-h);
+ e.animate([{transform:'translateY(0) scaleY(0)'},{transform:'translateY(0) scaleY(1)',offset:.3},{transform:'translateY(0) scaleY(1.5)',offset:.42},{transform:`translateY(${fall}px) scaleY(1.2)`,offset:.95},{transform:`translateY(${fall}px) scaleY(.3)`}],
+  {duration:900+fall*2.4,easing:'cubic-bezier(.55,0,1,.45)'}).finished.then(()=>e.remove(),()=>e.remove())}
+window.zfxChains={chainCanvas,mirror,dripPoints,drop,PAL};
+// random blood on every locked slot, forever: drops spawn at random points under the slot's chains
+let slotPts=null;
+function loadSlotPts(){const imgs=['./icons/chain-slash.png','./icons/chain-back.png'].map(src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
+ Promise.all(imgs).then(list=>{const pts=[];list.forEach(im=>{if(!im)return;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);pts.push(...dripPoints(c))});slotPts={pts,gw:40,gh:60};window.__zfxSlotPts=pts})}
+loadSlotPts();
+setInterval(()=>{if(!slotPts||!slotPts.pts.length||document.hidden||reduced())return;
+ document.querySelectorAll('.slot.is-blocked').forEach(s=>{if(Math.random()>.4||s.querySelectorAll('.zfx-bd').length>2)return;
+  const r=s.getBoundingClientRect(),cw=r.width/slotPts.gw,ch=r.height/slotPts.gh,[x,y]=slotPts.pts[Math.floor(Math.random()*slotPts.pts.length)];
+  drop(s,x*cw-2,y*ch-2,cw,r.height-4)})},450);
 })();
