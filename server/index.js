@@ -110,7 +110,7 @@ function resolveRound(room){
  const combo=[];
  const pack=g.players[0].hp<=0&&g.players[1].hp<=0?undefined:[0,1].find(i=>winner===i&&isTriple(g.players[i],7));   // both at 0 HP: draw, even with 777
  if(pack!==undefined)combo.push({kind:'pack',owner:pack,title:'PACK JOT WIN',description:'Instant victory'});
- for(let p=0;p<2;p++)if(winner===p&&isTriple(g.players[p],0)){const target=1-p,slot=crypto.randomInt(3);g.players[target].nextLocked=slot;combo.push({kind:'zero',owner:p,title:'ZERO TO HERO CALL',description:'One enemy slot sealed next round',slot});}
+ for(let p=0;p<2;p++)if(winner===p&&isTriple(g.players[p],0)){const target=1-p,slot=crypto.randomInt(3);g.players[target].nextLocked=slot;combo.push({kind:'zero',owner:p,title:'FATE SEALED',description:'One enemy slot locked next round',slot});}
  for(let p=0;p<2;p++){   // these two fire whether or not the round was won
   const numbers=g.players[p].slots.map(c=>c?c.n:null),suits=g.players[p].slots.map(c=>c?c.suit:null);
   if(isCharge(g.players[p])){g.players[p].nextDraw=Math.max(g.players[p].nextDraw,2);combo.push({kind:'charge',owner:p,title:'CHARGE!!!',description:'Draws 2 cards next round',numbers,suits});}
@@ -119,7 +119,7 @@ function resolveRound(room){
  g.roundWinner=winner;g.bothPick=bothPick;
  g.lastResult={round:g.round,wins,damageTaken,slots:g.players.map(p=>p.slots),outcomes,roundWinner:winner,fullSweep:wins.includes(3)};
  g.history.push({round:g.round,cards:g.players.map(p=>p.slots.map(c=>c?{suit:c.suit,n:c.n}:null)),result:{wins,damageTaken}});
- const hold=combo.some(c=>c.kind==='pack'||c.kind==='zero')?COMBO_HOLD_MS:0;   // big combo screens stay up ~7 s
+ const hold=combo.some(c=>c.kind==='zero')?Math.max(COMBO_HOLD_MS,11000):combo.some(c=>c.kind==='pack')?COMBO_HOLD_MS:0;   // 777 screen ~7 s; FATE SEALED chains + notice ~11 s
  g.combo=combo;g.phase='reveal';g.deadline=Date.now()+REVEAL_MS+hold;broadcast(room);
  schedule(room,REVEAL_MS+hold,()=>{
    if(pack!==undefined)return endGame(room,pack,'PACK JOT WIN');

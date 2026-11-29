@@ -291,6 +291,8 @@ body{padding:8px 12px 12px}
 </head><body>
 <script src="./fx2.js?v=20261124a"></script>
 <script src="./pixel-icons.js?v=20261105c"></script>
+<script src="./fx-zero.js?v=20261129a"></script>
+<script src="./fx-zero-notes.js?v=20261129a"></script>
 <div class="app">
  <header class="top"><button type="button" id="tutBack" class="secondary top-back-btn" hidden>← BACK</button><h2 class="logo"><span class="h">1</span><span class="p">8</span><span class="s">4</span></h2><div class="header-actions"><button type="button" id="showTutorialGame" class="tutorial-open">? HOW TO PLAY</button><button type="button" id="forfeitButton" class="forfeit-button" hidden aria-label="Leave the match and forfeit">⎋ ESCAPE</button></div></header>
 
@@ -607,7 +609,7 @@ function isTriple(p,n){return S.slots[p].every(c=>c&&c.n===n)}
 function blockText(){const labels=[];if(S.endgameBlocked.length)labels.push(`FINAL ROUND: Both players have locked slots ${S.endgameBlocked.map(i=>i+1).join(', ')}`);for(let p=0;p<2;p++)if(S.blocked[p]!==null&&!S.endgameBlocked.includes(S.blocked[p]))labels.push(`${p===0?'YOU':'AI'} has slot ${S.blocked[p]+1} locked`);return labels.join(' · ')}
 function hpAlertClass(hp){if(hp<=5)return 'hp-c5';if(hp<=10)return 'hp-c10';if(hp<=15)return 'hp-c15';if(hp<=25)return 'hp-c25';if(hp<=50)return 'hp-c50';if(hp<=70)return 'hp-c70';return 'hp-c100'}
 function renderHud(){for(let p=0;p<2;p++){const hp=Math.max(0,S.hp[p]);$('hp'+p).innerHTML=hp+' <small>HP</small>';const bar=$('bar'+p),fill=bar.querySelector('i'),hud=document.querySelector(p===0?'.player-hud':'.enemy-hud');fill.style.width=hp+'%';bar.classList.toggle('low',hp<=30);hud.classList.remove('hp-c100','hp-c70','hp-c50','hp-c25','hp-c15','hp-c10','hp-c5');hud.classList.add(hpAlertClass(hp));hud.dataset.low=hp>0&&hp<=10?'10':hp>0&&hp<=20?'20':hp>0&&hp<=50?'50':'';$('deck'+p).textContent=S.deck[p].length;$('discard'+p).textContent=S.discard[p].length}$('backs1').innerHTML='<i></i>'.repeat(S.hand[1].length);{const oh=S.hand[1].length+S.slots[1].filter(Boolean).length,el=$('oppHandNum');if(el){el.textContent=oh;$('oppHandCount').classList.toggle('full',oh>=10)}}$('handCount').textContent=S.hand[0].length+' cards'}
-function renderSlots(){const prev=previousAICards();for(let i=0;i<3;i++){const a=S.slots[1][i],m=S.slots[0][i];const blockedAI=isBlocked(1,i),blockedMe=isBlocked(0,i);$('slot1'+i).innerHTML=blockedAI?'':a?(S.phase==='plan'?'<div class="card back" aria-label="Face-down AI card"></div>':cardHTML(a)) : '';$('prev1'+i).innerHTML=ghostCardHTML(prev[i]);$('slot0'+i).innerHTML=blockedMe?'':cardHTML(m);$('slot1'+i).classList.toggle('is-blocked',blockedAI);$('slot0'+i).classList.toggle('is-blocked',blockedMe);const sc=$('slot0'+i).querySelector('button.card');if(sc)sc.draggable=S.phase==='plan';$('slot0'+i).classList.toggle('target',S.phase==='plan'&&S.target===i&&!m&&!blockedMe);if(S.phase==='plan'||S.phase==='idle'){$('vs'+i).className='versus';$('vs'+i).innerHTML=`<span class="pill">${blockedAI||blockedMe?'🔒 '+(i+1):`${i+1} VS ${i+1}`}</span>`}}const alert=$('blockAlert'),txt=blockText();alert.hidden=!txt;alert.textContent=txt?`🔒 ${txt} · Place cards in the remaining open slots`:''}
+function renderSlots(){const prev=previousAICards();for(let i=0;i<3;i++){const a=S.slots[1][i],m=S.slots[0][i];const blockedAI=isBlocked(1,i),blockedMe=isBlocked(0,i);$('slot1'+i).innerHTML=blockedAI?'':a?(S.phase==='plan'?'<div class="card back" aria-label="Face-down AI card"></div>':cardHTML(a)) : '';$('prev1'+i).innerHTML=ghostCardHTML(prev[i]);$('slot0'+i).innerHTML=blockedMe?'':cardHTML(m);$('slot1'+i).classList.toggle('is-blocked',blockedAI);$('slot0'+i).classList.toggle('is-blocked',blockedMe);const sc=$('slot0'+i).querySelector('button.card');if(sc)sc.draggable=S.phase==='plan';$('slot0'+i).classList.toggle('target',S.phase==='plan'&&S.target===i&&!m&&!blockedMe);if(S.phase==='plan'||S.phase==='idle'){$('vs'+i).className='versus';$('vs'+i).innerHTML=`<span class="pill">${blockedAI||blockedMe?'LOCKED':`${i+1} VS ${i+1}`}</span>`}}const alert=$('blockAlert'),txt=blockText();alert.hidden=!txt;alert.textContent=txt?`🔒 ${txt} · Place cards in the remaining open slots`:''}
 
 function renderPlayedTracker(){
  const seen=new Set();
@@ -647,7 +649,7 @@ function updateButtonCore(){updateForfeitButton();const b=$('mainButton');b.clas
 function render(){renderHud();renderSlots();renderHand();updateButton();$('round').textContent=Math.max(1,S.round);$('limit').textContent=`/ ${S.duration}s`}
 async function newGame(){
  S.token++;const token=S.token;clearInterval(S.timer);S.hp=[100,100];S.deck=[makeDeck(0),makeDeck(1)];S.discard=[[],[]];S.hand=[[],[]];S.slots=[[null,null,null],[null,null,null]];
- S.messUp=[false,false];S.phase='dealing';S.round=0;S.target=null;S.result=null;S.canPick=false;S.pickIdx=[null,null];S.history=[];S.playerObservations=[];S.difficulty=$('aiDifficulty').value;$('difficultyStatus').textContent=S.difficulty==='hard'?'SUXVAT':S.difficulty.toUpperCase();S.dragId=null;S.animateHand.clear();S.blocked=[null,null];S.nextBlocked=[null,null];S.endgameBlocked=[];S.nextDraws=[1,1];S.roundHpStart=[100,100];S.kiantsBonus=null;resetStats();
+ S.messUp=[false,false];S.phase='dealing';S.round=0;S.target=null;S.result=null;S.canPick=false;S.pickIdx=[null,null];S.history=[];S.playerObservations=[];S.difficulty=$('aiDifficulty').value;$('difficultyStatus').textContent=S.difficulty==='hard'?'SUXVAT':S.difficulty.toUpperCase();S.dragId=null;S.animateHand.clear();S.blocked=[null,null];S.nextBlocked=[null,null];S.pendingZero=null;S.endgameBlocked=[];S.nextDraws=[1,1];S.roundHpStart=[100,100];S.kiantsBonus=null;resetStats();
  $('comboCelebration').hidden=true;$('comboCelebration').innerHTML='';closeDiscardPile();renderHistory();renderPreviousRound();$('overlay').hidden=true;updateForfeitButton();$('hand').innerHTML='';$('handCount').textContent='0 cards';render();msg('Dealing the opening five cards…');$('hand').closest('.hand-zone').classList.add('is-dealing');
  const firstCards=[initialThree(0),initialThree(1)];
  for(let i=0;i<5;i++){
@@ -771,11 +773,8 @@ async function endReveal(wins,outcomes){
   if(S.hp[0]<=0||S.hp[1]<=0){S.phase='over';updateButton();let title,text;if(S.hp[0]<=0&&S.hp[1]<=0){title='DRAW!';text='Both players ran out of HP.'}else if(S.hp[1]<=0){title='YOU WIN!';text='You defeated the AI.'}else{title='AI WINS!';text='Play again for a rematch.'}showDialog(title,text);return}
   let zeroText='';
   for(let p=0;p<2;p++)if(winner===p&&isTriple(p,0)){
-    countCombo(p,'000');const target=1-p;const slot=Math.floor(Math.random()*3);S.nextBlocked[target]=slot;
-    zeroText=`ZERO TO HERO CALL! ${target===0?"Your":"The AI’s"} slot ${slot+1} will be locked next round.`;
-  }
-  if(zeroText){
-    if(!await celebrateCombo('zero',winner,`${winner===0?'You locked an AI slot':'AI locked one of your slots'} for the next round!`,S.token))return;
+    countCombo(p,'000');const target=1-p;const slot=Math.floor(Math.random()*3);S.nextBlocked[target]=slot;S.pendingZero={w:p,t:target,s:slot};
+    zeroText=`FATE SEALED! ${target===0?"Your":"The AI’s"} slot ${slot+1} will be locked next round.`;
   }
   // CHARGE!!! (rising straight, any suits) and MESS UP!!! (falling straight, one suit) fire whether or not the round was won.
   if(!TUT.on||TUT.L[TUT.k].combos)for(let p=0;p<2;p++){
@@ -809,7 +808,7 @@ async function endReveal(wins,outcomes){
 }
 
 function markDiscards(){/* while the player chooses a discard, clear the win/lose glow and dimming so every played card reads as pickable */if(S.canPick)document.querySelectorAll('.slot .card.win,.slot .card.lose').forEach(c=>c.classList.remove('win','lose'));for(let i=0;i<3;i++){$('slot0'+i).querySelector('.card')?.classList.toggle('discarded',S.pickIdx[0]===i);$('slot0'+i).querySelector('.card')?.classList.toggle('pick',S.canPick)}/* Do not reveal AI discard */}
-function completeDiscardSelection(timedOut){if(S.phase!=='discard')return;if(S.canPick){const options=S.slots[0].map((c,i)=>c?i:-1).filter(i=>i>=0);if(S.pickIdx[0]===null&&options.length)S.pickIdx[0]=options[Math.floor(Math.random()*options.length)];S.canPick=false}clearInterval(S.timer);markDiscards();msg(timedOut?'Discard timer expired: a random card was discarded. Moving to next round.':'Card discarded. Moving to next round.');const tk=S.token;animateDiscards().then(()=>{if(tk===S.token)finishRound()})}
+function completeDiscardSelection(timedOut){if(S.phase!=='discard')return;if(S.canPick){const options=S.slots[0].map((c,i)=>c?i:-1).filter(i=>i>=0);if(S.pickIdx[0]===null&&options.length)S.pickIdx[0]=options[Math.floor(Math.random()*options.length)];S.canPick=false}clearInterval(S.timer);markDiscards();msg(timedOut?'Discard timer expired: a random card was discarded. Moving to next round.':'Card discarded. Moving to next round.');const tk=S.token;const z=S.pendingZero;S.pendingZero=null;/* FATE SEALED (000): the chain animation plays once the round is over, before the next round */(z&&window.zeroLockFX?window.zeroLockFX(z.w,z.t,z.s,z.w===0).catch(()=>{}):Promise.resolve()).then(()=>tk===S.token?animateDiscards():null).then(()=>{if(tk===S.token)finishRound()})}
 async function animateDiscards(){
  if(reducedMotion())return;
  const jobs=[];
@@ -1077,7 +1076,7 @@ Object.assign(TUT,{k:0,state:'play',
   const mk=(p,l)=>l.map(([suit,n])=>({id:`${p}-${suit}-${n}`,suit,n,origin:'hand'}));
   const mine=mk(0,L.hand),opp=mk(1,L.opp),used=new Set([...mine,...opp].map(c=>c.id));
   S.hp=[100,100];S.deck=[makeDeck(0).filter(c=>!used.has(c.id)),makeDeck(1).filter(c=>!used.has(c.id))];S.discard=[[],[]];S.hand=[mine,[]];S.slots=[[null,null,null],[null,null,null]];
-  S.messUp=[false,false];S.phase='dealing';S.round=0;S.target=null;S.result=null;S.canPick=false;S.pickIdx=[null,null];S.history=[];S.playerObservations=[];S.difficulty='easy';$('difficultyStatus').textContent='TRAINING';S.dragId=null;S.animateHand.clear();S.blocked=[null,null];S.nextBlocked=[null,null];S.endgameBlocked=[];S.nextDraws=[1,1];S.roundHpStart=[100,100];S.kiantsBonus=null;
+  S.messUp=[false,false];S.phase='dealing';S.round=0;S.target=null;S.result=null;S.canPick=false;S.pickIdx=[null,null];S.history=[];S.playerObservations=[];S.difficulty='easy';$('difficultyStatus').textContent='TRAINING';S.dragId=null;S.animateHand.clear();S.blocked=[null,null];S.nextBlocked=[null,null];S.pendingZero=null;S.endgameBlocked=[];S.nextDraws=[1,1];S.roundHpStart=[100,100];S.kiantsBonus=null;
   $('comboCelebration').hidden=true;closeDiscardPile();renderHistory();renderPreviousRound();$('overlay').hidden=true;$('forfeitButton').hidden=true;
   $('coach').hidden=false;$('coach').className='coach';
   startRound(true);
@@ -1222,7 +1221,7 @@ newGame=function(){CL.hist=[];CL.cur=null;const b=$('stdLogBtn');if(b)b.classLis
 
 const SUITN={hammer:'Hammer',paper:'Paper',scissors:'Scissors'};
 function clChip(c){return c?'<span class="lg-card '+c.suit+'">'+SUITS[c.suit].icon+'<b>'+c.n+'</b></span>':'<span class="lg-card none">—</span>'}
-const COMBO={'777':['7 7 7','won the match with three sevens'],'000':['ZERO TO HERO','locks one opponent slot next round'],'CHARGE!!!':['CHARGE!!!','draws 2 cards next round'],'MESS UP!!!':['MESS UP!!!','a random card from the opponent\'s hand goes back into the deck']};
+const COMBO={'777':['7 7 7','won the match with three sevens'],'000':['FATE SEALED','locks one opponent slot next round'],'CHARGE!!!':['CHARGE!!!','draws 2 cards next round'],'MESS UP!!!':['MESS UP!!!','a random card from the opponent\'s hand goes back into the deck']};
 function clRow(x){const o=x.o||{},who=o.w===0?'me':o.w===1?'ai':'tie';
  const res=o.w<0?'<span class="fxt num">TIE</span>':(o.direct?'DIRECT HIT ':'')+(o.w===0?'<span class="lg-who me">YOU</span> deal':'<span class="lg-who ai">AI</span> deals')+' <span class="fxt bonus">'+o.dmg+'</span>';
  return '<div class="lg-row cl-slot '+who+'">'+clChip(x.me)+'<span class="cl-vs">VS</span>'+clChip(x.ai)+'<div class="lg-main"><div class="lg-cap">SLOT '+(x.i+1)+(x.me?' · '+SUITN[x.me.suit]+' '+x.me.n:' · empty')+' vs '+(x.ai?SUITN[x.ai.suit]+' '+x.ai.n:'empty')+'</div><div class="lg-txt">'+res+'</div></div></div>'}
