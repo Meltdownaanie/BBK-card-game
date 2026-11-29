@@ -2,15 +2,15 @@
    zeroLockFX(winner, target, slot, mine) -> Promise<void>
    winner: row of the 000 cards (0 = slot0i player row, 1 = slot1i AI row)
    target: row that gets locked; slot: 0..2; mine: true when the local player made the combo.
-   The chains are the LOCK icon's two arms stretched to the slot (icons/chain-*.png, tools/make-chain-sprites.py),
-   drawn with image-rendering:pixelated; hard pixel outlines, no blurred glows; motion is smooth. */
+   The chains are pixel sprites on the slot's 30x45 grid (tools/make-chain-sprites.py): identical links on an exact
+   2:3 pixel slope, "\" mirrors "/". Hard pixel outlines, no blurred glows, no screen dimming; motion is smooth.
+   After the lock closes, pixel blood drips from the rings and falls to the bottom of the slot. */
 (function(){
-const ICON='./icons/fx-lock.png',BG='./icons/lock-bg.png',SLASH='./icons/chain-slash.png',HOT='./icons/chain-slash-hot.png',BACK='./icons/chain-back.png';
-const GW=64;                                   // slot pixel grid width (sprites are 64x90 = 5:7)
-const LINKS=[[.234,.739],[.489,.488],[.753,.211]]; // centres of the 3 links of the "/" chain (from the LOCK icon)
+const ICON='./icons/fx-lock.png',BG='./icons/lock-bg.png',SLASH='./icons/chain-slash.png',HOT='./icons/chain-slash-hot.png',BACK='./icons/chain-back.png',DRIPS='./icons/chain-drips.png';
+const GW=30,GH=45;                             // slot pixel grid (sprites are 30x45, stretched to the 5:7 slot)
+const LINKS=[[.2333,.7667],[.5,.5],[.7667,.2333]]; // the 3 face rings around the centre of the "/" chain
+const DRIP=[[6,40,3],[7,16,2],[14,28,3],[22,16,2],[23,40,3]]; // grid x, y, stub length (same as chain-drips.png)
 const css=`
-.zfx-dim{position:fixed;inset:0;z-index:140;pointer-events:none;opacity:0;background:#05000f;
- -webkit-mask:repeating-linear-gradient(0deg,#000 0 2px,#0008 2px 4px);mask:repeating-linear-gradient(0deg,#000 0 2px,#0008 2px 4px)}
 .zfx-layer{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden}
 .zfx-zero{position:fixed;left:0;top:0;font-family:var(--pn,'184 Pixel',monospace);line-height:1;-webkit-font-smoothing:none;font-smooth:never;
  text-shadow:3px 0 0 #120810,-3px 0 0 #120810,0 3px 0 #120810,0 -3px 0 #120810,3px 3px 0 #120810,-3px 3px 0 #120810,3px -3px 0 #120810,-3px -3px 0 #120810}
@@ -19,6 +19,7 @@ const css=`
 .zfx-box{position:fixed;overflow:hidden;border-radius:6px}
 .zfx-spr{position:absolute;inset:0;background:center/100% 100% no-repeat;image-rendering:pixelated;opacity:0}
 .zfx-rect{position:fixed;pointer-events:none;border-radius:2px}
+.zfx-drip{position:absolute;background:#e8262e;box-shadow:1px 0 0 #120810,-1px 0 0 #120810,0 1px 0 #120810;transform-origin:top center}
 .zfx-px{position:fixed;left:0;top:0;box-shadow:0 0 0 2px #120810}
 .zfx-note{position:fixed;inset:0;z-index:160;display:flex;align-items:center;justify-content:center;padding:18px;pointer-events:auto}
 .zfx-note .box{width:min(92vw,400px);display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 16px 16px;text-align:center;border-radius:8px;
@@ -30,7 +31,7 @@ const css=`
 .zfx-note small{font:400 10px/1 var(--pf,'184 Pixel',monospace);color:#9d8fc4;letter-spacing:.1em;animation:zfxBlinkTxt 1s steps(1) infinite}
 @keyframes zfxBlinkTxt{50%{opacity:0}}
 /* locked slot: pixel red slot with two pixel chains corner to corner, no text */
-.slot.is-blocked{background:url('${SLASH}') center/100% 100% no-repeat,url('${BACK}') center/100% 100% no-repeat,url('${BG}') center/100% 100% no-repeat!important;
+.slot.is-blocked{background:url('${DRIPS}') center/100% 100% no-repeat,url('${SLASH}') center/100% 100% no-repeat,url('${BACK}') center/100% 100% no-repeat,url('${BG}') center/100% 100% no-repeat!important;
  image-rendering:pixelated;border:2px solid #0c0614!important;box-shadow:0 0 0 2px #ff4d4d!important}
 .slot.is-blocked:before,.slot.is-blocked:after{content:none!important;display:none!important}
 .slot.is-blocked.zfx-new{animation:zfxIn .35s ease-out both}
@@ -38,7 +39,7 @@ const css=`
 `;
 function inject(){if(document.getElementById('zfxStyle'))return;const s=document.createElement('style');s.id='zfxStyle';s.textContent=css;document.head.appendChild(s)}
 inject();
-[ICON,BG,SLASH,HOT,BACK].forEach(src=>{const i=new Image();i.src=src});
+[ICON,BG,SLASH,HOT,BACK,DRIPS].forEach(src=>{const i=new Image();i.src=src});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const el=(tag,cls,parent)=>{const e=document.createElement(tag);e.className=cls;(parent||document.body).appendChild(e);return e};
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -59,14 +60,13 @@ window.zeroLockFX=async function(winner,target,slot,mine){
  inject();
  const tSlot=document.getElementById('slot'+target+slot);if(!tSlot)return;
  const srcSlots=[0,1,2].map(i=>document.getElementById('slot'+winner+i)).filter(Boolean);
- const dim=el('div','zfx-dim'),layer=el('div','zfx-layer');
- dim.animate([{opacity:0},{opacity:.55}],{duration:320,easing:'ease-out',fill:'forwards'});
- const tr=tSlot.getBoundingClientRect(),W=tr.width,H=tr.height,cx=tr.left+W/2,cy=tr.top+H/2,px=Math.max(2,Math.round(W/32));
+ const layer=el('div','zfx-layer');
+ const tr=tSlot.getBoundingClientRect(),W=tr.width,H=tr.height,cx=tr.left+W/2,cy=tr.top+H/2,px=Math.max(2,Math.round(W/32)),gx=W/GW,gy=H/GH;
  const box=el('div','zfx-box',layer);place(box,tr.left,tr.top,W,H);
- const bg=spr(box,BG),back=spr(box,BACK),slash=spr(box,SLASH),hot=spr(box,HOT);
- const cleanup=()=>{srcSlots.forEach(s=>s.classList.remove('zfx-glow'));layer.remove();dim.remove()};
+ const bg=spr(box,BG),back=spr(box,BACK),slash=spr(box,SLASH),hot=spr(box,HOT),stubs=spr(box,DRIPS);
+ const cleanup=()=>{srcSlots.forEach(s=>s.classList.remove('zfx-glow'));layer.remove()};
  try{
-  if(reduced()){[bg,slash,back].forEach(s=>s.style.opacity=1);await wait(700);await notice(slot,mine);return}
+  if(reduced()){[bg,slash,back,stubs].forEach(s=>s.style.opacity=1);await wait(700);await notice(slot,mine);return}
   // 1. the three 0 cards blink, their 0s pop up in the card's suit colour
   srcSlots.forEach(s=>s.classList.add('zfx-glow'));
   await wait(480);
@@ -79,7 +79,7 @@ window.zeroLockFX=async function(winner,target,slot,mine){
    {duration:360,delay:i*120,easing:'cubic-bezier(.3,1.4,.6,1)',fill:'forwards'}).finished));
   srcSlots.forEach(s=>s.classList.remove('zfx-glow'));
   // 2. arc to the target slot, each 0 lands on one link of the "/" diagonal
-  const zH=Math.max(16,W*.3);
+  const zH=Math.max(16,gx*9);
   await Promise.all(zeros.map((z,i)=>{const [fx,fy]=LINKS[i],ex=Math.round(tr.left+fx*W-z._w/2),ey=Math.round(tr.top+fy*H-z._h/2),sx=z._x,sy=z._y-34,k=zH/z._h,mx=(sx+ex)/2+(i-1)*56,my=Math.min(sy,ey)-100;
    return z.animate([{transform:`translate(${sx}px,${sy}px) scale(1.5)`},{transform:`translate(${mx}px,${my}px) scale(1.2)`,offset:.5},
     {transform:`translate(${ex}px,${ey}px) scale(${k*1.3})`,offset:.85},{transform:`translate(${ex}px,${ey}px) scale(${k})`}],
@@ -114,12 +114,30 @@ window.zeroLockFX=async function(winner,target,slot,mine){
    r.style.border=`${px*2}px solid ${k===1?'#fff4e2':'#ff3b3b'}`;r.style.boxShadow=`0 0 0 ${px}px #120810,inset 0 0 0 ${px}px #120810`;r.style.opacity=0;
    r.animate([{opacity:1,transform:'scale(.92)'},{opacity:1,transform:'scale(1.06)',offset:.6},{opacity:0,transform:'scale(1.12)'}],{duration:480,delay:k*80,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'})}
   debris(layer,cx,cy,24,Math.max(70,W*1.25),px);
-  await wait(860);
-  // 5. notice window for each side
+  await wait(420);
+  // 5. pixel blood drips from the rings and falls to the bottom of the slot
+  await bleed(box,gx,gy,H);stubs.style.opacity=1;
+  await wait(250);
+  // 6. notice window for each side
   await notice(slot,mine);
-  await Promise.all([layer.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease-in',fill:'forwards'}).finished,dim.animate([{opacity:.55},{opacity:0}],{duration:280,easing:'ease-in',fill:'forwards'}).finished]);
+  await Promise.all([layer.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease-in',fill:'forwards'}).finished]);
  }finally{cleanup()}
 };
+// blood: each drip point swells into a stub, a drop stretches, breaks off, falls with gravity and splats
+async function bleed(box,gx,gy,H){const jobs=DRIP.map(([x,y,n],i)=>(async()=>{
+  await wait(i*110+Math.random()*120);
+  const w=Math.max(2,Math.round(gx)),stub=el('div','zfx-drip',box);Object.assign(stub.style,{left:Math.round(x*gx)+'px',top:Math.round(y*gy)+'px',width:w+'px',height:Math.round(n*gy)+'px'});
+  await stub.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:320,easing:'ease-out',fill:'forwards'}).finished;
+  for(let r=0;r<2;r++){
+   const d=el('div','zfx-drip',box),top=Math.round((y+n)*gy),dh=Math.round(2*gy);Object.assign(d.style,{left:Math.round(x*gx)+'px',top:top+'px',width:w+'px',height:dh+'px'});
+   await d.animate([{transform:'scaleY(.2)'},{transform:'scaleY(1.5)'},{transform:'scaleY(1)'}],{duration:260,easing:'ease-in-out',fill:'forwards'}).finished;
+   const fall=Math.max(0,H-top-dh-Math.round(2*gy));
+   await d.animate([{transform:'translateY(0) scaleY(1)'},{transform:`translateY(${fall}px) scaleY(1.3)`}],{duration:240+fall*2.2,easing:'cubic-bezier(.55,0,1,.45)',fill:'forwards'}).finished;
+   d.remove();const sp=el('div','zfx-drip',box);Object.assign(sp.style,{left:Math.round((x-1)*gx)+'px',top:Math.round(H-3*gy)+'px',width:Math.round(3*gx)+'px',height:Math.max(2,Math.round(gy))+'px'});
+   sp.animate([{transform:'scaleX(.3)',opacity:1},{transform:'scaleX(1)',opacity:1,offset:.3},{transform:'scaleX(1.2)',opacity:0}],{duration:520,easing:'ease-out',fill:'forwards'});
+   await wait(120+Math.random()*200)}
+  stub.remove()})());
+ await Promise.all(jobs)}
 function notice(slot,mine){return new Promise(done=>{
  const n=el('div','zfx-note '+(mine?'win':'lose'));
  n.innerHTML=`<div class="box"><img src="${ICON}" alt="">`+(mine
