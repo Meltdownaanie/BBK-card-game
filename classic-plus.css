@@ -31,6 +31,7 @@ body:has(.overlay:not([hidden]):not(.std-modal)) .std-fxlog{visibility:hidden}
 #stdLogBody h4{margin:12px 0 4px;font:700 11px/1 var(--pf,monospace);letter-spacing:.08em;color:#ffcf33}
 #stdLogBody h4:first-child{margin-top:2px}
 .std-log-empty{color:#b9a9e6;font-size:13px;margin:6px 0}
+.slot.mine .card.tap1{outline:3px solid #ffcf33!important;outline-offset:3px}
 body:has(.overlay:not([hidden]):not(.std-modal)) .std-burst-star,body:has(.overlay:not([hidden]):not(.std-modal)) .jp-star,body:has(.overlay:not([hidden]):not(.std-modal)) .std-burst-ring{visibility:hidden}
 .jp-overlay{position:fixed;inset:0;z-index:1200;background:#05030c00;transition:background .55s ease;cursor:default}
 .jp-overlay.dim{background:#05030cdd}
@@ -99,6 +100,7 @@ body:has(.overlay:not([hidden]):not(.std-modal)) .std-burst-star,body:has(.overl
 .lg-row.me .lg-who{color:#4fd1c5;font-weight:700}.lg-row.ai .lg-who{color:#ff9a7a;font-weight:700}
 .lg-txt{font-size:13px;line-height:1.45;color:#efe6ff}
 @media (min-width:980px) and (min-height:600px){.std-logov .std-modal-box{width:min(500px,100%);max-height:86vh}}
+.fxt.kw{color:#d4b8ff;font-weight:700}
 /* classic-only log rows */
 .lg-row.cl-slot{align-items:center}
 .lg-row.cl-slot.tie{border-left-color:#8f84b5}
