@@ -482,7 +482,7 @@ function animateHpHit(p,dmg,before){if(dmg<=0)return;const hud=document.querySel
 async function celebrateCombo(kind,player,description,token){
  const overlay=$('comboCelebration');
  const combos={
-  pack:{number:7,name:'PACK JOT WIN',subtitle:'THE PERFECT SEVENS',effect:'INSTANT VICTORY',symbol:'✦'},
+  pack:{number:7,name:'777 HEAVEN',subtitle:'THE PERFECT SEVENS',effect:'INSTANT VICTORY',symbol:'✦'},
   zero:{number:0,name:'ZERO TO HERO CALL',subtitle:'FROM NOTHING TO POWER',effect:'ENEMY SLOT SEALED',symbol:'◈'},
   kiants:{number:9,name:'KIANTS GILLER',subtitle:'THE PRICE OF POWER',effect:'DOUBLE DAMAGE · BONUS DRAW',symbol:'✕'}
  };
@@ -755,7 +755,7 @@ async function endReveal(wins,outcomes){
     countCombo(packWinner,'777');S.stats.finish='777';
     const desc=packWinner===0?'You won the round with three sevens — instant victory!':'AI won the round with three sevens — instant victory!';
     if(!await celebrateCombo('pack',packWinner,desc,S.token))return;
-    S.phase='over';clearInterval(S.timer);updateButton();showDialog('🏆 PACK JOT WIN!',desc);return;
+    S.phase='over';clearInterval(S.timer);updateButton();showDialog(packWinner===0?'🏆 777 HEAVEN!':'AI WINS · 777 HEAVEN',desc);return;
   }
   let kiantsText='';
   if(kiantsLoser!==undefined){
@@ -1320,7 +1320,7 @@ function stdJackpot(w,token){return new Promise(res=>{
   if(!live())return end();await sleep(rm?0:250);if(!live())return end();
   // right after the three 7s light up: the headline appears above them (no sign board), the coins start falling
   const top=cy-(h0*sc)/2,hit=document.createElement('div');hit.className='jp-hit'+(w===0?'':' ai');hit.setAttribute('role','status');
-  hit.innerHTML='<div class="jp-hit-1">7 HEAVEN WIN</div><div class="jp-hit-2">'+(w===0?'YOU HIT A JACKPOT!':'AI HIT A JACKPOT!')+'</div>';
+  hit.innerHTML='<div class="jp-hit-1">7 HEAVEN WIN</div><div class="jp-hit-2">'+(w===0?'INSTANT WIN!':'AI · INSTANT WIN!')+'</div>';
   hit.style.left=cx+'px';hit.style.top=Math.max(8,top-18)+'px';document.body.appendChild(hit);extra.push(hit);ov.classList.add('win');
   const tPop=performance.now();
   if(!rm)extra.push(stdCoinRain());

@@ -505,7 +505,7 @@ function animateHpHit(p,dmg,before){if(dmg<=0)return;const hud=document.querySel
 async function celebrateCombo(kind,player,description,token){
  const overlay=$('comboCelebration');
  const combos={
-  pack:{number:7,name:'PACK JOT WIN',subtitle:'THE PERFECT SEVENS',effect:'INSTANT VICTORY',symbol:'✦'},
+  pack:{number:7,name:'777 HEAVEN',subtitle:'THE PERFECT SEVENS',effect:'INSTANT VICTORY',symbol:'✦'},
   zero:{number:0,name:'ZERO TO HERO CALL',subtitle:'FROM NOTHING TO POWER',effect:'ENEMY SLOT SEALED',symbol:'◈'},
   kiants:{number:9,name:'KIANTS GILLER',subtitle:'THE PRICE OF POWER',effect:'DOUBLE DAMAGE · BONUS DRAW',symbol:'✕'}
  };
@@ -968,7 +968,7 @@ async function endReveal(wins,outcomes){
   if(packWinner!==undefined){
     const desc=packWinner===0?'You won the round with three sevens — instant victory!':'AI won the round with three sevens — instant victory!';
     if(!await celebrateCombo('pack',packWinner,desc,S.token))return;
-    S.phase='over';clearInterval(S.timer);updateButton();showDialog('🏆 PACK JOT WIN!',desc);return;
+    S.phase='over';clearInterval(S.timer);updateButton();showDialog(packWinner===0?'🏆 777 HEAVEN!':'777 HEAVEN · YOU LOSE',desc);return;
   }
   let kiantsText='';
   if(kiantsLoser!==undefined){

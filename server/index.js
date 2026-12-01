@@ -109,7 +109,7 @@ function resolveRound(room){
  if(wins[0]===3||wins[1]===3){const loser=wins[0]===3?1:0;g.players[loser].hp-=5;damageTaken[loser]+=5;}
  const combo=[];
  const pack=g.players[0].hp<=0&&g.players[1].hp<=0?undefined:[0,1].find(i=>winner===i&&isTriple(g.players[i],7));   // both at 0 HP: draw, even with 777
- if(pack!==undefined)combo.push({kind:'pack',owner:pack,title:'PACK JOT WIN',description:'Instant victory'});
+ if(pack!==undefined)combo.push({kind:'pack',owner:pack,title:'777 HEAVEN',description:'Instant victory'});
  for(let p=0;p<2;p++)if(winner===p&&isTriple(g.players[p],0)){const target=1-p,slot=crypto.randomInt(3);g.players[target].nextLocked=slot;combo.push({kind:'zero',owner:p,title:'FATE SEALED',description:'One enemy slot locked next round',slot});}
  for(let p=0;p<2;p++){   // these two fire whether or not the round was won
   const numbers=g.players[p].slots.map(c=>c?c.n:null),suits=g.players[p].slots.map(c=>c?c.suit:null);
@@ -122,7 +122,7 @@ function resolveRound(room){
  const hold=combo.some(c=>c.kind==='zero')?Math.max(COMBO_HOLD_MS,11000):combo.some(c=>c.kind==='pack')?COMBO_HOLD_MS:0;   // 777 screen ~7 s; FATE SEALED chains + notice ~11 s
  g.combo=combo;g.phase='reveal';g.deadline=Date.now()+REVEAL_MS+hold;broadcast(room);
  schedule(room,REVEAL_MS+hold,()=>{
-   if(pack!==undefined)return endGame(room,pack,'PACK JOT WIN');
+   if(pack!==undefined)return endGame(room,pack,'777 HEAVEN');
    if(g.players[0].hp<=0||g.players[1].hp<=0){
      const a=g.players[0].hp,b=g.players[1].hp;
      return endGame(room,a<=0&&b<=0?-1:a<=0?1:0,'HP depleted');
