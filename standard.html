@@ -1679,15 +1679,16 @@ function fitManyHand(){const h=$('hand');if(!h)return;const phone=matchMedia('(m
  const total=Math.round(b.h+b.gap),row=Math.max(44,Math.min(72,Math.floor((total-12-12-4)/2)));
  h.style.setProperty('--hand-h',total+'px');h.style.setProperty('--hand-up',Math.round(b.gap)+'px');h.style.setProperty('--row-h',row+'px');h.style.setProperty('--row-s',(row/84).toFixed(3));h.style.setProperty('--row-f',Math.round(row*.4)+'px')}
 
-/* desktop / landscape: the hand area never changes height with the number of cards, so the board keeps its size.
+/* the hand area never changes height with the number of cards (0 to many), so the board keeps its size.
    With few cards we remember the hand's height and card width for this window size; with many cards (one overlapped row)
    the area is locked to that height and the cards keep that width. */
 function fitWideHand(h,phone){const key=innerWidth+'x'+innerHeight,b=fitWideHand.b;
  const clear=()=>{h.classList.remove('hand-lock');['height','min-height','--many-w'].forEach(k=>h.style.removeProperty(k))};
- if(phone){clear();return}
+ if(phone&&h.dataset.many==='1'){clear();return}   // phone, many cards: fitManyHand keeps the height
+ /* few or no cards (phones too): the hand area keeps the height it had with cards, so the board never grows when the hand empties */
  if(h.dataset.many!=='1'){h.classList.remove('hand-lock');h.style.removeProperty('height');h.style.removeProperty('--many-w');
   h.style.removeProperty('min-height');const c=h.querySelector('.hand-item .card'),hh=h.offsetHeight;
-  if(c&&hh>40)fitWideHand.b={key,h:Math.max(hh,b&&b.key===key?b.h:0),w:Math.max(c.offsetWidth,Math.round(c.offsetHeight*.7))};   // card width from its height (real card shape)
+  if(c&&hh>40)fitWideHand.b={key,h:hh,w:Math.max(c.offsetWidth,Math.round(c.offsetHeight*.7))};   // card width from its height (real card shape)
   if(fitWideHand.b&&fitWideHand.b.key===key)h.style.minHeight=fitWideHand.b.h+'px';return}
  if(!b||b.key!==key)return;
  h.classList.add('hand-lock');h.style.setProperty('height',b.h+'px','important');h.style.setProperty('min-height',b.h+'px','important');h.style.setProperty('--many-w',b.w+'px')}
