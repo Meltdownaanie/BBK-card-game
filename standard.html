@@ -176,6 +176,7 @@ body{padding:8px 12px 12px}
 
 .hand-zone.drop-target{outline:2px dashed #4cc47c;outline-offset:3px;background:#4cc47c14}
 .slot.mine .card[draggable=true],.hand .card[draggable=true]{touch-action:none;user-select:none;-webkit-user-select:none}
+@media (hover:none),(pointer:coarse){.card,.card *{-webkit-user-drag:none}}
 .drag-ghost{transform:none!important;opacity:.88;filter:drop-shadow(0 8px 15px #0008)}
 
 /* V17: secret-combo discovery celebration */
@@ -1641,6 +1642,11 @@ function parsePayload(value){
  return null;
 }
 let currentNativeDrag=null;
+/* phones/tablets: holding a card must never start the browser's own drag (it lifts a zoomed copy of the card) or open the long-press menu.
+   Touch players drag with the pointer code below; native drag-and-drop stays for the mouse only. */
+let lastPtr='mouse';document.addEventListener('pointerdown',e=>{lastPtr=e.pointerType||'mouse'},true);
+document.addEventListener('dragstart',e=>{if(lastPtr!=='mouse'&&e.target.closest?.('.card,.slot,.hand')){e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener('contextmenu',e=>{if(lastPtr!=='mouse'&&e.target.closest?.('.card,.slot,.hand'))e.preventDefault()},true);
 document.addEventListener('dragstart',e=>{
  if(S.phase!=='plan')return;
  const source=dragSourceFromElement(e.target);
