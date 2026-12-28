@@ -23,27 +23,53 @@ body *{letter-spacing:0!important}
 .tab{padding:11px 6px;border:0;border-radius:10px;background:var(--c-panel-in);color:var(--c-mute);font:700 14px var(--pf);cursor:pointer;box-shadow:0 0 0 3px var(--c-line),0 4px 0 3px var(--c-line)}
 .tab[aria-selected="true"]{background:var(--c-gold);color:var(--c-dark)}
 .panel{background:var(--c-panel);border-radius:14px;box-shadow:0 0 0 4px var(--c-line),0 6px 0 4px var(--c-line);padding:12px;margin:0 0 18px}
-.boss{--bc:var(--c-hammer)}.boss.paper{--bc:var(--c-paper)}.boss.scissors{--bc:var(--c-scissors)}
-.boss-h{display:flex;align-items:center;gap:10px;margin:0 0 10px}
-.boss-h img{width:34px;height:34px;image-rendering:pixelated;background:var(--c-ink);border-radius:8px;padding:3px;box-shadow:0 0 0 3px var(--bc)}
-.boss-h b{font-size:16px;color:var(--bc)}
-.boss-h small{display:block;font-size:10px;color:var(--c-mute);margin-top:2px}
-.boss-h .pct{margin-left:auto;font-size:12px;color:var(--c-mute)}
-.tier{padding:9px 0 4px;border-top:2px dashed #3a2d63}
-.tier:first-of-type{border-top:0}
-.tier-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:10px;color:var(--c-mute);margin-bottom:7px;line-height:1.5}
-.tier-h b{color:var(--c-ink);font-size:11px}.tier-h>span{white-space:nowrap}
-.tier.locked .tier-h b::after{content:" · LOCKED";color:#8f84b5}
-.nodes{display:flex;gap:8px;flex-wrap:wrap}
-.node{width:52px;height:52px;border:0;border-radius:10px;font:700 15px var(--pf);cursor:pointer;color:var(--c-dark);background:var(--bc);box-shadow:0 0 0 3px var(--c-line),0 4px 0 3px var(--c-line);position:relative}
-.node.cleared{background:#2b3f3a;color:var(--c-scissors)}
-.node.cleared::after{content:"✓";position:absolute;right:3px;top:1px;font-size:10px}
-.node.next{animation:nodePulse 1.2s ease-in-out infinite}
-.node.locked{background:#2a2148;color:#6d6390;cursor:not-allowed}
-.node.final{border-radius:50%}
-@keyframes nodePulse{50%{transform:translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){.node.next{animation:none}}
 .hint{font-size:10px;color:var(--c-mute);line-height:1.6;margin:0 0 12px;text-align:center}
+.rock,.b-rock{--bc:var(--c-hammer)}.b-paper{--bc:var(--c-paper)}.b-scissors{--bc:var(--c-scissors)}
+/* same background as the menu */
+body{background:#1a0d33!important}body::before{animation:none!important;background:radial-gradient(ellipse at 50% 35%,#4a2272 0,#2a1450 38%,#120a26 72%)!important;left:0;top:0;width:100%;height:100%;transform:none!important}
+/* 1. pick a boss */
+.bosses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 4px 16px}
+.bp{display:grid;justify-items:center;gap:7px;padding:11px 6px 10px;border:0;border-radius:12px;background:var(--c-panel-in);color:var(--c-ink);font:400 12px/1.2 var(--pf);cursor:pointer;box-shadow:0 0 0 3px var(--c-line),0 5px 0 3px var(--c-line),inset 0 5px 0 var(--bc)}
+.bp .pic{width:38px;height:44px;display:grid;place-items:center;border-radius:6px;background:var(--c-ink);box-shadow:0 0 0 2px var(--c-line)}.bp img{width:30px;height:30px;image-rendering:pixelated}
+.bp .bar,.d-hp .bar{display:block;width:100%;height:8px;border-radius:4px;background:#0c0614;overflow:hidden}.bp .bar u,.d-hp .bar u{display:block;height:100%;background:var(--bc)}
+.bp small{font-size:10px;color:var(--c-mute)}
+.bp[aria-selected=true]{background:#4a3586;box-shadow:0 0 0 3px var(--c-line),0 0 0 6px var(--c-ink),0 8px 0 6px var(--c-line),inset 0 5px 0 var(--bc)}
+/* 2. the road: 10 matches */
+.stage{display:grid;gap:16px;margin:0 4px}
+.map{position:relative;display:grid;gap:6px;padding:12px 10px 14px;border-radius:14px;background:#1d1238;box-shadow:0 0 0 4px var(--c-line),0 6px 0 4px var(--c-line),inset 0 0 0 3px #3a2d63}
+.row{padding:8px 0 6px}.row+.row{border-top:2px dashed #3a2d63}
+.row-h{display:flex;justify-content:space-between;gap:8px;margin:0 2px 9px;font-size:11px;color:var(--c-ink)}
+.row-h .t1{color:#6fb8ff}.row-h .t2{color:#c79bff}.row-h .t3{color:var(--c-goldstar)}
+.row-h .bonus{color:var(--c-mute);font-size:10px}.row-h .bonus.got{color:var(--c-scissors)}
+.road{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.road::before{content:"";position:absolute;top:22px;left:calc(50%/var(--n));right:calc(50%/var(--n));height:6px;margin-top:-1px;background:repeating-linear-gradient(90deg,#5a4596 0 10px,transparent 10px 18px)}
+.node{position:relative;display:grid;justify-items:center;align-content:start;gap:8px;min-width:0;padding:0 1px;border:0;background:none;color:var(--c-ink);font:400 9.5px/1.35 var(--pf);cursor:pointer;text-align:center}
+.node i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;font-size:17px;background:var(--bc);color:var(--c-dark);box-shadow:0 0 0 3px var(--c-line),0 4px 0 3px var(--c-line)}
+.node.final i{border-radius:50%}
+.node.cleared i{background:#24513f;color:#8ff0bd}
+.node.locked{color:#8a7fb0}.node.locked i{background:#2a2148;color:#6d6390}
+.node.next i{animation:nodePulse 1.2s ease-in-out infinite}
+.node[aria-current=true] i{box-shadow:0 0 0 3px var(--c-line),0 0 0 6px var(--c-gold),0 7px 0 6px var(--c-line)}.node[aria-current=true]{color:var(--c-gold)}
+.node:focus-visible,.bp:focus-visible{outline:3px solid var(--c-ink);outline-offset:4px;border-radius:12px}
+@keyframes nodePulse{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.node.next i{animation:none}}
+/* 3. the chosen match */
+.detail{padding:14px;border-radius:14px;background:var(--c-panel);box-shadow:0 0 0 4px var(--c-line),0 6px 0 4px var(--c-line),inset 0 5px 0 var(--bc);display:grid;gap:12px;align-content:start}
+.d-h small{display:block;font-size:10px;color:var(--c-mute);margin-bottom:7px}.d-h h2{margin:0;font:400 23px/1.1 var(--pf);color:var(--c-gold)}
+.d-rule{margin:0;font-size:13px;line-height:1.6;color:var(--c-ink)}
+.d-hp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.d-hp div{padding:9px 10px;border-radius:9px;background:var(--c-line);font-size:10px;color:var(--c-mute);display:grid;gap:6px}.d-hp b{font-weight:400;font-size:17px;color:var(--c-ink)}.d-hp .me{--bc:#6fd3a0}
+.d-l{font-size:10px;color:var(--c-mute);display:block;margin-bottom:7px}
+.d-cards{display:flex;flex-wrap:wrap;gap:5px}
+.mc{width:28px;height:36px;padding:0;border:0;border-radius:5px;background:var(--c-ink);color:var(--c-dark);font:400 12px/1 var(--pf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:inset 0 4px 0 var(--bc);cursor:pointer}.mc img{width:15px;height:15px;image-rendering:pixelated}
+.d-win{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--c-ink)}.d-win span{color:var(--c-goldstar)}
+.d-deck{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}
+.d-deck button,.d-deck a{min-height:48px;border:0;border-radius:10px;background:#3a2d63;color:var(--c-ink);font:400 13px/1.2 var(--pf);cursor:pointer;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center}
+.d-deck a b{font-weight:400;color:var(--c-gold)}.d-deck a small{font-size:9.5px;color:var(--c-mute)}
+.d-go{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:5}
+.d-go button{width:100%;min-height:58px;border:0;border-radius:13px;background:var(--c-gold);color:var(--c-dark);font:400 20px/1 var(--pf);cursor:pointer;box-shadow:0 0 0 4px var(--c-line),0 6px 0 4px var(--c-line)}
+.d-go button:disabled{background:#3a2d63;color:#a79bc4;font-size:12px;line-height:1.4;padding:0 12px;cursor:not-allowed}
+.d-go button:active:not(:disabled){transform:translateY(3px)}
+@media (min-width:900px){body.on-map{--cp-w:1020px}.stage{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.bosses{gap:14px}.bp{grid-template-columns:auto 1fr;justify-items:start;align-items:center;padding:14px;gap:6px 12px;font-size:15px}.bp .pic{grid-row:1/4}.map{padding:14px 18px 16px}.node{font-size:11px}.row{padding:12px 0 10px}}
 .demo{display:flex;gap:8px;justify-content:center;margin:6px 0 0}
 .demo button{padding:8px 10px;border:2px dashed #6d6390;border-radius:8px;background:transparent;color:#a79bc4;font:700 10px var(--pf);cursor:pointer}
 /* craft */
@@ -96,8 +122,8 @@ body *{letter-spacing:0!important}
   <div class="tabs" role="tablist"><button class="tab" role="tab" id="tabCampaign" aria-selected="true">CAMPAIGN</button><button class="tab" role="tab" id="tabCraft" aria-selected="false">CRAFT</button></div>
 
   <section id="viewCampaign">
-    <p class="hint">Beat every match of a tier to open the next tier of that boss. Every win gives stars. The first clear of a tier's last match gives a bonus.</p>
-    <div id="bosses"></div>
+    <div class="bosses" id="bosses" role="tablist" aria-label="Boss"></div>
+    <div class="stage" id="stage"><div class="map" id="map"></div><div class="detail" id="detail"></div></div>
   </section>
 
   <section id="viewCraft" hidden>
@@ -112,7 +138,9 @@ body *{letter-spacing:0!important}
 
 <div class="sheet" id="sheet" hidden><div class="sheet-box" role="dialog" aria-modal="true" id="sheetBox"></div></div>
 
-<script src="./std-core.js?v=20261129r"></script>
+<script src="./std-core.js?v=20261228a"></script>
+<script src="./stages.js?v=1"></script>
+<script src="./decks.js?v=1"></script>
 <script>
 (function(){
 const C=window.Std184,KEY='184.campaign.v1',RES='184.campaign.result';
@@ -138,14 +166,42 @@ function icon(s,size){return '<img src="./icons/'+s+'.png?v=20261105e" width="'+
 const SUITN=['hammer','paper','scissors'];
 /* ---- render ---- */
 function wallet(){$('wB').textContent=st.stars[0];$('wP').textContent=st.stars[1];$('wG').textContent=st.stars[2]}
+const DK=window.Decks184,PICK='184.campaign.pick',G=window.Stages184;
+let sel={b:'rock',k:null};
+const keys=b=>TIERS.flatMap((T,t)=>Array.from({length:T.n},(_,m)=>key(b,t,m)));
+const isOpen=k=>{const {b,t,m}=parseKey(k);return !!st.cleared[k]||matchOpen(b,t,m)};
+const nextKey=b=>keys(b).find(k=>!st.cleared[k])||keys(b)[9];
+const go=(b,k)=>{sel={b,k:k||nextKey(b)};st.sel=b;save();renderCampaign()};
+function pickedDeck(){let v=null;try{v=localStorage.getItem(PICK)}catch(e){}const own=c=>st.owned[c]>0,list=[{id:'best',name:'BEST OF MY CARDS',n:DK.fill([],own).length},...DK.all().map(d=>({id:d.id,name:d.name,n:d.cards.filter(own).length}))];
+ const i=Math.max(0,list.findIndex(d=>d.id===v));return {list,i,d:list[i]}}
 function renderCampaign(){
- $('bosses').innerHTML=BOSSES.map(B=>{let done=0;for(let t=0;t<3;t++)for(let m=0;m<TIERS[t].n;m++)if(st.cleared[key(B.id,t,m)])done++;
-  return '<div class="panel boss '+B.suit+'"><div class="boss-h">'+icon(B.suit,28)+'<div><b>'+B.name+'</b><small>3 tiers · 10 matches</small></div><span class="pct">'+done+' / 10</span></div>'+
-  TIERS.map((T,t)=>{const open=tierOpen(B.id,t);let nextFound=false;
-   return '<div class="tier'+(open?'':' locked')+'"><div class="tier-h"><span><b>TIER '+(t+1)+'</b> · AI '+T.level+'</span><span>★ '+T.stars+' / win · first clear +'+(T.bonus[0]||T.bonus[1]||T.bonus[2])+' '+COLN[t]+'</span></div><div class="nodes">'+
-   Array.from({length:T.n},(_,m)=>{const k=key(B.id,t,m),cl=!!st.cleared[k],op=matchOpen(B.id,t,m);let cls=cl?'cleared':op?'':'locked';if(!cl&&op&&!nextFound){cls+=' next';nextFound=true}
-    return '<button type="button" class="node '+cls+(m===T.n-1?' final':'')+'" data-k="'+k+'" '+(op||cl?'':'disabled aria-disabled="true"')+' aria-label="'+B.name+' tier '+(t+1)+' match '+(m+1)+(cl?' cleared':op?'':' locked')+'">'+(m+1)+'</button>'}).join('')+'</div></div>'}).join('')+'</div>'}).join('');
- $('bosses').querySelectorAll('.node:not([disabled])').forEach(n=>n.addEventListener('click',()=>openMatch(n.dataset.k)))}
+ if(!sel.k)sel={b:BOSSES.some(B=>B.id===st.sel)?st.sel:'rock',k:null};if(!sel.k)sel.k=nextKey(sel.b);
+ $('bosses').innerHTML=BOSSES.map(B=>{const n=keys(B.id).filter(k=>st.cleared[k]).length;
+  return '<button type="button" role="tab" class="bp b-'+B.id+'" data-b="'+B.id+'" aria-selected="'+(B.id===sel.b)+'"><span class="pic">'+icon(B.suit,30)+'</span><b style="font-weight:400">'+B.name.replace(' BOSS','')+'</b><span class="bar"><u style="width:'+n*10+'%"></u></span><small>'+n+' / 10</small></button>'}).join('');
+ const B=BOSSES.find(x=>x.id===sel.b),nk=nextKey(B.id);
+ $('stage').className='stage b-'+B.id;
+ $('map').innerHTML=TIERS.map((T,t)=>{const open=tierOpen(B.id,t),bn=Math.max(...T.bonus),got=st.bonus[B.id+'-'+(t+1)];
+  return '<div class="row"><div class="row-h"><span class="t'+(t+1)+'">TIER '+(t+1)+(open?'':' · LOCKED')+'</span><span class="bonus'+(got?' got':'')+'">'+(got?'✓ BONUS TAKEN':'CLEAR BONUS +'+bn+' '+COLN[t].toUpperCase()+' ★')+'</span></div><div class="road" style="--n:'+T.n+'">'+
+  Array.from({length:T.n},(_,m)=>{const k=key(B.id,t,m),cl=!!st.cleared[k],op=isOpen(k),S=G.get(k);
+   return '<button type="button" class="node'+(cl?' cleared':op?'':' locked')+(k===nk&&!cl?' next':'')+(t===2&&m===2?' final':'')+'" data-k="'+k+'" aria-current="'+(k===sel.k)+'" aria-label="Match '+(START[t]+m+1)+', '+S.name+(cl?', cleared':op?'':', locked')+'"><i>'+(cl?'✓':START[t]+m+1)+'</i>'+S.name+'</button>'}).join('')+'</div></div>'}).join('');
+ renderDetail();
+ $('bosses').querySelectorAll('.bp').forEach(e=>e.addEventListener('click',()=>go(e.dataset.b)));
+ $('map').querySelectorAll('.node').forEach(e=>e.addEventListener('click',()=>{go(sel.b,e.dataset.k);if(!matchMedia('(min-width:900px)').matches)$('detail').scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}))}
+const START=[0,4,7];
+function renderDetail(){const k=sel.k,{b,t,m,B}=parseKey(k),T=TIERS[t],S=G.get(k),hp=S.mod.hp,cl=!!st.cleared[k],op=isOpen(k),P=pickedDeck();
+ const cards=[];for(let tt=0;tt<=t;tt++)for(const n of TIERS[tt].nums)cards.push(C.parse(B.S+n));
+ const bonus=m===T.n-1&&!st.bonus[B.id+'-'+(t+1)]?Math.max(...T.bonus):0,mx=Math.max(...hp);
+ $('detail').innerHTML='<div class="d-h"><small>'+B.name+' · MATCH '+(START[t]+m+1)+' / 10 · AI '+T.level+'</small><h2>'+S.name+'</h2></div><p class="d-rule">'+esc(S.text)+'</p>'+
+  '<div class="d-hp"><div class="me">YOU<b>'+hp[0]+' HP</b><span class="bar"><u style="width:'+hp[0]*100/mx+'%"></u></span></div><div>BOSS<b>'+hp[1]+(S.mod.wave?' + '+S.mod.wave:'')+' HP</b><span class="bar"><u style="width:'+hp[1]*100/mx+'%"></u></span></div></div>'+
+  '<div><span class="d-l">BOSS EFFECT CARDS · TAP TO READ</span><div class="d-cards">'+cards.map(c=>'<button type="button" class="mc" data-c="'+c+'" aria-label="'+esc(C.VI(c))+'">'+icon(B.suit,15)+C.N(c)+'</button>').join('')+'</div></div>'+
+  '<div class="d-win">WIN <span>+'+T.stars+' ★</span>'+(bonus?' FIRST CLEAR <span>+'+bonus+' ★</span>':'')+(cl?' CLEARED':'')+'</div>'+
+  '<div><span class="d-l">YOUR DECK</span><div class="d-deck"><button type="button" data-step="-1" aria-label="Previous deck">◂</button><a href="./standard.html?campaign='+k+'" id="dDeck"><b>'+esc(P.d.name)+'</b><small>'+P.d.n+' effect card'+(P.d.n===1?'':'s')+' on · tap to edit</small></a><button type="button" data-step="1" aria-label="Next deck">▸</button></div></div>'+
+  '<div class="d-go"><button type="button" id="dGo"'+(op?'':' disabled')+'>'+(op?'▶ PLAY':'LOCKED · WIN MATCH '+(START[t]+m)+' FIRST')+'</button></div>';
+ $('dGo').addEventListener('click',()=>play(k));
+ $('dDeck').addEventListener('click',e=>{if(!op){e.preventDefault();return}st.playing=k;save()});
+ $('detail').querySelectorAll('.mc').forEach(e=>e.addEventListener('click',()=>sheet(cardHTML(+e.dataset.c)+'<div class="sheet-row"><button class="btn-go" id="shOk">OK</button></div>',{shOk:closeSheet})));
+ $('detail').querySelectorAll('[data-step]').forEach(e=>e.addEventListener('click',()=>{const n=P.list.length;try{localStorage.setItem(PICK,P.list[(P.i+ +e.dataset.step+n)%n].id)}catch(err){}renderDetail()}))}
+function play(k){if(!isOpen(k))return;st.playing=k;save();location.href='./standard.html?campaign='+encodeURIComponent(k)+'&go=1'}
 function renderCraft(){
  $('craftTiers').innerHTML=[0,1,2].map(t=>{const own=tierCards(t).filter(c=>st.owned[c]>0).length,tot=tierCards(t).length;
   return '<div class="craft-tier"><b>TIER '+(t+1)+'</b><button type="button" class="craft-btn t'+(t+1)+'" data-t="'+t+'" '+(st.stars[t]<COST[t]?'disabled':'')+'>CRAFT · '+COST[t]+' ★</button><small>'+own+' / '+tot+' cards · costs '+COST[t]+' '+COLN[t]+' stars (you have '+st.stars[t]+')</small></div>'}).join('');
@@ -162,23 +218,20 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
 function cardHTML(c){const s=SUITN[C.S(c)],f=C.FX[c];return '<div class="rcard '+s+'">'+icon(s,38)+'<b>'+C.N(c)+'</b></div><div class="rfx"><small>'+esc(C.VI(c))+' · TIER '+(C.tier(c)+1)+' · '+esc(f[0])+'</small>'+esc(f[1])+'</div>'}
 /* ---- matches ---- */
 function parseKey(k){const [b,t,m]=k.split('-');return {b,t:+t-1,m:+m-1,B:BOSSES.find(x=>x.id===b)}}
-function openMatch(k){const {t,m,B}=parseKey(k),T=TIERS[t],cl=!!st.cleared[k];
- const deck=[];for(let tt=0;tt<=t;tt++)for(const n of TIERS[tt].nums)deck.push(B.S+n);
- sheet('<h3>'+B.name+' · TIER '+(t+1)+' · MATCH '+(m+1)+' / '+T.n+'</h3><p>AI level '+T.level+'. The boss plays its '+B.suit+' effect cards up to Tier '+(t+1)+' ('+deck.map(x=>x.replace(/^[HPS]/,'')).join(', ')+').<br>You play with the effect cards you have crafted ('+ownedCount()+' / 30).<br>Win: '+T.stars+' stars'+(m===T.n-1&&!st.bonus[B.id+'-'+(t+1)]?' + first-clear bonus '+(T.bonus[0]||T.bonus[1]||T.bonus[2])+' '+COLN[t]:'')+'.'+(cl?' Already cleared: replay to farm stars.':'')+'</p><div class="sheet-row"><button class="btn-sec" id="shNo">BACK</button><button class="btn-go" id="shGo">▶ PLAY</button></div>',
- {shNo:closeSheet,shGo:()=>{st.playing=k;save();location.href='./standard.html?campaign='+encodeURIComponent(k)}})}
 function rollStars(t,n){const got=[];for(let i=0;i<n;i++){const r=Math.random(),d=DROP[t];got.push(r<d[0]?0:r<d[0]+d[1]?1:2)}return got}
 function applyResult(){let r=null;try{r=JSON.parse(localStorage.getItem(RES)||'null')}catch(e){}
  if(!r||!r.key||r.id===st.seen)return;st.seen=r.id;
  if(r.key!==st.playing){save();return}
- st.playing=null;const {b,t,m,B}=parseKey(r.key),T=TIERS[t];
- if(!r.won){save();render();sheet('<h3>DEFEAT</h3><p>'+B.name+' · Tier '+(t+1)+' · Match '+(m+1)+'.<br>No stars this time. Playing again costs nothing.</p><div class="sheet-row"><button class="btn-sec" id="shOk">OK</button><button class="btn-go" id="shRe">↻ RETRY</button></div>',{shOk:closeSheet,shRe:()=>openMatch(r.key)});return}
+ st.playing=null;const {b,t,m,B}=parseKey(r.key),T=TIERS[t],nm=G.get(r.key).name,why={time:'Time ran out. ',draw:'A draw is not a win. '}[r.reason]||'';sel={b,k:r.key};st.sel=b;
+ if(!r.won){save();render();sheet('<h3>DEFEAT</h3><p>'+B.name+' · Match '+(START[t]+m+1)+' · '+nm+'<br>'+why+'Playing again costs nothing. Try another deck, or craft a card.</p><div class="sheet-row"><button class="btn-sec" id="shOk">OK</button><button class="btn-go" id="shRe">↻ RETRY</button></div>',{shOk:closeSheet,shRe:()=>play(r.key)});return}
  const first=!st.cleared[r.key];st.cleared[r.key]=true;
  const got=rollStars(t,T.stars);got.forEach(c=>st.stars[c]++);
  let bonus='';const bk=B.id+'-'+(t+1);
  if(m===T.n-1&&first&&!st.bonus[bk]){st.bonus[bk]=true;T.bonus.forEach((n,c)=>st.stars[c]+=n);const c=T.bonus.findIndex(n=>n>0);bonus='<p>TIER '+(t+1)+' CLEARED! First-clear bonus: +'+T.bonus[c]+' '+COLN[c]+' stars.</p>'+'<div class="stars-won">'+Array.from({length:T.bonus[c]},(_,i)=>'<i class="'+COL[c]+'" style="animation-delay:'+(0.1*(got.length+i))+'s">★</i>').join('')+'</div>'}
  const open=t<2&&tierDone(b,t)&&first&&m===T.n-1?'<p>Tier '+(t+2)+' of the '+B.name+' is open.</p>':'';
+ const nx=nextKey(b),more=!st.cleared[nx];if(first&&more)sel.k=nx;
  save();render();
- sheet('<h3>VICTORY!</h3><p>'+B.name+' · Tier '+(t+1)+' · Match '+(m+1)+'</p><div class="stars-won">'+got.map((c,i)=>'<i class="'+COL[c]+'" style="animation-delay:'+(0.1*i)+'s">★</i>').join('')+'</div><p>+'+got.length+' stars ('+[0,1,2].map(c=>got.filter(x=>x===c).length?got.filter(x=>x===c).length+' '+COLN[c]:'').filter(Boolean).join(', ')+')</p>'+bonus+open+'<div class="sheet-row"><button class="btn-sec" id="shCraft">CRAFT</button><button class="btn-go" id="shOk">CONTINUE</button></div>',
+ sheet('<h3>VICTORY!</h3><p>'+B.name+' · Match '+(START[t]+m+1)+' · '+nm+'</p><div class="stars-won">'+got.map((c,i)=>'<i class="'+COL[c]+'" style="animation-delay:'+(0.1*i)+'s">★</i>').join('')+'</div><p>+'+got.length+' stars ('+[0,1,2].map(c=>got.filter(x=>x===c).length?got.filter(x=>x===c).length+' '+COLN[c]:'').filter(Boolean).join(', ')+')</p>'+bonus+open+'<div class="sheet-row"><button class="btn-sec" id="shCraft">CRAFT</button><button class="btn-go" id="shOk">'+(first&&more?'NEXT MATCH ▶':'CONTINUE')+'</button></div>',
   {shOk:closeSheet,shCraft:()=>{closeSheet();tab('craft')}})}
 /* ---- craft ---- */
 function craft(t){if(st.stars[t]<COST[t])return;st.stars[t]-=COST[t];
@@ -193,12 +246,12 @@ function cardSheet(c){const t=C.tier(c),n=st.owned[c]||0,back=COST[t]/2;
  sheet(cardHTML(c)+'<p>Owned: '+n+'.'+(n===1?' Uncrafting your only copy turns this card back into a plain card.':'')+'</p><div class="sheet-row"><button class="btn-sec" id="shOk">CLOSE</button><button class="'+(n===1?'btn-warn':'btn-go')+'" id="shUn">UNCRAFT +'+back+' ★</button></div>',
   {shOk:closeSheet,shUn:()=>{st.owned[c]=n-1;if(!st.owned[c])delete st.owned[c];st.stars[t]+=back;save();render();closeSheet()}})}
 /* ---- tabs ---- */
-function tab(which){const cr=which==='craft';$('viewCraft').hidden=!cr;$('viewCampaign').hidden=cr;$('tabCraft').setAttribute('aria-selected',cr);$('tabCampaign').setAttribute('aria-selected',!cr);$('cpTitle').textContent=cr?'CRAFT':'CAMPAIGN';
+function tab(which){const cr=which==='craft';$('viewCraft').hidden=!cr;$('viewCampaign').hidden=cr;$('tabCraft').setAttribute('aria-selected',cr);$('tabCampaign').setAttribute('aria-selected',!cr);$('cpTitle').textContent=cr?'CRAFT':'CAMPAIGN';document.body.classList.toggle('on-map',!cr);
  try{history.replaceState(null,'',cr?'#craft':'#campaign')}catch(e){}}
 $('tabCampaign').addEventListener('click',()=>tab('campaign'));$('tabCraft').addEventListener('click',()=>tab('craft'));
 /* ---- demo helpers ---- */
 $('demoStars').addEventListener('click',()=>{st.stars=st.stars.map(n=>n+40);save();render()});
-$('demoReset').addEventListener('click',()=>sheet('<h3>RESET?</h3><p>Clears all campaign progress, stars and crafted cards on this device.</p><div class="sheet-row"><button class="btn-sec" id="shNo">CANCEL</button><button class="btn-warn" id="shYes">RESET</button></div>',{shNo:closeSheet,shYes:()=>{st=fresh();save();render();closeSheet()}}));
+$('demoReset').addEventListener('click',()=>sheet('<h3>RESET?</h3><p>Clears all campaign progress, stars and crafted cards on this device.</p><div class="sheet-row"><button class="btn-sec" id="shNo">CANCEL</button><button class="btn-warn" id="shYes">RESET</button></div>',{shNo:closeSheet,shYes:()=>{st=fresh();sel={b:'rock',k:null};save();render();closeSheet()}}));
 render();tab(location.hash==='#craft'?'craft':'campaign');applyResult();
 window.__CP={get st(){return st},render,craft,applyResult};   // test hook
 })();

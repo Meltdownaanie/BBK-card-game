@@ -75,7 +75,36 @@ const KEYWORDS = [
 ];
 
 const MAXHP = 150;   // Standard starts at 150 HP (Classic: 100); healing caps here too
-function newGame(activeA, activeB) {
+/* Campaign match rules (stages.js). g.mod = the rule data (null in a normal game), g.ms = its state in this match, g.max = HP cap per side.
+   ms: wave / phase (1 or 2) · wild (rule of this round: 0 rain, 1 suit, 2 slot, 3 double) · arg · ev (what happened, for the screen) */
+const maxHp = (g, p) => g.max ? g.max[p] : MAXHP;
+function modRound(g) {   // rules that are set up at the start of a round
+  const m = g.mod, st = g.ms;
+  const ch = m.chain || (m.phase && st.phase === 2 && m.phase.chain); if (ch && g.round % ch === 0) g.ban[0] |= 1 << ri(3);
+  if (m.wild) { let w = ri(4); if (w === st.wild) w = (w + 1 + ri(3)) % 4; st.wild = w; st.arg = -1;
+    if (w === 1) { st.arg = ri(3); g.ban[0] |= 1 << st.arg; g.ban[1] |= 1 << st.arg; }
+    if (w === 2) { st.arg = ri(3); g.blocked = [st.arg, st.arg]; } }
+}
+function modStart(g, m) { g.mod = m; g.ms = { wave: 1, phase: 1, wild: -1, arg: -1, ev: [] }; if (m.hp) { g.hp = [m.hp[0], m.hp[1]]; g.max = [m.hp[0], m.hp[1]]; } modRound(g); }
+function modDamage(g, d) {
+  const m = g.mod, st = g.ms; if (m.wild && st.wild === 3) { d[0] *= 2; d[1] *= 2; }
+  if (m.phase && m.phase.hit && st.phase === 2 && d[0] > 0) d[0] += m.phase.hit;
+  if (m.armor) d[1] = Math.max(0, d[1] - m.armor);
+}
+function modAfter(g) {   // right after the round's damage; the normal "HP is 0" check has already run
+  const m = g.mod, st = g.ms;
+  if (g.over && g.reason === 'hp' && g.winner === 0 && m.wave && st.wave === 1) { st.wave = 2; g.over = false; g.winner = -1; g.reason = ''; g.hp[1] = m.wave; g.max = [g.max ? g.max[0] : MAXHP, m.wave]; st.ev.push('wave'); }
+  if (g.over) return;
+  if (m.survive && g.round >= m.survive) { g.over = true; g.winner = 0; g.reason = 'survive'; return; }
+  if (m.limit && g.round >= m.limit) { g.over = true; g.winner = 1; g.reason = 'time'; return; }
+  if (m.phase && st.phase === 1 && g.hp[1] <= m.phase.at) { st.phase = 2; st.ev.push('phase'); }
+}
+function modEnd(g, on) {   // end of the round, before the next one is set up
+  const m = g.mod, st = g.ms, r = m.rain || (m.wild && st.wild === 0 ? 8 : 0);
+  if (r) { for (let p = 0; p < 2; p++) g.hp[p] = Math.max(1, g.hp[p] - r); st.ev.push('rain'); }
+  if (m.phase && m.phase.drop && st.phase === 2 && g.hand[0].length > 1) { const x = g.hand[0][ri(g.hand[0].length)]; take(g.hand[0], x); if (!discardCard(g, 0, x, true, on)) g.hand[0].push(x); st.ev.push('drop:' + x); }
+}
+function newGame(activeA, activeB, mod) {
   const g = { hp: [MAXHP, MAXHP], deck: [[], []], hand: [[], []], disc: [[], []], eff: [0, 0], active: [activeA, activeB], cnt: [0, 0], dn: [0, 0], drawTrig: [0, 0], drawnN: [0, 0],
     dbl: [false, false], dblNext: [false, false], ban: [0, 0], nextBan: [0, 0], blocked: [-1, -1], nextBlocked: [-1, -1], nextDraw: [1, 1], messUp: [false, false],
     h9: [false, false], round: 1, over: false, winner: -1, reason: '', trig: null, log: null, ask: null, human: -1 };
@@ -85,6 +114,7 @@ function newGame(activeA, activeB) {
     while (g.hand[p].length < 5) g.hand[p].push(d.pop());
     g.deck[p] = d;
   }
+  if (mod) modStart(g, mod);
   return g;
 }
 /* Copy for look-ahead and for replaying a round: no log, no questions (the AI heuristics answer every choice). */
@@ -92,7 +122,8 @@ function clone(g) {
   return { hp: [g.hp[0], g.hp[1]], deck: [g.deck[0].slice(), g.deck[1].slice()], hand: [g.hand[0].slice(), g.hand[1].slice()], disc: [g.disc[0].slice(), g.disc[1].slice()],
     eff: [g.eff[0], g.eff[1]], active: g.active, cnt: [g.cnt[0], g.cnt[1]], dn: [g.dn[0], g.dn[1]], drawTrig: [g.drawTrig[0], g.drawTrig[1]], drawnN: [g.drawnN[0], g.drawnN[1]],
     dbl: [g.dbl[0], g.dbl[1]], dblNext: [g.dblNext[0], g.dblNext[1]], ban: [g.ban[0], g.ban[1]], nextBan: [g.nextBan[0], g.nextBan[1]], blocked: [g.blocked[0], g.blocked[1]], nextBlocked: [g.nextBlocked[0], g.nextBlocked[1]],
-    nextDraw: [g.nextDraw[0], g.nextDraw[1]], messUp: [g.messUp[0], g.messUp[1]], h9: [g.h9[0], g.h9[1]], round: g.round, over: false, winner: -1, reason: '', trig: null, log: null, ask: null, human: -1 };
+    nextDraw: [g.nextDraw[0], g.nextDraw[1]], messUp: [g.messUp[0], g.messUp[1]], h9: [g.h9[0], g.h9[1]], round: g.round, over: false, winner: -1, reason: '', trig: null, log: null, ask: null, human: -1,
+    mod: g.mod || null, ms: g.ms ? { wave: g.ms.wave, phase: g.ms.phase, wild: g.ms.wild, arg: g.ms.arg, ev: g.ms.ev.slice() } : null, max: g.max || null };
 }
 const take = (arr, c) => { const i = arr.indexOf(c); if (i < 0) return false; arr.splice(i, 1); return true; };
 /* A card is "chosen to be discarded". dn = times the owner was discarded (any cause, shown only).
@@ -262,8 +293,9 @@ function resolve(g, rows) {
     heal[p] = h > 0 ? h + b : 0;
     dmgTo[o] = Math.max(0, (pre[o] > 0 ? pre[o] + b : 0) - reduce[o]);
   }
+  if (g.mod) modDamage(g, dmgTo);
   const before = [g.hp[0], g.hp[1]];
-  for (let p = 0; p < 2; p++) g.hp[p] = Math.min(MAXHP, g.hp[p] - dmgTo[p] + heal[p]);
+  for (let p = 0; p < 2; p++) g.hp[p] = Math.min(maxHp(g, p), g.hp[p] - dmgTo[p] + heal[p]);
   // round winner
   const shortened = g.blocked[0] >= 0 || g.blocked[1] >= 0 || rows[0].includes(-1) || rows[1].includes(-1);
   let winner = -1;
@@ -276,6 +308,7 @@ function resolve(g, rows) {
   if (winner >= 0 && triple(winner, 7) && !(g.hp[0] <= 0 && g.hp[1] <= 0)) {   // 777 only for the round winner; both at 0 HP is a draw
     g.over = true; g.winner = winner; g.reason = 'pack'; combo.pack = winner; }
   if (!g.over && (g.hp[0] <= 0 || g.hp[1] <= 0)) { g.over = true; g.winner = g.hp[0] <= 0 && g.hp[1] <= 0 ? -1 : g.hp[0] <= 0 ? 1 : 0; g.reason = 'hp'; }
+  if (g.mod) modAfter(g);
   if (!g.over) {
     if (winner >= 0 && triple(winner, 0)) { g.nextBlocked[1 - winner] = ri(3); combo.zero = winner; }
     for (let p = 0; p < 2; p++) {
@@ -307,7 +340,9 @@ function finishRound(g, rows, ctx, chooseDiscard, lossPick) {   // lossPick[p]: 
   for (let p = 0; p < 2; p++) { if (g.dblNext[p]) { g.dbl[p] = true; g.dblNext[p] = false; } }
   g.ban = [g.nextBan[0], g.nextBan[1]]; g.nextBan = [0, 0];
   g.blocked = [g.nextBlocked[0], g.nextBlocked[1]]; g.nextBlocked = [-1, -1];
+  if (g.mod) modEnd(g, on);
   g.round++;
+  if (g.mod) modRound(g);
   const allOn = [true, true]; const drawn = [[], []];
   for (let p = 0; p < 2; p++) {
     let n = g.nextDraw[p]; g.nextDraw[p] = 1;
@@ -419,7 +454,7 @@ const PRESETS = {
   'Discard counter': ['S1','S2','S3','H2','H3','P0','H0','P3','S0','S4','S6','S5','P5','H4','H6','S7','S8','S9','H9'],
   'Control / heal': ['H0','H3','P0','S1','P1','P2','P3','H2','S3','H4','H6','P5','S6','S5','H5','H8','H9','S9','P7'],
 };
-const api = { MAXHP, KEYWORDS, newGame, clone, resolve, finishRound, outcomes, blockedSides, legalRows, randomRow, planExpert, chooseDiscardSmart, playGame, mask, unmask, limits, validDeck, parse, NAME, VI, SUIT_VI, FX, PRESETS, tier, bit, S, N, allowed, withoutRow, keepValue,
+const api = { MAXHP, maxHp, KEYWORDS, newGame, clone, resolve, finishRound, outcomes, blockedSides, legalRows, randomRow, planExpert, chooseDiscardSmart, playGame, mask, unmask, limits, validDeck, parse, NAME, VI, SUIT_VI, FX, PRESETS, tier, bit, S, N, allowed, withoutRow, keepValue,
   setSeed: s => { seed = s | 0; }, getSeed: () => seed, rnd, ri };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Std184 = api;
 

@@ -388,3 +388,7 @@ html,body,.slot,.card{touch-action:manipulation}
 .db-swap button,.db-in{display:grid;grid-template-columns:58px minmax(0,1fr);gap:11px;align-items:center;width:100%;margin:0 0 8px;padding:8px;border:0;border-radius:10px;background:#160d2c;color:inherit;font:400 11.5px/1.4 var(--pf);text-align:left;cursor:pointer}.db-in{background:#3a2d63;cursor:default;margin-bottom:14px}.db-in p{margin:0}
 .db-swap .db-x{display:block;min-height:46px;margin:4px 0 0;background:#4a3a7a;text-align:center;font-size:13px}
 .std-builder button:focus-visible,.db-swap button:focus-visible,.db-name input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* campaign match rule */
+.cp-of{font-size:.72em;opacity:.8}
+.modepill[data-cp]{cursor:pointer}.modepill[data-cp] #difficultyStatus{color:var(--c-gold)}
+.std-line.rule{color:var(--c-gold)}

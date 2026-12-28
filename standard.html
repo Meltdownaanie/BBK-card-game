@@ -924,6 +924,10 @@ html,body,.slot,.card{touch-action:manipulation}
 .db-swap button,.db-in{display:grid;grid-template-columns:58px minmax(0,1fr);gap:11px;align-items:center;width:100%;margin:0 0 8px;padding:8px;border:0;border-radius:10px;background:#160d2c;color:inherit;font:400 11.5px/1.4 var(--pf);text-align:left;cursor:pointer}.db-in{background:#3a2d63;cursor:default;margin-bottom:14px}.db-in p{margin:0}
 .db-swap .db-x{display:block;min-height:46px;margin:4px 0 0;background:#4a3a7a;text-align:center;font-size:13px}
 .std-builder button:focus-visible,.db-swap button:focus-visible,.db-name input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* campaign match rule */
+.cp-of{font-size:.72em;opacity:.8}
+.modepill[data-cp]{cursor:pointer}.modepill[data-cp] #difficultyStatus{color:var(--c-gold)}
+.std-line.rule{color:var(--c-gold)}
 </style>
 </head><body>
 <script src="./fx2.js?v=20261124a"></script>
@@ -1031,7 +1035,8 @@ html,body,.slot,.card{touch-action:manipulation}
 </div>
 </div></div>
 <script src="./bbk-account.js?v=20261105h"></script>
-<script src="./std-core.js?v=20261129r"></script>
+<script src="./std-core.js?v=20261228a"></script>
+<script src="./stages.js?v=1"></script>
 <script src="./decks.js?v=1"></script>
 <script src="./bot-brain.js?v=20261107a"></script>
 <script>
@@ -1277,8 +1282,8 @@ function roundWinner(wins,outcomes){const byDmg=()=>{if(!outcomes)return -1;cons
 function isTriple(p,n){return S.slots[p].every(c=>c&&c.n===n)}
 function blockText(){const labels=[];if(S.endgameBlocked.length)labels.push(`FINAL ROUND: Both players have locked slots ${S.endgameBlocked.map(i=>i+1).join(', ')}`);for(let p=0;p<2;p++)if(S.blocked[p]!==null&&!S.endgameBlocked.includes(S.blocked[p]))labels.push(`${p===0?'YOU':'AI'} has slot ${S.blocked[p]+1} locked`);return labels.join(' · ')}
 function hpAlertClass(hp){if(hp<=5)return 'hp-c5';if(hp<=10)return 'hp-c10';if(hp<=15)return 'hp-c15';if(hp<=25)return 'hp-c25';if(hp<=50)return 'hp-c50';if(hp<=70)return 'hp-c70';return 'hp-c100'}
-function renderHud(){try{stdHud()}catch(e){}for(let p=0;p<2;p++){const hp=Math.max(0,S.hp[p]),pc=Math.round(hp*100/window.Std184.MAXHP);$('hp'+p).innerHTML=hp+' <small>HP</small>';const bar=$('bar'+p),fill=bar.querySelector('i'),hud=document.querySelector(p===0?'.player-hud':'.enemy-hud');fill.style.width=pc+'%';bar.classList.toggle('low',pc<=30);hud.classList.remove('hp-c100','hp-c70','hp-c50','hp-c25','hp-c15','hp-c10','hp-c5');hud.classList.add(hpAlertClass(pc));hud.dataset.low=hp>0&&pc<=10?'10':hp>0&&pc<=20?'20':hp>0&&pc<=50?'50':'';$('deck'+p).textContent=S.deck[p].length;$('discard'+p).textContent=S.discard[p].length}$('backs1').innerHTML='<i></i>'.repeat(S.hand[1].length);{const oh=S.hand[1].length+S.slots[1].filter(Boolean).length,el=$('oppHandNum');if(el){el.textContent=oh;$('oppHandCount').classList.toggle('full',oh>=10)}}$('handCount').textContent=S.hand[0].length+' cards'}
-function renderSlots(){const prev=previousAICards();for(let i=0;i<3;i++){const a=S.slots[1][i],m=S.slots[0][i];const blockedAI=isBlocked(1,i),blockedMe=isBlocked(0,i);$('slot1'+i).innerHTML=blockedAI?'':a?(S.phase==='plan'?'<div class="card back" aria-label="Face-down AI card"></div>':cardHTML(a)) : '';$('prev1'+i).innerHTML=ghostCardHTML(prev[i]);$('slot0'+i).innerHTML=blockedMe?'':cardHTML(m);$('slot1'+i).classList.toggle('is-blocked',blockedAI);$('slot0'+i).classList.toggle('is-blocked',blockedMe);const sc=$('slot0'+i).querySelector('button.card');if(sc)sc.draggable=S.phase==='plan';$('slot0'+i).classList.toggle('target',S.phase==='plan'&&S.target===i&&!m&&!blockedMe);if(S.phase==='plan'||S.phase==='idle'){$('vs'+i).className='versus';$('vs'+i).innerHTML=`<span class="pill">${blockedAI||blockedMe?'LOCKED':`${i+1} VS ${i+1}`}</span>`}}const alert=$('blockAlert'),txt=blockText();alert.hidden=!txt;alert.textContent=txt?`🔒 ${txt} · Place cards in the remaining open slots`:''}
+function renderHud(){try{stdHud()}catch(e){}for(let p=0;p<2;p++){const hp=Math.max(0,S.hp[p]),pc=Math.min(100,Math.round(hp*100/(STD.g?window.Std184.maxHp(STD.g,p):150)));$('hp'+p).innerHTML=hp+' <small>HP</small>';const bar=$('bar'+p),fill=bar.querySelector('i'),hud=document.querySelector(p===0?'.player-hud':'.enemy-hud');fill.style.width=pc+'%';bar.classList.toggle('low',pc<=30);hud.classList.remove('hp-c100','hp-c70','hp-c50','hp-c25','hp-c15','hp-c10','hp-c5');hud.classList.add(hpAlertClass(pc));hud.dataset.low=hp>0&&pc<=10?'10':hp>0&&pc<=20?'20':hp>0&&pc<=50?'50':'';$('deck'+p).textContent=S.deck[p].length;$('discard'+p).textContent=S.discard[p].length}$('backs1').innerHTML='<i></i>'.repeat(S.hand[1].length);{const oh=S.hand[1].length+S.slots[1].filter(Boolean).length,el=$('oppHandNum');if(el){el.textContent=oh;$('oppHandCount').classList.toggle('full',oh>=10)}}$('handCount').textContent=S.hand[0].length+' cards'}
+function renderSlots(){const prev=previousAICards();for(let i=0;i<3;i++){const a=S.slots[1][i],m=S.slots[0][i];const blockedAI=isBlocked(1,i),blockedMe=isBlocked(0,i);$('slot1'+i).innerHTML=blockedAI?'':a?(S.phase==='plan'&&STD.openSlot!==i?'<div class="card back" aria-label="Face-down AI card"></div>':cardHTML(a)) : '';$('prev1'+i).innerHTML=ghostCardHTML(prev[i]);$('slot0'+i).innerHTML=blockedMe?'':cardHTML(m);$('slot1'+i).classList.toggle('is-blocked',blockedAI);$('slot0'+i).classList.toggle('is-blocked',blockedMe);const sc=$('slot0'+i).querySelector('button.card');if(sc)sc.draggable=S.phase==='plan';$('slot0'+i).classList.toggle('target',S.phase==='plan'&&S.target===i&&!m&&!blockedMe);if(S.phase==='plan'||S.phase==='idle'){$('vs'+i).className='versus';$('vs'+i).innerHTML=`<span class="pill">${blockedAI||blockedMe?'LOCKED':`${i+1} VS ${i+1}`}</span>`}}const alert=$('blockAlert'),txt=blockText();alert.hidden=!txt;alert.textContent=txt?`🔒 ${txt} · Place cards in the remaining open slots`:''}
 
 function renderPlayedTracker(){
  const seen=new Set();
@@ -1316,7 +1321,7 @@ function guideText(){
 }
 function updateButton(){try{return updateButtonCore()}finally{$('mainButton').dataset.hint=guideText()}}
 function updateButtonCore(){updateForfeitButton();const b=$('mainButton');b.classList.remove('partial');if(S.phase==='plan'){const n=playedCards(0),need=requiredCards(0);b.textContent=n===need?'REVEAL CARDS':TUT.on?`Place ${need-n} more`:`REVEAL ${n}/${need} CARDS`;b.disabled=TUT.on&&n<need;b.classList.toggle('partial',!TUT.on&&n<need)}else if(S.phase==='reveal'){b.textContent='Revealing…';b.disabled=true}else if(S.phase==='discard'){b.textContent=S.canPick?'Choose discard (50s)':'Next round…';b.disabled=true}else{b.textContent=S.phase==='over'?'Game over':'Waiting to start';b.disabled=true};if(TUT.on)TUT.after()}
-function render(){renderHud();renderSlots();renderHand();updateButton();$('round').textContent=Math.max(1,S.round);$('limit').textContent=`/ ${S.duration}s`}
+function render(){renderHud();renderSlots();renderHand();updateButton();$('round').textContent=Math.max(1,S.round);stdRuleHud();$('limit').textContent=`/ ${S.duration}s`}
 /* the opponent's slot that stays empty this round (too few cards, or a banned suit) is NOT revealed while planning:
    it looks face-down like the others, and only the reveal shows it is empty (a direct hit) */
 const stdRenderSlots0=renderSlots;
@@ -1652,6 +1657,8 @@ async function stdResolve(rows,onNeed){
 function stdGameOver(){const g=STD.g;S.phase='over';clearInterval(S.timer);render();stdCpResult(g.winner===0);
   let title,text;
   if(g.reason==='pack'){title=g.winner===0?'🏆 777 HEAVEN!':'AI WINS · 777 HEAVEN';text=g.winner===0?'You won the round with three sevens — instant victory!':'AI won the round with three sevens.'}
+  else if(g.reason==='survive'){title='YOU SURVIVED!';text='You stayed alive for '+g.mod.survive+' rounds.'}
+  else if(g.reason==='time'){title='TIME IS UP!';text='The boss is still standing after '+g.mod.limit+' rounds.'}
   else if(g.winner<0){title='DRAW!';text=g.reason==='cards'?'Out of cards with equal HP.':'Both players ran out of HP.'}
   else if(g.winner===0){title='YOU WIN!';text=g.reason==='cards'?'Out of cards: you have more HP.':'You defeated the AI.'}
   else{title='AI WINS!';text=g.reason==='cards'?'Out of cards: the AI has more HP.':'Try again.'}
@@ -1664,10 +1671,24 @@ function stdEmblems(seven){document.querySelectorAll('#overlay .emblems .mini b'
 const STD_CP=(()=>{try{const k=new URLSearchParams(location.search).get('campaign');if(!k||!/^(rock|paper|scissors)-[123]-[1-4]$/.test(k))return null;
   const c=JSON.parse(localStorage.getItem('184.campaign.v1')||'null')||{},[b,t,m]=k.split('-'),T=+t-1,L='HPS'['rock paper scissors'.split(' ').indexOf(b)];
   const boss=[];for(let tt=0;tt<=T;tt++)for(const n of [[0,1,2,3],[4,5,6],[7,8,9]][tt])boss.push(C.parse(L+n));
-  return {key:k,t:T,m:+m-1,name:{rock:'HAMMER BOSS',paper:'PAPER BOSS',scissors:'SCISSORS BOSS'}[b],boss,level:['easy','normal','expert'][T],
+  return {key:k,stage:window.Stages184.get(k),t:T,m:+m-1,name:{rock:'HAMMER BOSS',paper:'PAPER BOSS',scissors:'SCISSORS BOSS'}[b],boss,level:['easy','normal','expert'][T],
    owned:new Set(Object.keys(c.owned||{}).filter(x=>c.owned[x]>0).map(Number))}}catch(e){return null}})();
+/* the special rule of this campaign match (stages.js): name + round counter in the top bar, and what it does at the start of a round */
+const stdMod=()=>STD_CP&&STD.g&&STD.g.mod;
+function stdRuleHud(){const m=stdMod();if(!m)return;const n=m.survive||m.limit||0;$('round').innerHTML=Math.max(1,S.round)+(n?'<small class="cp-of"> / '+n+'</small>':'');
+  const el=document.querySelector('.modepill');if(el&&!el.dataset.cp){el.dataset.cp=1;el.innerHTML='<b id="difficultyStatus"></b>';el.setAttribute('role','button');el.tabIndex=0;el.addEventListener('click',()=>stdPanel(STD_CP.stage.name,[{html:esc(STD_CP.stage.text)}],{step:100,hold:2600}))}
+  $('difficultyStatus').textContent=STD_CP.stage.name}
+function stdEvText(e){const m=STD.g.mod;if(e==='wave')return 'SECOND ENEMY: '+m.wave+' HP';if(e==='rain')return 'RAIN: both sides lose '+(m.rain||8)+' HP';
+  if(e==='phase')return 'THE BOSS IS ANGRY! '+STD_CP.stage.text.split(': ').pop().replace(/^./,c=>c.toUpperCase());
+  if(e.startsWith('drop:'))return 'The boss makes you discard '+C.VI(+e.slice(5));return ''}
+function stdRuleLines(){const m=stdMod();if(!m)return [];const g=STD.g,st=g.ms,l=[],row=(t,cls)=>{if(t)l.push({cls:cls||'ai',html:esc(t)})};
+  if(g.round===1&&!l.length)row(STD_CP.stage.text,'rule');
+  for(const e of st.ev.splice(0))if(e!=='wave')row(stdEvText(e));
+  if(m.wild)row('THIS ROUND · '+window.Stages184.WILD[st.wild].replace('%s',st.wild===1?C.SUIT_VI[st.arg]:st.arg+1),'rule');
+  const left=(m.survive||m.limit||0)-g.round;if(left===0)row(m.survive?'LAST ROUND: stay alive!':'LAST ROUND: beat the boss now!','rule');
+  if(STD.openSlot>=0)row('You see the boss card in slot '+(STD.openSlot+1),'me');return l}
 if(STD_CP){const sd0=showDialog;showDialog=function(...a){sd0(...a);$('startButton').textContent='★ BACK TO CAMPAIGN'}}
-function stdCpResult(won){if(!STD_CP)return;try{localStorage.setItem('184.campaign.result',JSON.stringify({key:STD_CP.key,won:!!won,id:Date.now()+'-'+Math.random().toString(36).slice(2)}))}catch(e){}}
+function stdCpResult(won){if(!STD_CP)return;try{localStorage.setItem('184.campaign.result',JSON.stringify({key:STD_CP.key,won:!!won,reason:STD.g.winner<0?'draw':STD.g.reason,rounds:STD.g.round,id:Date.now()+'-'+Math.random().toString(36).slice(2)}))}catch(e){}}
 /* ---------- deck builder v3: MY DECKS (list) -> NEW DECK (pick a play style, or start empty) -> EDIT (3 short steps, one per tier). Everything saves by itself. ---------- */
 const DK=window.Decks184,DB={view:'list',id:null,t:2,on:()=>{},undo:null,tm:0},STD_CP_PICK='184.campaign.pick';
 const DB_TAG={heal:'HEAL',draw:'DRAW',passive:'POWER UP',block:'BLOCK',lock:'BAN',discard:'DISCARD',damage:'DAMAGE'},DB_COL=['BLUE','PURPLE','GOLD'];
@@ -1699,7 +1720,7 @@ function dbNext(){const l=DK.get(DB.id).cards,n=dbCnt(l),m=C.limits(l),free=t=>n
 function dbRender(){const v=DB.view,P=$('stdBuilder');P.dataset.view=v;
  $('dbBody').innerHTML=v==='list'?dbList():v==='new'?dbNew():dbEdit();
  const T={list:STD_CP?'CHOOSE A DECK':'MY DECKS',new:'NEW DECK',edit:'EDIT DECK'};$('stdTitle').textContent=T[v];
- $('dbSub').textContent=v==='new'?'How do you want to win? You can change any card later.':v==='edit'?'Pick the cards whose effect is on. All 30 cards stay in your deck.':STD_CP?STD_CP.name+' · TIER '+(STD_CP.t+1)+' · MATCH '+(STD_CP.m+1)+' · AI '+STD_CP.level.toUpperCase():'Tap a deck to use it in Standard.';
+ $('dbSub').textContent=v==='new'?'How do you want to win? You can change any card later.':v==='edit'?'Pick the cards whose effect is on. All 30 cards stay in your deck.':STD_CP?STD_CP.name+' · TIER '+(STD_CP.t+1)+' · MATCH '+(STD_CP.m+1)+' · '+STD_CP.stage.name:'Tap a deck to use it in Standard.';
  document.querySelector('.std-opp').hidden=v!=='list'||!!DB.ctx||!!STD_CP;$('stdBack').hidden=v!=='list';$('dbBack').hidden=v==='list';
  $('stdStart').hidden=v!=='list'||DB.ctx==='learn';$('stdStart').textContent='▶ PLAY';$('dbFill').hidden=$('dbNext').hidden=v!=='edit';
  $('stdCount').textContent=v==='list'?DK.all().length+' / '+DK.MAX+' decks':'';
@@ -1748,7 +1769,7 @@ function stdStartMatch(){stdEmblems(false);
 function stdFillHelp(){
   const g=STD.g,mk=(p)=>{const l=C.unmask(g.active[p]);return l.length?l.map(c=>'<article><span class="tutorial-step">'+esc(C.VI(c))+'</span><div><strong>'+esc(C.FX[c][0])+'</strong><p>'+stdGrpHTML(c)+stdFxText(C.FX[c][1])+'</p></div></article>').join(''):'<p>No effect cards.</p>'};
   $('tutorialTitle').textContent='STANDARD · EFFECTS';
-  const intro=document.querySelector('#tutorialOverlay .tutorial-intro');if(intro)intro.textContent='Cards with stars have their effect on: 1 blue star = Tier 1, 2 purple stars = Tier 2, 3 gold stars = Tier 3. Hold a card (or hover) to read its effect. Effects trigger right after their slot is decided (a direct hit on an empty slot counts as a win), in order slot 1 → 2 → 3, winner before loser. Damage is totalled after slot 3.';
+  const intro=document.querySelector('#tutorialOverlay .tutorial-intro');if(intro)intro.textContent=(STD_CP?STD_CP.stage.name+': '+STD_CP.stage.text+' ':'')+'Cards with stars have their effect on: 1 blue star = Tier 1, 2 purple stars = Tier 2, 3 gold stars = Tier 3. Hold a card (or hover) to read its effect. Effects trigger right after their slot is decided (a direct hit on an empty slot counts as a win), in order slot 1 → 2 → 3, winner before loser. Damage is totalled after slot 3.';
   const guide=document.querySelector('#tutorialOverlay .tutorial-guide');if(!guide)return;
   guide.innerHTML='<h3 class="std-help-h">YOUR EFFECT CARDS</h3>'+mk(0)+'<h3 class="std-help-h">AI EFFECT CARDS ('+esc(STD.theirName)+')</h3>'+mk(1)+'<h3 class="std-help-h">KEYWORDS</h3><dl class="std-kw">'+C.KEYWORDS.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+(STD.lastLog.length?'<h3 class="std-help-h">LAST ROUND EFFECTS</h3>'+STD.lastLog.map(e=>'<p class="std-help-log">'+stdLine(e).html+'</p>').join(''):'')}
 /* ---------- Standard lessons (standard.html?learn=1..9): one scripted round each on the real Standard board, inside the tutorial frame of index.html (TUT) ---------- */
@@ -1834,11 +1855,11 @@ function stdInit(){
     $('stdStart').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem('184.menu.mode',JSON.stringify({mode:'standard',type:'normal'}))}catch(err){}location.href='./index.html#play'},true);
     if(STD_LEARN){stdLearnSetup();stdLearnDeck()}}
   else{const lv=new URLSearchParams(location.search).get('lv');if(lv&&/^(easy|normal|expert)$/.test(lv))$('stdLevel').value=lv}
-  stdTipInit();stdLogInit();if(STD_LEARN&&STD_LEARN<9){stdLearnSetup();TUT.start(STD_LEARN)}else{stdOpenBuilder();if(!STD_CP&&/[?&]go=1(&|$)/.test(location.search))stdStartMatch()}}   // go=1: straight from the menu with the saved deck
+  stdTipInit();stdLogInit();if(STD_LEARN&&STD_LEARN<9){stdLearnSetup();TUT.start(STD_LEARN)}else{stdOpenBuilder();if(/[?&]go=1(&|$)/.test(location.search))stdStartMatch()}}   // go=1: straight from the menu with the saved deck
 async function newGame(){
  S.token++;clearInterval(S.timer);C.setSeed((Date.now()^Math.floor(Math.random()*1e9))|0);
- OBJ[0]={};OBJ[1]={};STD.fxNew.clear();STD.h9show=[false,false];STD.anim++;STD.g=C.newGame(STD.mine,STD.theirs);STD.lastLog=[];STD.hist=[];STD.ctx=null;STD.rows=null;
- S.messUp=[false,false];S.phase='dealing';S.round=0;S.target=null;S.result=null;S.canPick=false;S.pickIdx=[null,null];S.history=[];S.playerObservations=[];S.difficulty='hard';S.dragId=null;S.animateHand.clear();S.nextDraws=[1,1];S.roundHpStart=[C.MAXHP,C.MAXHP];S.kiantsBonus=null;S.slots=[[null,null,null],[null,null,null]];
+ OBJ[0]={};OBJ[1]={};STD.fxNew.clear();STD.h9show=[false,false];STD.anim++;STD.g=C.newGame(STD.mine,STD.theirs,STD_CP?STD_CP.stage.mod:null);STD.openSlot=-1;STD.lastLog=[];STD.hist=[];STD.ctx=null;STD.rows=null;
+ S.messUp=[false,false];S.phase='dealing';S.round=0;S.target=null;S.result=null;S.canPick=false;S.pickIdx=[null,null];S.history=[];S.playerObservations=[];S.difficulty='hard';S.dragId=null;S.animateHand.clear();S.nextDraws=[1,1];S.roundHpStart=[...STD.g.hp];S.kiantsBonus=null;S.slots=[[null,null,null],[null,null,null]];
 resetStats();S.stats.fx=[0,0];S.stats.drawn=[0,0];
  $('difficultyStatus').textContent='STANDARD · '+(STD.level==='easy'?'EASY':STD.level==='normal'?'NORMAL':'EXPERT');
  $('comboCelebration').hidden=true;$('comboCelebration').innerHTML='';closeDiscardPile();$('overlay').hidden=true;$('stdBuilder').hidden=true;
@@ -1876,15 +1897,16 @@ function aiPlay(){
 async function startRound(first=false){document.querySelectorAll('.std-flytag').forEach(e=>e.remove());
  const g=STD.g;clearInterval(S.timer);S.round=g.round;S.phase='dealing';
  S.slots=[[null,null,null],[null,null,null]];S.target=null;S.result=null;S.canPick=false;S.pickIdx=[null,null];
- stdSync();renderPreviousRound();render();
+ STD.openSlot=-1;stdSync();stdRuleHud();renderPreviousRound();render();
  if(g.over){stdGameOver();return}
- aiPlay();S.duration=roundTime();S.deadline=Date.now()+S.duration*1000;S.phase='plan';
+ aiPlay();if(g.mod&&g.mod.show){const o=[0,1,2].filter(i=>S.slots[1][i]);if(o.length)STD.openSlot=o[Math.floor(Math.random()*o.length)]}
+ S.duration=roundTime();S.deadline=Date.now()+S.duration*1000;S.phase='plan';
  $('clock').classList.remove('urgent');S.timer=setInterval(tick,150);render();tick();
- const lines=[];const bt=stdBanText();if(bt)lines.push({cls:'ai',html:esc(bt)});
- if(g.ban[1])lines.push({cls:'me',html:[0,1,2].filter(s=>g.ban[1]&(1<<s)).map(s=>C.SUIT_VI[s]).join(', ')+' is banned for the AI'});
- if(g.blocked[0]>=0)lines.push({cls:'ai',html:'Your slot '+(g.blocked[0]+1)+' is locked this round'});
- if(g.blocked[1]>=0)lines.push({cls:'me',html:'AI slot '+(g.blocked[1]+1)+' is locked this round'});
- if(lines.length)stdPanel('ROUND '+g.round,lines,{step:250,hold:1800});
+ const lines=stdRuleLines(),wild=!!(g.mod&&g.mod.wild);const bt=wild?'':stdBanText();if(bt)lines.push({cls:'ai',html:esc(bt)});
+ if(g.ban[1]&&!wild)lines.push({cls:'me',html:[0,1,2].filter(s=>g.ban[1]&(1<<s)).map(s=>C.SUIT_VI[s]).join(', ')+' is banned for the AI'});
+ if(g.blocked[0]>=0&&!(wild&&g.ms.wild===2))lines.push({cls:'ai',html:'Your slot '+(g.blocked[0]+1)+' is locked this round'});
+ if(g.blocked[1]>=0&&!(wild&&g.ms.wild===2))lines.push({cls:'me',html:'AI slot '+(g.blocked[1]+1)+' is locked this round'});
+ if(lines.length)stdPanel('ROUND '+g.round,lines,{step:250,hold:g.mod&&g.round===1?3200:1800});
 }
 function tick(){if(S.phase==='discard'){const left=Math.max(0,(S.discardDeadline-Date.now())/1000),sec=Math.ceil(left);$('time').textContent=fmt(sec);$('limit').textContent='/ 50s to discard';$('timerFill').style.width=(left/S.discardDuration*100)+'%';$('clock').classList.toggle('urgent',sec<=5);if(left<=0)completeDiscardSelection(true);return}if(S.phase!=='plan')return;const left=Math.max(0,(S.deadline-Date.now())/1000),sec=Math.ceil(left);$('time').textContent=fmt(sec);$('timerFill').style.width=(left/S.duration*100)+'%';$('clock').classList.toggle('urgent',sec<=10);if(left<=0)reveal(true)}
 function autoFill(){for(let i=0;i<3;i++)if(!isBlocked(0,i)&&!S.slots[0][i]&&S.hand[0].length){const k=Math.floor(Math.random()*S.hand[0].length);S.slots[0][i]=S.hand[0].splice(k,1)[0]}}
@@ -1942,12 +1964,13 @@ async function reveal(timeout=false){
  const log=t.log||[];t.log=null;STD.g=t;STD.ctx=ctx;STD.rows=rows;STD.lastLog=log.slice();stdLogPush(S.round,log,{deal:ctx.dmg[1],take:ctx.dmg[0],heal:[ctx.heal[0],ctx.heal[1]],hp:[Math.max(0,t.hp[0]),Math.max(0,t.hp[1])]});stdLogStat(S.round);
  STD.anim++;for(const c of t.hand[0])if(!g.hand[0].includes(c)){STD.fxNew.add(c);objOf(0,c).origin='new'}stdSyncCards();renderHud();renderHand();
  if(ctx.sweep>=0)msg('⚡ PERFECT SWEEP — +5 BONUS DAMAGE!');
- const before=[S.hp[0],S.hp[1]];S.hp=[t.hp[0],t.hp[1]];renderHud();
+ const before=[S.hp[0],S.hp[1]];const wave=!!(t.ms&&t.ms.ev.includes('wave'));S.hp=[t.hp[0],wave?0:t.hp[1]];renderHud();
  try{recordRound(ctx.wins,out.map((r,i)=>{const a=S.slots[0][i],b=S.slots[1][i];return {w:r[0],dmg:r[1],dbl:!!(a&&b&&a.suit!==b.suit&&a.n===b.n),direct:!(a&&b)}}),ctx.winner,ctx.sweep>=0);const st=S.stats;if(st&&st.fx)for(let p=0;p<2;p++){st.fx[p]+=fired[p].filter(Boolean).length;st.drawn[p]=t.drawnN[p]}}catch(e){}
  for(let p=0;p<2;p++)if(ctx.dmg[p]>0)animateHpHit(p,ctx.dmg[p],before[p]);
  S.history.push({round:S.round,cards:S.slots[1].map(c=>c?{suit:c.suit,n:c.n}:null),playerCards:S.slots[0].map(c=>c?{suit:c.suit,n:c.n}:null),oppWins:ctx.wins[0],myWins:ctx.wins[1],oppDealt:ctx.dmg[1],myDealt:ctx.dmg[0]});
  renderHistory();renderPreviousRound();
  await sleep(reducedMotion()?150:700);if(tok!==S.token)return;
+ if(wave){S.hp[1]=t.hp[1];renderHud();await stdPanel('ENEMY DOWN!',[{cls:'ai',html:esc(stdEvText('wave'))}],{step:200,hold:1700});if(tok!==S.token)return}
  if(TUT.on){TUT.stdDone(ctx,log);return}
  if(ctx.combo.pack>=0){const desc=ctx.combo.pack===0?'You won the round with three sevens — instant victory!':'AI won the round with three sevens — instant victory!';if(!await stdJackpot(ctx.combo.pack,S.token))return;stdGameOver();return}
  if(t.over){stdGameOver();return}
@@ -2354,7 +2377,7 @@ stdInit();
   const k=document.getElementById('menuCraftSub');if(k)k.textContent=owned+' / 30 effect cards';
   const cb=document.getElementById('menuCraft');if(cb&&(st[0]>=20||st[1]>=10||st[2]>=6)&&owned<30){const bd=document.createElement('span');bd.className='mb-badge';bd.textContent='READY';bd.title='You have enough stars to craft';cb.append(bd)}}
 }());
-</script><script src="./std-core.js?v=20261129r"></script><script src="./decks.js?v=1"></script>
+</script><script src="./std-core.js?v=20261228a"></script><script src="./decks.js?v=1"></script>
 <script>/* menu v5: HOME = one box (PLAY · TUTORIAL · DECK BUILDER shelf) + quest line + account / ranking;
    PLAY = pick a mode, pick RANK / NORMAL, one big PLAY button */
 (function(){

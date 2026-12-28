@@ -32,6 +32,8 @@ cut('async function finishRound(){', 'function canForfeit(){', sec['FINISHROUND'
 # cards: star + tooltip on effect cards
 rep('class="card ${c.suit} ${extra}" data-id="${c.id}" aria-label="${cardName(c)}"><span class="number">',
     'class="card ${c.suit} ${extra} ${stdCls(c)}" data-id="${c.id}" aria-label="${cardName(c)}" title="${stdTitle(c)}">${stdStar(c)}<span class="number">')
+rep("a?(S.phase==='plan'?'<div class=\"card back\"", "a?(S.phase==='plan'&&STD.openSlot!==i?'<div class=\"card back\"")   # campaign OPEN CARD
+rep("$('round').textContent=Math.max(1,S.round);", "$('round').textContent=Math.max(1,S.round);stdRuleHud();")
 # bans: banned suits cannot be placed and do not count as playable
 rep('function requiredCards(p){return Math.min(openSlots(p).length,S.hand[p].length+playedCards(p))}',
     'function requiredCards(p){return Math.min(openSlots(p).length,S.hand[p].filter(c=>!stdBanned(p,c)).length+playedCards(p))}')
@@ -42,7 +44,7 @@ rep("Each player starts with 100 HP.", "Each player starts with 150 HP.")
 # match stats: two Standard tiles (effects triggered, cards drawn)
 rep("tile('W-L-T',`${st.rw[0]}-${st.rw[1]}-${st.ties}`)+tile('BIGGEST HIT',st.best[0])+", "tile('W-L-T',`${st.rw[0]}-${st.rw[1]}-${st.ties}`)+tile('BIGGEST HIT',st.best[0])+(st.fx?tile('EFFECTS',st.fx[0])+tile('EFFECT DRAWS',st.drawn[0]):'')+")
 # Standard HP is 150: the bar and the low-HP alerts work on the share of 150
-rep("const hp=Math.max(0,S.hp[p]);$('hp'+p).innerHTML=hp+' <small>HP</small>';", "const hp=Math.max(0,S.hp[p]),pc=Math.round(hp*100/window.Std184.MAXHP);$('hp'+p).innerHTML=hp+' <small>HP</small>';")
+rep("const hp=Math.max(0,S.hp[p]);$('hp'+p).innerHTML=hp+' <small>HP</small>';", "const hp=Math.max(0,S.hp[p]),pc=Math.min(100,Math.round(hp*100/(STD.g?window.Std184.maxHp(STD.g,p):150)));$('hp'+p).innerHTML=hp+' <small>HP</small>';")
 rep("fill.style.width=hp+'%';bar.classList.toggle('low',hp<=30);", "fill.style.width=pc+'%';bar.classList.toggle('low',pc<=30);")
 rep("hud.classList.add(hpAlertClass(hp));hud.dataset.low=hp>0&&hp<=10?'10':hp>0&&hp<=20?'20':hp>0&&hp<=50?'50':'';", "hud.classList.add(hpAlertClass(pc));hud.dataset.low=hp>0&&pc<=10?'10':hp>0&&pc<=20?'20':hp>0&&pc<=50?'50':'';")
 rep("function showMenu(){", "function showMenu(){stdOpenBuilder();return;")
@@ -53,7 +55,7 @@ a = s.rindex("})();\n</script>", 0, s.index("document.getElementById('menuBoard'
 s = s[:a] + "stdInit();\n" + s[a:]
 # page chrome
 rep('<title>184 — Tactical Card Duel</title>', '<title>184 — Standard</title>')
-rep('<script src="./bot-brain.js', '<script src="./std-core.js?v=20261129r"></script>\n<script src="./decks.js?v=1"></script>\n<script src="./bot-brain.js')
+rep('<script src="./bot-brain.js', '<script src="./std-core.js?v=20261228a"></script>\n<script src="./stages.js?v=1"></script>\n<script src="./decks.js?v=1"></script>\n<script src="./bot-brain.js')
 html = '''<div class="overlay std-builder" id="stdBuilder" hidden><section class="std-panel" role="dialog" aria-modal="true" aria-labelledby="stdTitle">
  <h2 id="stdTitle">MY DECKS</h2><p class="db-sub" id="dbSub"></p>
  <div id="dbBody"></div>
