@@ -40,7 +40,7 @@ completeDiscardSelection=function(timedOut){
  const i=S.pickIdx[0],el=i!==null&&i!==undefined&&$('slot0'+i)&&$('slot0'+i).querySelector('.card');if(!el)return cds0.apply(this,arguments);
  CL.loss=true;const tok=S.token,lost=S.result&&S.result.winner===1;
  document.querySelectorAll('.slot.mine .card').forEach(c=>{if(c!==el)c.classList.add('std-keep')});
- el.classList.add('std-lossdisc');const tag=stdTag('DISCARD',el,'loss low');
+ el.classList.add('std-lossdisc');el.dataset.shown='1';const tag=stdTag('DISCARD',el,'loss low');
  msg((lost?'Round lost':'Draw')+': your '+cardName(S.slots[0][i])+' is discarded.');
  setTimeout(()=>{tag.remove();document.querySelectorAll('.slot.mine .card.std-keep').forEach(c=>c.classList.remove('std-keep'));el.classList.remove('std-lossdisc');CL.loss=false;
   if(tok===S.token)cds0.call(this,timedOut)},reducedMotion()?250:480)};

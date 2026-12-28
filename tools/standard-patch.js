@@ -98,7 +98,7 @@ async function stdLossDiscard(ctx,tok){STD.lossPick=null;const g=STD.g,row=STD.r
  STD.lossPick=pick;const i=row.indexOf(pick),el=$('slot0'+i)&&$('slot0'+i).querySelector('.card');if(!el)return;
  const saved=pick===S1&&ctx.on[0]&&(g.active[0]&C.bit(S1));
  document.querySelectorAll('.slot.mine .card').forEach(c=>{if(c!==el)c.classList.add('std-keep')});
- el.classList.add('std-lossdisc');const tag=stdTag(saved?'BACK TO HAND':'DISCARD',el,saved?'gain low':'loss low');
+ el.classList.add('std-lossdisc');el.dataset.shown='1';const tag=stdTag(saved?'BACK TO HAND':'DISCARD',el,saved?'gain low':'loss low');
  msg(saved?'Scissors 1 was chosen for discard: it returns to your hand.':(ctx.winner===1?'Round lost':'Draw')+': your '+cardName(objOf(0,pick))+' is discarded.');
  await sleep(reducedMotion()?250:480);tag.remove();if(tok!==S.token)return;
  document.querySelectorAll('.slot.mine .card.std-keep').forEach(c=>c.classList.remove('std-keep'));el.classList.remove('std-lossdisc');
@@ -642,6 +642,8 @@ async function reveal(timeout=false){
  markDiscards();updateButton();if(S.canPick)tick();else{await stdLossDiscard(ctx,tok);if(tok!==S.token)return;completeDiscardSelection(false)}
 }
 //@@FINISHROUND
+/* an active Scissors 1 that is chosen for discard goes back to the hand */
+function discardReturns(i){const c=S.slots[0][i],S1=C.parse('S1');return !!c&&intOf(c)===S1&&STD.ctx.on[0]&&!!(STD.g.active[0]&C.bit(S1))}
 async function finishRound(){if(S.phase!=='discard'||S.canPick)return;clearInterval(S.timer);
  const g=STD.g,tok=S.token;g.log=[];
  const myPick=S.pickIdx[0]!==null&&S.pickIdx[0]!==undefined&&S.slots[0][S.pickIdx[0]]?intOf(S.slots[0][S.pickIdx[0]]):null;
@@ -651,7 +653,9 @@ async function finishRound(){if(S.phase!=='discard'||S.canPick)return;clearInter
  for(const c of g.hand[0]){const o=objOf(0,c);o.origin=res.drawn[0].includes(c)||STD.fxNew.has(c)?'new':STD.rows[0].includes(c)?'returned':'hand';if(o.origin!=='hand')S.animateHand.add(o.id)}
  for(const c of res.drawn[0])S.animateHand.delete(objOf(0,c).id);
  STD.fxNew.clear();STD.h9show=[false,false];S.slots=[[null,null,null],[null,null,null]];S.phase='dealing';stdSync();render();
+ if(window.DiscardFX&&log.some(e=>e.p===1&&/^Discarded after/.test(e.t)))DiscardFX.foe();
  for(const c of res.drawn[0]){if(!g.hand[0].includes(c))continue;await animateDealtCard(objOf(0,c),tok);if(tok!==S.token)return}
+ for(const e of log){const lim=/^Over 10/.test(e.t);if(!lim&&!/^No card played/.test(e.t))continue;await animateHandLimit(e.p,e.p===0?objOf(0,e.c):null,tok,lim?'HAND LIMIT 10':'NO CARD PLAYED');if(tok!==S.token)return}
  const lines=log.filter(e=>e.p===0||!e.sys||/MESS UP/.test(e.t)).map(e=>e.p===1&&e.sys?{cls:'ai',html:'<b>AI</b> '+esc(e.t)}:stdLine(e));
  STD.lastLog=STD.lastLog.concat(log.filter(e=>e.p===0||!e.sys));stdLogPush(g.round-1,log);stdLogStat(g.round-1);
  if(lines.length){await stdPanel('END OF ROUND',lines,{step:300,hold:1400});if(tok!==S.token)return}
