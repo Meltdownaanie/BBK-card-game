@@ -69,6 +69,7 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
 .d-go button{width:100%;min-height:58px;border:0;border-radius:13px;background:var(--c-gold);color:var(--c-dark);font:400 20px/1 var(--pf);cursor:pointer;box-shadow:0 0 0 4px var(--c-line),0 6px 0 4px var(--c-line)}
 .d-go button:disabled{background:#3a2d63;color:#a79bc4;font-size:12px;line-height:1.4;padding:0 12px;cursor:not-allowed}
 .d-go button:active:not(:disabled){transform:translateY(3px)}
+@media (max-width:899px){.detail{scroll-margin-bottom:92px}.d-go{position:fixed;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));max-width:532px;margin:0 auto;bottom:max(14px,env(safe-area-inset-bottom))}body.on-map .cp{padding-bottom:110px}}
 @media (min-width:900px){body.on-map{--cp-w:1020px}.stage{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.bosses{gap:14px}.bp{grid-template-columns:auto 1fr;justify-items:start;align-items:center;padding:14px;gap:6px 12px;font-size:15px}.bp .pic{grid-row:1/4}.map{padding:14px 18px 16px}.node{font-size:11px}.row{padding:12px 0 10px}}
 .demo{display:flex;gap:8px;justify-content:center;margin:6px 0 0}
 .demo button{padding:8px 10px;border:2px dashed #6d6390;border-radius:8px;background:transparent;color:#a79bc4;font:700 10px var(--pf);cursor:pointer}

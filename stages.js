@@ -3,7 +3,7 @@
         chain (one random suit banned for you every N rounds) · show (one boss card is face up) · wave n (a second opponent with n HP) · wild (random rule each round) · phase {at, hit | chain | drop} */
 (function (root) {
 const T = {
-  short:  { name: 'SHORT DUEL',  text: m => 'A quick duel. Both sides start with ' + m.hp[0] + ' HP.' },
+  short:  { name: 'SHORT DUEL',  text: () => 'A quick duel. Both sides start with less HP.' },
   duel:   { name: 'DUEL',        text: () => 'No special rule. Bring the boss to 0 HP.' },
   limit:  { name: 'TIME LIMIT',  text: m => 'Beat the boss within ' + m.limit + ' rounds, or you lose.' },
   armor:  { name: 'ARMOR',       text: m => 'The boss takes ' + m.armor + ' less damage each round. Go for big rounds.' },
