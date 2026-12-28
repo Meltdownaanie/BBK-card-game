@@ -12,7 +12,7 @@
  function limits(){
   var w=window.innerWidth,desktop=w>=980&&w/window.innerHeight>=1.25,b=el('.board');
   var bw=b?b.clientWidth:w-22,wide=(bw-12)/3-10;
-  return Math.max(MIN,Math.floor(Math.min(wide,desktop?150:112)));
+  return Math.max(MIN,Math.floor(Math.min(wide,desktop?Math.max(150,window.innerHeight*.155):112)));
  }
  function set(v){body.style.setProperty('--sw',v+'px');body.style.setProperty('--cw',v+'px')}
  function fit(){

@@ -286,7 +286,7 @@ body{padding:8px 12px 12px}
 }
 @media(max-width:400px){.bottom-hud .who span{font-size:9px;letter-spacing:0}.bottom-hud .who strong{font-size:24px}.bottom-hud .who strong small{font-size:9px}}
 </style>
-<link rel="stylesheet" href="./crt-game.css?v=20261229a">
+<link rel="stylesheet" href="./crt-game.css?v=20261229b">
 <style>/* main menu (Dec 2026): campaign first, then VS AI (level + Classic / Standard), then craft / multiplayer / tutorial / ranking */
 .big-btn.camp{--bc:#ff9a3d;--bd:#c9661c;min-height:70px;font-size:22px;margin-bottom:16px}
 .big-btn.craft{--bc:#b277ff;--bd:#7f4fd0}
@@ -526,10 +526,33 @@ body.tut-mode{--fixed:476px}
 .hx-plq:hover,.hx-drw:hover,.hx-quest:hover,.hx-rank:hover,.hx-go>:not(:disabled):hover{filter:brightness(1.08)}
 .hx-plq:active,.hx-drw:active,.hx-quest:active,.hx-rank:active,.hx-go>:not(:disabled):active{transform:translateY(4px)}
 #menuPane :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:4px}
-@media(min-width:1000px){
+@media(min-width:1000px) and (orientation:landscape){
  #overlay:has(#menuPane:not([hidden])) .dialog{width:min(1120px,100%)!important}
  #menuPane .hx-home{grid-template-columns:minmax(0,1fr) 500px minmax(0,1fr);gap:34px;align-items:end}.hx-main{grid-column:2;grid-row:1}.hx-quest{grid-column:1;grid-row:1}.hx-side{grid-column:3;grid-row:1;grid-template-columns:1fr}
  #menuPane .hx-play{width:560px;margin:0 auto}
+}
+@media (max-height:700px) and (orientation:portrait) and (max-width:599px){
+ #overlay:has(#menuPane:not([hidden])) .emblems{zoom:.9!important;margin:4px 0 0!important}#overlay:has(#menuPane:not([hidden])) #dialogText{display:none}
+ #menuPane .hx-home{gap:13px}.hx-main{padding:16px 14px 14px;gap:12px!important}.hx-plq.play{min-height:84px}.hx-plq.learn{min-height:64px}.hx-plq.play b{font-size:32px}.hx-plq b{font-size:21px}.hx-shelf{padding:9px;gap:10px}.hx-drw{padding:10px 5px 8px}.hx-quest{padding:8px 12px}.hx-quest small{display:none}
+}
+/* every screen size: ui-scale.js sets the size, this centres the menu and gives phones on their side their own layout */
+#overlay:has(#menuPane:not([hidden])) .dialog{margin:auto!important;min-height:0!important;flex:none}
+@media (orientation:landscape) and (max-height:519px) and (min-width:560px){
+ #overlay:has(#menuPane:not([hidden])) .dialog{width:min(860px,100%)!important;padding:8px max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left))!important}
+ #overlay:has(#menuPane:not([hidden])) #dialogText{display:none}
+ #overlay:has(.hub-scr[data-screen="home"]:not([hidden])) .dialog{display:grid!important;grid-template-columns:146px minmax(0,1fr);gap:14px;align-items:center}
+ #overlay:has(.hub-scr[data-screen="home"]:not([hidden])) .emblems{zoom:.66!important;margin:0!important;grid-column:1;justify-self:center}
+ #menuPane{grid-column:2;padding:0!important}
+ #menuPane .hx-home{gap:14px}
+ .hx-main{display:grid!important;grid-template-columns:1fr 1.15fr;gap:12px!important;padding:14px!important}
+ .hx-shelf{grid-column:2;grid-row:1/3;padding:10px;align-content:center}
+ .hx-plq.play{min-height:104px;grid-column:1}.hx-plq.learn{min-height:70px;grid-column:1}.hx-plq.play b{font-size:32px}.hx-plq b{font-size:20px}
+ #menuPane .hx-home{grid-template-columns:1fr 1.4fr}.hx-main{grid-column:1/-1}.hx-quest{padding:9px 12px}
+ #menuPane .hx-play{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px 14px!important}#menuPane .hx-play[hidden]{display:none!important}
+ .hx-play .hub-top{grid-column:1/-1;margin:0!important}.hx-play .hx-box{display:grid!important;grid-template-columns:128px minmax(0,1fr);gap:12px;padding:14px!important}
+ .hx-modes{grid-template-columns:1fr;gap:12px}.hx-modes button{min-height:62px;gap:5px}
+ .hx-panel{min-height:0;padding:10px;gap:9px}.hx-type button,.hx-deck a{min-height:44px}.hx-panel .difficulty-option{min-height:58px!important;padding:6px 3px!important}.hx-panel .difficulty-option small{display:none}
+ .hx-go{margin:0;align-self:center}.hx-go>*{min-width:0;width:100%!important;min-height:92px;padding:0 10px!important}
 }
 .hp-float{font-family:var(--pf)!important;font-weight:400!important}
 </style>
@@ -916,7 +939,7 @@ html,body,.slot,.card{touch-action:manipulation}
 .std-bar button.std-back{border:0;cursor:pointer;min-height:44px}.std-bar .std-back{font-weight:400;font-size:12px}.std-bar #stdCount{flex:1;text-align:center}.std-bar .std-back:disabled{opacity:.4;cursor:default}
 #dbNext{font-size:14px!important;font-weight:400}#dbNext:not(.go){background:#4a3a7a;color:#efe6ff}
 @media(max-width:480px){.std-builder[data-view=edit] #stdCount{display:none}.std-builder[data-view=edit] .std-bar{gap:7px}.std-builder[data-view=edit] .std-bar>*{flex:1 1 auto;padding:8px 8px!important;font-size:11px!important;text-align:center}}
-.std-panel{min-height:calc(100dvh - 10px);display:flex;flex-direction:column;box-sizing:border-box}.std-bar{margin-top:auto}
+.std-panel{min-height:calc((100dvh - 10px) / var(--z,1));display:flex;flex-direction:column;box-sizing:border-box}.std-bar{margin-top:auto}
 .std-opp{margin-bottom:12px}.std-sh{font-weight:400}
 .db-toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 28px);padding:11px 15px;border-radius:12px;background:#fff7e8;color:#1b0d22;font:400 12px/1.4 var(--pf);box-shadow:0 0 0 3px #0c0614,0 4px 0 3px #0c0614}.db-toast button{min-height:36px;padding:6px 12px;border:0;border-radius:8px;background:#1b0d22;color:#ffcf33;font:400 12px/1 var(--pf);cursor:pointer}
 .db-swapv{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(7,4,15,.8)}@media(min-height:640px){.db-swapv{align-items:center}}
@@ -2438,4 +2461,4 @@ stdInit();
  refresh();if(window.BBK&&BBK.onChange)BBK.onChange(refresh);window.addEventListener('pageshow',refresh);
 }());
 </script>
-<script>if(window.BBK){BBK.mount(document.getElementById('accountBar'));}document.getElementById('menuBoard').addEventListener('click',function(){if(window.BBK)BBK.openLeaderboard()});</script><script src="./fit.js?v=20261105n"></script></body></html>
+<script>if(window.BBK){BBK.mount(document.getElementById('accountBar'));}document.getElementById('menuBoard').addEventListener('click',function(){if(window.BBK)BBK.openLeaderboard()});</script><script src="./fit.js?v=20261229a"></script><script src="./ui-scale.js?v=3"></script></body></html>

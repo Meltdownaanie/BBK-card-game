@@ -651,3 +651,31 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
 @keyframes dcHit{25%{transform:scale(1.35);box-shadow:0 0 0 4px #ff5a6e}60%{transform:scale(1.1);box-shadow:0 0 0 3px #ff5a6e}}
 body:has(.overlay:not([hidden])) .dc-flight,body:has(.overlay:not([hidden])) .dc-tag{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.pile.dc-hit{animation:none;box-shadow:0 0 0 4px #ff5a6e}}
+
+/* ===== big monitors: the match uses the space, texts and bars grow with it ===== */
+@media(min-width:980px) and (min-aspect-ratio:5/4) and (min-height:520px){.app{max-width:max(1560px,min(94vw,180vh))!important}}
+@media(min-width:1800px) and (min-height:1000px) and (min-aspect-ratio:5/4){
+ :root{--u:1.2}
+ .card .number,.hand-item .card .number{font-size:calc(var(--sw) * .32)!important}.versus{zoom:var(--u)}html body .app .hand .hand-item .card-origin{font-size:calc(10px * var(--u))!important;line-height:1.2!important;height:auto!important;min-height:0!important;max-height:calc(17px * var(--u));top:calc(-16px * var(--u))!important;white-space:nowrap}.mu-tag,.dc-tag{font-size:calc(13px * var(--u))!important}.card .symbol img.suit-img,.slot .card .symbol img.suit-img{width:calc(var(--sw) * .6)!important}
+ html body .app .hand:not([data-many="1"]){padding-bottom:calc(var(--sw) * .2)!important}
+ .status,.hud-row,.lockrow,.message{zoom:var(--u)}.top,.played-tracker{zoom:var(--u);width:calc(var(--side) / var(--u))!important}.played-tracker{top:42px}
+ .overlay:not(.std-builder):not(:has(#menuPane:not([hidden]))) .dialog,.std-modal-box,.ts-box,.pile-dialog{zoom:var(--u)}
+}
+@media(min-width:2200px) and (min-height:1250px) and (min-aspect-ratio:5/4){:root{--u:1.55;--side:clamp(178px,15vw,330px)}}
+/* ===== phones on their side: bars left, board in the middle, hand right ===== */
+@media (orientation:landscape) and (max-height:519px) and (min-width:560px){
+ html body .app{display:grid!important;grid-template-columns:148px minmax(0,1fr) 272px;grid-template-rows:24px 18px 90px minmax(0,1fr) 62px 48px;gap:5px 8px!important;height:100%;max-width:none!important;padding:0!important}
+ .app>.status{grid-area:1/1;display:flex!important;flex-wrap:nowrap;justify-content:space-between;gap:4px!important;padding:0!important;min-width:0}.app>.status>*{margin:0!important}.app>.status .time small,.app>.status #clock small,.app>.status .time i,.app>.status #clock i,.app>.status .timebar{display:none!important}.app>.status .modepill{display:none!important}.app>.top{grid-area:1/3;position:static!important;width:auto!important;justify-content:flex-end}
+ .app>.opp-top{grid-area:2/1/4/2}.app>.me-mid{grid-area:5/1/7/2;align-self:end}.app>.tcoach{grid-area:4/1;overflow:auto;min-height:0;font-size:10px;padding:7px!important;margin:0!important}
+ .app>.board{grid-area:1/2/7/3;margin:0!important;min-height:0;height:100%}.app>.message{grid-area:2/3;margin:0!important}.app>.hand-zone{grid-area:3/3/6/4;min-height:0;align-self:center}.app>.lockrow{grid-area:6/3;align-self:end}
+ .app>.block-alert{grid-area:1/2;z-index:6;align-self:start}
+ .app .hud{flex-wrap:wrap;height:auto!important;gap:5px 6px!important;padding:6px 8px!important}.app .hud .who{flex:1 1 100%!important;flex-wrap:wrap;width:100%;min-width:0}.app .hud .healthbar{flex:1 1 100%!important;width:100%;min-width:0}.app .hud .resource-info{flex:1 1 100%;justify-content:space-around}
+ html body .app .hand{display:flex!important;flex-wrap:wrap!important;height:auto!important;min-height:0!important;padding:16px 0 2px!important;gap:18px 5px!important;justify-content:center;align-content:center;overflow:visible!important}
+ html body .app .hand .hand-item{margin:0!important;transform:none!important;width:auto!important;max-width:none!important}
+ html body .app .hand .hand-item .card{width:min(72px,18.5vh)!important;height:auto!important;max-width:none!important;aspect-ratio:1/1.32!important}
+ html body .app .hand[data-many="1"] .hand-item .card{width:49px!important;aspect-ratio:1/1.42!important}
+ html body .app .hand .card-origin{top:-9px!important;height:13px!important;min-height:0!important;padding:2px 4px!important;font-size:8px!important;line-height:9px!important;z-index:2}html body .app .hand[data-many="1"] .card-origin{font-size:6.5px!important;padding:2px!important}
+ .app .lockrow .primary{min-height:46px}
+}
+/* tablets held upright: 6-10 cards always fit the width */
+@media (min-width:700px) and (orientation:portrait){html body .app .hand[data-many="1"] .hand-item .card{width:min(104px,calc((100vw - 24px) / var(--n,6) + 16px))!important}}

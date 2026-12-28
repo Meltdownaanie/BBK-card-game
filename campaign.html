@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>184 — Campaign</title>
-<link rel="stylesheet" href="./crt-game.css?v=20261229a">
+<link rel="stylesheet" href="./crt-game.css?v=20261229b">
 <style>
 /* Campaign + Craft (no story yet). Same palette and pixel font as the game (crt-game.css). */
 :root{--cp-w:560px;--c-blue:#5aa9e8;--c-purple:#b277ff;--c-goldstar:#ffd34d}
@@ -69,8 +69,8 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
 .d-go button{width:100%;min-height:58px;border:0;border-radius:13px;background:var(--c-gold);color:var(--c-dark);font:400 20px/1 var(--pf);cursor:pointer;box-shadow:0 0 0 4px var(--c-line),0 6px 0 4px var(--c-line)}
 .d-go button:disabled{background:#3a2d63;color:#a79bc4;font-size:12px;line-height:1.4;padding:0 12px;cursor:not-allowed}
 .d-go button:active:not(:disabled){transform:translateY(3px)}
-@media (max-width:899px){.detail{scroll-margin-bottom:92px}.d-go{position:fixed;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));max-width:532px;margin:0 auto;bottom:max(14px,env(safe-area-inset-bottom))}body.on-map .cp{padding-bottom:110px}}
-@media (min-width:900px){body.on-map{--cp-w:1020px}.stage{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.bosses{gap:14px}.bp{grid-template-columns:auto 1fr;justify-items:start;align-items:center;padding:14px;gap:6px 12px;font-size:15px}.bp .pic{grid-row:1/4}.map{padding:14px 18px 16px}.node{font-size:11px}.row{padding:12px 0 10px}}
+@media (orientation:portrait),(max-width:899px) and (min-height:520px),(max-width:639px){.detail{scroll-margin-bottom:92px}.d-go{position:fixed;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));max-width:532px;margin:0 auto;bottom:max(14px,env(safe-area-inset-bottom))}body.on-map .cp{padding-bottom:110px}}
+@media (min-width:900px) and (orientation:landscape),(orientation:landscape) and (max-height:519px) and (min-width:640px){body{--cp-w:1020px}.stage{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.bosses{gap:14px}.bp{grid-template-columns:auto 1fr;justify-items:start;align-items:center;padding:14px;gap:6px 12px;font-size:15px}.bp .pic{grid-row:1/4}.map{padding:14px 18px 16px}.node{font-size:11px}.row{padding:12px 0 10px}}
 /* craft */
 .craft-tier{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 0;border-top:2px dashed #3a2d63}
 .craft-tier:first-of-type{border-top:0}
@@ -109,6 +109,12 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
 .stars-won i.b{color:var(--c-blue)}.stars-won i.p{color:var(--c-purple)}.stars-won i.g{color:var(--c-goldstar)}
 @keyframes starPop{from{transform:scale(0) rotate(-40deg);opacity:0}}
 @media (max-width:380px){.wallet .star{min-width:0;padding:4px 5px;font-size:11px}.cp-title{font-size:15px}}
+.cp{width:100%;min-height:calc(100dvh / var(--z,1))}
+@media (min-width:900px) and (orientation:landscape) and (min-height:520px){.on-map .cp{display:flex;flex-direction:column;justify-content:center;padding-bottom:20px}.on-map #viewCampaign{width:100%}
+ #viewCraft:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 18px;align-items:start;padding:0 4px}#viewCraft>.hint{grid-column:1/-1;font-size:12px}}
+@media (orientation:landscape) and (max-height:519px) and (min-width:560px){.cp{padding-top:8px;padding-bottom:14px}.cp-top,.tabs{margin-bottom:9px}.tab{padding:7px 6px}.bosses{margin-bottom:12px}.bp{padding:9px 8px 6px!important;gap:3px 8px!important;font-size:12px!important}.bp .pic{width:28px;height:32px}.bp img{width:22px;height:22px}
+ .row{padding:4px 0!important}.detail{gap:8px;padding:12px}.d-h h2{font-size:18px}.node i{width:42px;height:42px}.d-go button{min-height:50px}
+ #viewCraft:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start;padding:0 4px}#viewCraft>.hint{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -184,7 +190,7 @@ function renderCampaign(){
    return '<button type="button" class="node'+(cl?' cleared':op?'':' locked')+(k===nk&&!cl?' next':'')+(t===2&&m===2?' final':'')+'" data-k="'+k+'" aria-current="'+(k===sel.k)+'" aria-label="Match '+(START[t]+m+1)+', '+S.name+(cl?', cleared':op?'':', locked')+'"><i>'+(cl?'✓':START[t]+m+1)+'</i>'+S.name+'</button>'}).join('')+'</div></div>'}).join('');
  renderDetail();
  $('bosses').querySelectorAll('.bp').forEach(e=>e.addEventListener('click',()=>go(e.dataset.b)));
- $('map').querySelectorAll('.node').forEach(e=>e.addEventListener('click',()=>{go(sel.b,e.dataset.k);if(!matchMedia('(min-width:900px)').matches)$('detail').scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}))}
+ $('map').querySelectorAll('.node').forEach(e=>e.addEventListener('click',()=>{go(sel.b,e.dataset.k);if(!matchMedia('(min-width:900px) and (orientation:landscape),(orientation:landscape) and (max-height:519px) and (min-width:640px)').matches)$('detail').scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}))}
 const START=[0,4,7];
 function renderDetail(){const k=sel.k,{b,t,m,B}=parseKey(k),T=TIERS[t],S=G.get(k),hp=S.mod.hp,cl=!!st.cleared[k],op=isOpen(k),P=pickedDeck();
  const cards=[];for(let tt=0;tt<=t;tt++)for(const n of TIERS[tt].nums)cards.push(C.parse(B.S+n));
@@ -251,5 +257,6 @@ render();tab(location.hash==='#craft'?'craft':'campaign');applyResult();
 window.__CP={get st(){return st},render,craft,applyResult};   // test hook
 })();
 </script>
+<script src="./ui-scale.js?v=3"></script>
 </body>
 </html>

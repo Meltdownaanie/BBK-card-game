@@ -81,6 +81,12 @@
 .crt-card .stars.t1{color:#3aa8ff}.crt-card .stars.t2{color:#b277ff}.crt-card .stars.t3{color:#ffc21a}
 .fxrow{grid-template-columns:52px minmax(0,1fr)}
 .circle3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.circle3 span{display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 2px;border-radius:10px;background:#1a1332;font-size:9px;color:var(--crt-mute)}.circle3 i{font-style:normal}.circle3 .suit-img{width:32px;height:32px;object-fit:contain}
+@media (min-width:1000px) and (orientation:landscape),(orientation:landscape) and (max-height:519px) and (min-width:700px){
+.crt-wrap{max-width:1040px}
+#app>.stack:has(>.intro){display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}#app>.stack:has(>.intro)>.intro,#app>.stack:has(>.intro)>.crt-panel:last-child{grid-column:1/-1}
+#app>.stack:has(>.intro)>.stack:nth-child(2){grid-column:1;grid-row:2}#app>.stack:has(>.intro)>.stack:nth-child(3){grid-column:1;grid-row:3}#app>.stack:has(>.intro)>.stack:nth-child(4){grid-column:2;grid-row:2/4}
+#app>.stack:not(:has(>.intro)){display:block;columns:2;column-gap:18px}#app>.stack:not(:has(>.intro))>*{break-inside:avoid;margin:0 0 14px}
+}
 </style>
 </head>
 <body class="crt-page">
@@ -271,5 +277,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 if(window.BBK)BBK.onChange(render);
 })();
 </script>
+<script src="./ui-scale.js?v=3"></script>
 </body>
 </html>
