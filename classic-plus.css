@@ -101,6 +101,7 @@ body:has(.overlay:not([hidden]):not(.std-modal)) .std-burst-star,body:has(.overl
 .lg-txt{font-size:13px;line-height:1.45;color:#efe6ff}
 @media (min-width:980px) and (min-height:600px){.std-logov .std-modal-box{width:min(500px,100%);max-height:86vh}}
 .fxt.kw{color:#d4b8ff;font-weight:700}
+.std-line.rule{color:var(--c-gold)}
 /* classic-only log rows */
 .lg-row.cl-slot{align-items:center}
 .lg-row.cl-slot.tie{border-left-color:#8f84b5}

@@ -6,7 +6,7 @@
 <title>184 — Campaign</title>
 <link rel="stylesheet" href="./crt-game.css?v=20261129a">
 <style>
-/* Campaign + Craft (demo, no story yet). Same palette and pixel font as the game (crt-game.css). */
+/* Campaign + Craft (no story yet). Same palette and pixel font as the game (crt-game.css). */
 :root{--cp-w:560px;--c-blue:#5aa9e8;--c-purple:#b277ff;--c-goldstar:#ffd34d}
 *{box-sizing:border-box}
 html,body,button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -71,8 +71,6 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
 .d-go button:active:not(:disabled){transform:translateY(3px)}
 @media (max-width:899px){.detail{scroll-margin-bottom:92px}.d-go{position:fixed;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));max-width:532px;margin:0 auto;bottom:max(14px,env(safe-area-inset-bottom))}body.on-map .cp{padding-bottom:110px}}
 @media (min-width:900px){body.on-map{--cp-w:1020px}.stage{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.bosses{gap:14px}.bp{grid-template-columns:auto 1fr;justify-items:start;align-items:center;padding:14px;gap:6px 12px;font-size:15px}.bp .pic{grid-row:1/4}.map{padding:14px 18px 16px}.node{font-size:11px}.row{padding:12px 0 10px}}
-.demo{display:flex;gap:8px;justify-content:center;margin:6px 0 0}
-.demo button{padding:8px 10px;border:2px dashed #6d6390;border-radius:8px;background:transparent;color:#a79bc4;font:700 10px var(--pf);cursor:pointer}
 /* craft */
 .craft-tier{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 0;border-top:2px dashed #3a2d63}
 .craft-tier:first-of-type{border-top:0}
@@ -134,7 +132,6 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
       <p class="hint" style="margin:10px 0 0">Tap a card you own to read it or uncraft a copy (half the stars back).</p></div>
   </section>
 
-  <div class="demo"><button type="button" id="demoStars">DEMO: +40 ★ EACH</button><button type="button" id="demoReset">DEMO: RESET</button></div>
 </main>
 
 <div class="sheet" id="sheet" hidden><div class="sheet-box" role="dialog" aria-modal="true" id="sheetBox"></div></div>
@@ -250,9 +247,6 @@ function cardSheet(c){const t=C.tier(c),n=st.owned[c]||0,back=COST[t]/2;
 function tab(which){const cr=which==='craft';$('viewCraft').hidden=!cr;$('viewCampaign').hidden=cr;$('tabCraft').setAttribute('aria-selected',cr);$('tabCampaign').setAttribute('aria-selected',!cr);$('cpTitle').textContent=cr?'CRAFT':'CAMPAIGN';document.body.classList.toggle('on-map',!cr);
  try{history.replaceState(null,'',cr?'#craft':'#campaign')}catch(e){}}
 $('tabCampaign').addEventListener('click',()=>tab('campaign'));$('tabCraft').addEventListener('click',()=>tab('craft'));
-/* ---- demo helpers ---- */
-$('demoStars').addEventListener('click',()=>{st.stars=st.stars.map(n=>n+40);save();render()});
-$('demoReset').addEventListener('click',()=>sheet('<h3>RESET?</h3><p>Clears all campaign progress, stars and crafted cards on this device.</p><div class="sheet-row"><button class="btn-sec" id="shNo">CANCEL</button><button class="btn-warn" id="shYes">RESET</button></div>',{shNo:closeSheet,shYes:()=>{st=fresh();sel={b:'rock',k:null};save();render();closeSheet()}}));
 render();tab(location.hash==='#craft'?'craft':'campaign');applyResult();
 window.__CP={get st(){return st},render,craft,applyResult};   // test hook
 })();

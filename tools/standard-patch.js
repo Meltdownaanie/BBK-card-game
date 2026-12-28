@@ -342,7 +342,7 @@ function stdGameOver(){const g=STD.g;S.phase='over';clearInterval(S.timer);rende
   if(S.stats){S.stats.finish=g.reason==='pack'?'777':g.reason==='cards'?'cards':'hp';if(S.stats.drawn)S.stats.drawn=[g.drawnN[0],g.drawnN[1]]}
   stdEmblems(g.reason==='pack');showDialog(title,text)}
 function stdEmblems(seven){document.querySelectorAll('#overlay .emblems .mini b').forEach((b,k)=>{b.textContent=seven?'7':['1','8','4'][k]});const e=document.querySelector('#overlay .emblems');if(e)e.classList.toggle('jp-777',!!seven)}
-/* ---------- campaign (demo): standard.html?campaign=<rock|paper|scissors>-<tier>-<match> ----------
+/* ---------- campaign: standard.html?campaign=<rock|paper|scissors>-<tier>-<match> ----------
    You play with the effect cards you crafted; the boss plays its suit's effect cards up to the match tier;
    AI level by tier; the result goes back to campaign.html (which gives the stars). */
 const STD_CP=(()=>{try{const k=new URLSearchParams(location.search).get('campaign');if(!k||!/^(rock|paper|scissors)-[123]-[1-4]$/.test(k))return null;

@@ -324,7 +324,7 @@ html,body,.slot,.card{touch-action:manipulation}
 .std-kw dd{margin:0;color:#efe6ff;line-height:1.4}
 @media (max-width:520px){.std-kw{grid-template-columns:1fr}.std-kw dd{margin-bottom:4px}}
 
-/* campaign mode (demo) */
+/* campaign mode */
 .std-row.std-locked{opacity:.38;cursor:not-allowed;filter:grayscale(.7)}
 .std-row.std-locked .std-check::after{content:"🔒";font-size:12px}
 .std-cpsub{margin:0 0 8px;font-size:11px;letter-spacing:.06em;color:#ffd36b}
