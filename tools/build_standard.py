@@ -56,9 +56,17 @@ rep('<title>184 — Tactical Card Duel</title>', '<title>184 — Standard</title
 rep('<script src="./bot-brain.js', '<script src="./std-core.js?v=20261129r"></script>\n<script src="./bot-brain.js')
 html = '''<div class="overlay std-builder" id="stdBuilder" hidden><section class="std-panel" role="dialog" aria-modal="true" aria-labelledby="stdTitle">
  <h2 id="stdTitle"><span class="h">1</span><span class="p">8</span><span class="s">4</span> STANDARD</h2>
- <p class="std-intro">Your deck always has all 30 cards. Choose which cards have their effect on: up to 9 Tier 1, 6 Tier 2 and 3 Tier 3 (4 with Hammer 2 on). Cards left off are plain.</p>
- <div class="std-controls"><select id="stdPreset" aria-label="Preset deck"></select><select id="stdAi" aria-label="AI deck"></select><select id="stdLevel" aria-label="Level"><option value="expert">Level: EXPERT</option><option value="normal">Level: NORMAL</option><option value="easy">Level: EASY</option></select></div>
- <div id="stdRows"></div>
+ <p class="std-intro">All 30 cards are always in your deck. Turn the effect on for up to <b class="t1">9 Tier 1</b>, <b class="t2">6 Tier 2</b> and <b class="t3">3 Tier 3</b> cards. The rest play as plain cards. <a class="std-learn" href="./tutorial.html#s1">New to Standard? Learn it in 3 minutes ▸</a></p>
+ <div class="std-step std-pre"><h3 class="std-sh"><i>1</i>PICK A DECK</h3><p class="std-sub">Tap a ready-made deck. You can change any card below.</p><div class="std-presets" id="stdPresets" role="list"></div></div>
+ <div class="std-step std-opp"><h3 class="std-sh"><i>2</i>CHOOSE YOUR OPPONENT</h3>
+  <div class="std-seg" id="stdLevelSeg" role="radiogroup" aria-label="AI level"><button type="button" data-lv="easy" role="radio"><b>EASY</b><small>Plays at random</small></button><button type="button" data-lv="normal" role="radio"><b>NORMAL</b><small>Picks strong cards</small></button><button type="button" data-lv="expert" role="radio"><b>EXPERT</b><small>Reads your hand</small></button></div>
+  <label class="std-ailab">AI deck <select id="stdAi" aria-label="AI deck"></select></label>
+  <select id="stdLevel" aria-label="Level" hidden><option value="expert">EXPERT</option><option value="normal">NORMAL</option><option value="easy">EASY</option></select></div>
+ <div class="std-step std-fine"><h3 class="std-sh"><i id="stdStepN">3</i>FINE-TUNE YOUR EFFECTS</h3>
+  <div class="std-meters" id="stdMeters"></div>
+  <div class="std-filter" id="stdFilter" role="group" aria-label="Show"><button type="button" data-f="all" class="on">ALL</button><button type="button" data-f="hammer">HAMMER</button><button type="button" data-f="paper">PAPER</button><button type="button" data-f="scissors">SCISSORS</button><button type="button" data-f="on">ON ONLY</button></div>
+  <div id="stdRows"></div>
+  <details class="std-how"><summary>HOW EFFECTS WORK</summary><p>Effects trigger right after their slot is decided, slot 1 → 2 → 3, winner before loser. A card facing an empty slot wins it. Damage and healing are added up after slot 3.</p><dl id="stdHowKw"></dl></details></div>
  <div class="std-demo" hidden><span>777 DEMO</span><button type="button" id="stdDemoMe">YOU WIN</button><button type="button" id="stdDemoAi">AI WINS</button></div><div class="std-bar"><a href="./index.html" class="std-back" id="stdBack">◂ CLASSIC</a><span id="stdCount"></span><button type="button" id="stdStart" class="primary">▶ START</button></div>
 </section></div>
 <div class="overlay std-modal" id="stdModal" hidden><section class="std-modal-box" role="dialog" aria-modal="true"></section><button type="button" class="std-unpeek" id="stdUnpeek">▴ BACK TO CHOICE</button></div>

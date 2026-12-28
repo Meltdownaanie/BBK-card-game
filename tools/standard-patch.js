@@ -331,7 +331,7 @@ async function stdResolve(rows,onNeed){
     catch(e){if(!e||!e.need)throw e;if(onNeed)await onNeed(t);answers.push(await stdAsk(e.need))}
   }
 }
-function stdGameOver(){const g=STD.g;S.phase='over';clearInterval(S.timer);render();
+function stdGameOver(){const g=STD.g;S.phase='over';clearInterval(S.timer);render();stdCpResult(g.winner===0);
   let title,text;
   if(g.reason==='pack'){title=g.winner===0?'🏆 777 HEAVEN!':'AI WINS · 777 HEAVEN';text=g.winner===0?'You won the round with three sevens — instant victory!':'AI won the round with three sevens.'}
   else if(g.winner<0){title='DRAW!';text=g.reason==='cards'?'Out of cards with equal HP.':'Both players ran out of HP.'}
@@ -340,36 +340,79 @@ function stdGameOver(){const g=STD.g;S.phase='over';clearInterval(S.timer);rende
   if(S.stats){S.stats.finish=g.reason==='pack'?'777':g.reason==='cards'?'cards':'hp';if(S.stats.drawn)S.stats.drawn=[g.drawnN[0],g.drawnN[1]]}
   stdEmblems(g.reason==='pack');showDialog(title,text)}
 function stdEmblems(seven){document.querySelectorAll('#overlay .emblems .mini b').forEach((b,k)=>{b.textContent=seven?'7':['1','8','4'][k]});const e=document.querySelector('#overlay .emblems');if(e)e.classList.toggle('jp-777',!!seven)}
+/* ---------- campaign (demo): standard.html?campaign=<rock|paper|scissors>-<tier>-<match> ----------
+   You play with the effect cards you crafted; the boss plays its suit's effect cards up to the match tier;
+   AI level by tier; the result goes back to campaign.html (which gives the stars). */
+const STD_CP=(()=>{try{const k=new URLSearchParams(location.search).get('campaign');if(!k||!/^(rock|paper|scissors)-[123]-[1-4]$/.test(k))return null;
+  const c=JSON.parse(localStorage.getItem('184.campaign.v1')||'null')||{},[b,t,m]=k.split('-'),T=+t-1,L='HPS'['rock paper scissors'.split(' ').indexOf(b)];
+  const boss=[];for(let tt=0;tt<=T;tt++)for(const n of [[0,1,2,3],[4,5,6],[7,8,9]][tt])boss.push(C.parse(L+n));
+  return {key:k,t:T,m:+m-1,name:{rock:'HAMMER BOSS',paper:'PAPER BOSS',scissors:'SCISSORS BOSS'}[b],boss,level:['easy','normal','expert'][T],
+   owned:new Set(Object.keys(c.owned||{}).filter(x=>c.owned[x]>0).map(Number))}}catch(e){return null}})();
+const STD_CP_DECK='184.campaign.deck.v1';
+if(STD_CP){const sd0=showDialog;showDialog=function(...a){sd0(...a);$('startButton').textContent='★ BACK TO CAMPAIGN'}}
+function stdCpResult(won){if(!STD_CP)return;try{localStorage.setItem('184.campaign.result',JSON.stringify({key:STD_CP.key,won:!!won,id:Date.now()+'-'+Math.random().toString(36).slice(2)}))}catch(e){}}
 /* ---------- deck builder ---------- */
 const STD_KEY='bbk.std.deck.v1';
-function stdLoadDeck(){try{const l=JSON.parse(localStorage.getItem(STD_KEY)||'null');if(Array.isArray(l)&&C.validDeck(l))return l}catch(e){}return Object.values(C.PRESETS)[0].map(C.parse)}
-let stdSel=new Set();
-function stdBuilderRender(){
+function stdLoadDeck(){
+  if(STD_CP){let l=null;try{l=JSON.parse(localStorage.getItem(STD_CP_DECK)||'null')}catch(e){}
+    if(Array.isArray(l)){l=l.filter(c=>STD_CP.owned.has(c));if(C.validDeck(l))return l}
+    return stdPresetList()[0].list}
+  try{const l=JSON.parse(localStorage.getItem(STD_KEY)||'null');if(Array.isArray(l)&&C.validDeck(l))return l}catch(e){}return Object.values(C.PRESETS)[0].map(C.parse)}
+let stdSel=new Set(),stdFilt='all',stdHintT=0;
+const STD_PRE_INFO={'Hammer 9 core':'Win with Hammer 9 early: +10 damage and +10 heal every round after.','Combo 7 7 7':'Search and draw toward the three 7s.','Card draw':'Draw lots of cards. Paper 7 turns them into damage.','Discard counter':'Discard cards to power Scissors 3 and 8.','Control / heal':'Ban suits, block effects and heal back up.'};
+function stdSuitMix(list){const n=[0,0,0];for(const c of list)n[C.S(c)]++;return '<span class="std-mix">'+ORDER.map((o,i)=>n[i]?'<i class="'+o+'" style="flex:'+n[i]+'"></i>':'').join('')+'</span>'}
+function stdPresetList(){
+  if(STD_CP){const auto=[];for(const c of [...STD_CP.owned].sort((a,b)=>C.tier(b)-C.tier(a)||a-b)){if(C.validDeck([...auto,c]))auto.push(c)}
+    return [{id:'auto',name:'BEST OF MY CARDS',info:'Turns on as many of your crafted cards as the limits allow.',list:auto},{id:'none',name:'ALL OFF',info:'Every card plays as a plain card.',list:[]}]}
+  return Object.keys(C.PRESETS).map((n,i)=>({id:'p'+i,name:n.toUpperCase(),info:STD_PRE_INFO[n]||'',list:C.PRESETS[n].map(C.parse)})).concat([{id:'none',name:'ALL OFF',info:'Every card plays as a plain card, like Classic.',list:[]}])}
+function stdHint(t){const el=$('stdCount');el.textContent=t;el.classList.add('warn');clearTimeout(stdHintT);stdHintT=setTimeout(()=>{el.classList.remove('warn');stdBuilderRender(true)},2400)}
+function stdToggle(c){
+  if(stdSel.has(c)){stdSel.delete(c);return true}
+  const list=[...stdSel,c];if(C.validDeck(list)){stdSel.add(c);return true}
+  const t=C.tier(c),lim=C.limits(list)[t];stdHint('Tier '+(t+1)+' is full ('+lim+' / '+lim+'). Turn one off first.');
+  const m=document.querySelector('.std-meter[data-t="'+t+'"]');if(m){m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake')}return false}
+function stdBuilderRender(keepHint){
   const list=[...stdSel],lim=C.limits(list),cnt=[0,0,0];for(const c of list)cnt[C.tier(c)]++;
-  const over=cnt.some((n,i)=>n>lim[i]);
+  const over=cnt.some((n,i)=>n>lim[i]),key=list.slice().sort((a,b)=>a-b).join(',');
+  $('stdPresets').innerHTML=stdPresetList().map(pr=>{const on=pr.list.slice().sort((a,b)=>a-b).join(',')===key;
+    return '<button type="button" role="listitem" class="std-pt'+(on?' on':'')+'" data-p="'+pr.id+'" aria-pressed="'+on+'"><b>'+esc(pr.name)+'</b><small>'+esc(pr.info)+'</small>'+(pr.list.length?stdSuitMix(pr.list):'<span class="std-mix"></span>')+'<em>'+pr.list.length+' effect'+(pr.list.length===1?'':'s')+'</em></button>'}).join('');
+  $('stdMeters').innerHTML=[0,1,2].map(t=>{let pips='';for(let i=0;i<Math.max(lim[t],cnt[t]);i++)pips+='<i class="'+(i<cnt[t]?(i<lim[t]?'f':'x'):'')+'"></i>';
+    return '<button type="button" class="std-meter t'+(t+1)+(cnt[t]>lim[t]?' bad':cnt[t]===lim[t]?' full':'')+'" data-t="'+t+'"><span>'+'★'.repeat(t+1)+' TIER '+(t+1)+'</span><b>'+cnt[t]+' / '+lim[t]+'</b><span class="pips">'+pips+'</span></button>'}).join('');
   let html='';
-  for(let t=0;t<3;t++){
-    html+='<div class="std-tier-h"><b>TIER '+(t+1)+'</b><span class="'+(cnt[t]>lim[t]?'bad':cnt[t]===lim[t]?'full':'')+'">'+cnt[t]+' / '+lim[t]+'</span></div>';
-    for(let c=0;c<30;c++){if(C.tier(c)!==t)continue;const f=C.FX[c],on=stdSel.has(c);
-      html+='<button type="button" class="std-row'+(on?' on':'')+'" data-c="'+c+'" aria-pressed="'+on+'"><span class="std-chip '+ORDER[C.S(c)]+'">'+SUITS[ORDER[C.S(c)]].icon+'<b>'+C.N(c)+'</b></span><span class="txt"><small>'+esc(C.VI(c))+' · '+esc(f[0])+'</small>'+stdGrpHTML(c)+stdFxText(f[1])+'</span><span class="std-check" aria-hidden="true">'+(on?'★':'')+'</span></button>'}
-  }
+  for(let t=0;t<3;t++){let rows='';
+    for(let c=0;c<30;c++){if(C.tier(c)!==t)continue;const f=C.FX[c],on=stdSel.has(c),lock=!!STD_CP&&!STD_CP.owned.has(c),su=ORDER[C.S(c)];
+      if(stdFilt==='on'?!on:stdFilt!=='all'&&stdFilt!==su)continue;
+      const full=!on&&!lock&&!C.validDeck([...list,c])&&!over;
+      rows+='<button type="button" class="std-row'+(on?' on':'')+(lock?' std-locked':'')+(full?' std-full':'')+'" data-c="'+c+'" aria-pressed="'+on+'"'+(lock?' disabled aria-disabled="true" title="Not crafted yet"':'')+'><span class="std-chip '+su+'">'+SUITS[su].icon+'<b>'+C.N(c)+'</b></span><span class="txt"><small><span class="std-trg">'+esc(f[0])+'</span> '+esc(C.VI(c))+'</small>'+stdGrpHTML(c)+stdFxText(f[1])+'</span><span class="std-check" aria-hidden="true">'+(lock?'':on?'ON':full?'FULL':'OFF')+'</span></button>'}
+    html+='<div class="std-tier-h t'+(t+1)+'" id="stdTier'+t+'"><b>'+'★'.repeat(t+1)+' TIER '+(t+1)+'</b><span class="'+(cnt[t]>lim[t]?'bad':cnt[t]===lim[t]?'full':'')+'">'+cnt[t]+' / '+lim[t]+' on</span></div>'+(rows||'<p class="std-empty">'+(stdFilt==='on'?'No Tier '+(t+1)+' effects on.':'No cards here.')+'</p>')}
   $('stdRows').innerHTML=html;
-  $('stdStart').disabled=over;$('stdCount').textContent=over?'Over the limit: turn some cards off':list.length+' effect card'+(list.length===1?'':'s')+' on · the rest are plain';
-  $('stdRows').querySelectorAll('.std-row').forEach(b=>b.addEventListener('click',()=>{const c=+b.dataset.c;if(stdSel.has(c))stdSel.delete(c);else stdSel.add(c);const y=$('stdBuilder').scrollTop;stdBuilderRender();$('stdBuilder').scrollTop=y}));
+  $('stdStart').disabled=over;
+  if(!$('stdCount').classList.contains('warn')){$('stdCount').classList.remove('warn');$('stdCount').textContent=over?'Over the limit: turn some cards off':list.length+' effect'+(list.length===1?'':'s')+' on · '+(30-list.length)+' plain'+(STD_CP?' · '+STD_CP.owned.size+' / 30 crafted':'')}
+  document.querySelectorAll('#stdFilter button').forEach(b=>b.classList.toggle('on',b.dataset.f===stdFilt));
+  document.querySelectorAll('#stdLevelSeg button').forEach(b=>{const on=b.dataset.lv===$('stdLevel').value;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+}
+function stdBuilderWire(){
+  const keep=fn=>{const y=$('stdBuilder').scrollTop;$('stdCount').classList.remove('warn');fn();stdBuilderRender();$('stdBuilder').scrollTop=y};
+  $('stdRows').addEventListener('click',e=>{const b=e.target.closest('.std-row');if(!b||b.classList.contains('std-locked'))return;keep(()=>stdToggle(+b.dataset.c))});
+  $('stdPresets').addEventListener('click',e=>{const b=e.target.closest('.std-pt');if(!b)return;const pr=stdPresetList().find(x=>x.id===b.dataset.p);if(pr)keep(()=>{stdSel=new Set(pr.list)})});
+  $('stdMeters').addEventListener('click',e=>{const b=e.target.closest('.std-meter');if(!b)return;if(stdFilt==='on'&&!stdSel.size)stdFilt='all';const h=$('stdTier'+b.dataset.t);if(h)h.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'})});
+  $('stdFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;keep(()=>{stdFilt=b.dataset.f})});
+  $('stdLevelSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('stdLevel').value=b.dataset.lv;stdBuilderRender(true)});
+  $('stdHowKw').innerHTML=C.KEYWORDS.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('');
 }
 function stdOpenBuilder(){
   S.token++;clearInterval(S.timer);S.phase='idle';$('overlay').hidden=true;$('forfeitOverlay').hidden=true;closeDiscardPile();updateForfeitButton();
-  stdSel=new Set(stdLoadDeck());
+  stdSel=new Set(stdLoadDeck());stdFilt='all';
   const names=Object.keys(C.PRESETS);
-  $('stdPreset').innerHTML='<option value="">Preset deck…</option>'+names.map((n,i)=>'<option value="'+i+'">'+esc(n)+'</option>').join('')+'<option value="none">All off (plain cards)</option>';
-  $('stdAi').innerHTML='<option value="rand">AI: random preset</option>'+names.map((n,i)=>'<option value="'+i+'">AI: '+esc(n)+'</option>').join('')+'<option value="none">AI: plain cards</option>';
+  $('stdAi').innerHTML='<option value="rand">Random preset</option>'+names.map((n,i)=>'<option value="'+i+'">'+esc(n)+'</option>').join('')+'<option value="none">Plain cards (no effects)</option>';
   stdBuilderRender();$('stdBuilder').hidden=false;$('stdBuilder').scrollTop=0}
 function stdStartMatch(){stdEmblems(false);
   const list=[...stdSel];if(!C.validDeck(list))return;
-  try{localStorage.setItem(STD_KEY,JSON.stringify(list))}catch(e){}
+  if(!STD_CP)try{localStorage.setItem(STD_KEY,JSON.stringify(list))}catch(e){}
   const names=Object.keys(C.PRESETS),a=$('stdAi').value;let ai=[],nm='Plain cards';
   if(a!=='none'){const i=a==='rand'?Math.floor(Math.random()*names.length):+a;nm=names[i];ai=C.PRESETS[nm].map(C.parse)}
-  STD.mine=C.mask(list);STD.theirs=C.mask(ai);STD.theirName=nm;STD.level=$('stdLevel').value;
+  if(STD_CP){try{localStorage.setItem(STD_CP_DECK,JSON.stringify(list))}catch(e){}ai=STD_CP.boss;nm=STD_CP.name}
+  STD.mine=C.mask(list);STD.theirs=C.mask(ai);STD.theirName=nm;STD.level=STD_CP?STD_CP.level:$('stdLevel').value;
   $('stdBuilder').hidden=true;newGame()}
 function stdFillHelp(){
   const g=STD.g,mk=(p)=>{const l=C.unmask(g.active[p]);return l.length?l.map(c=>'<article><span class="tutorial-step">'+esc(C.VI(c))+'</span><div><strong>'+esc(C.FX[c][0])+'</strong><p>'+stdGrpHTML(c)+stdFxText(C.FX[c][1])+'</p></div></article>').join(''):'<p>No effect cards.</p>'};
@@ -381,8 +424,23 @@ function stdInit(){
   $('overlay').hidden=true;window.__STD={STD,S,render,C,objOf,sync:stdSync,ask:stdAsk,over:stdGameOver};   // test hook (test build only)
   $('showTutorialGame').textContent='★ EFFECTS';$('dialogBack').textContent='← DECK BUILDER';$('backToMenu').textContent='☰ CHANGE DECK / LEVEL';
   $('showTutorialGame').addEventListener('click',()=>{if(STD.g)stdFillHelp()},true);
-  $('stdPreset').addEventListener('change',e=>{const v=e.target.value;if(v==='')return;stdSel=new Set(v==='none'?[]:Object.values(C.PRESETS)[+v].map(C.parse));e.target.value='';stdBuilderRender()});
+  stdBuilderWire();
   $('stdStart').addEventListener('click',stdStartMatch);$('stdDemoMe').addEventListener('click',()=>stdDemo777(0));$('stdDemoAi').addEventListener('click',()=>stdDemo777(1));
+  if(STD_CP){document.body.classList.add('std-cp');
+    $('stdTitle').textContent='CAMPAIGN · '+STD_CP.name;$('stdTitle').insertAdjacentHTML('afterend','<p class="std-cpsub">TIER '+(STD_CP.t+1)+' · MATCH '+(STD_CP.m+1)+' · AI '+STD_CP.level.toUpperCase()+'</p>');
+    const intro=document.querySelector('.std-intro');if(intro)intro.innerHTML='Turn on effects for the cards you have <b>crafted</b> (up to 9 Tier 1, 6 Tier 2, 3 Tier 3). Locked cards play as plain cards. The boss uses its own suit\'s effect cards.';$('stdStepN').textContent='2';
+    $('stdBack').textContent='◂ CAMPAIGN';$('stdBack').href='./campaign.html';
+    const toCp=e=>{e.preventDefault();e.stopImmediatePropagation();location.href='./campaign.html'};
+    for(const id of ['dialogBack','startButton'])$(id).addEventListener('click',toCp,true);
+    $('dialogBack').textContent='← CAMPAIGN';$('startButton').textContent='★ BACK TO CAMPAIGN';$('backToMenu').textContent='☰ CHANGE DECK'}
+  else if(new URLSearchParams(location.search).get('deck')==='1'){/* YOUR DECK (from the menu's DECK BUILDER): edit and save only */
+    document.body.classList.add('std-deckonly');$('stdTitle').textContent='YOUR DECK';
+    const intro=document.querySelector('.std-intro');if(intro)intro.innerHTML='This is the deck you play in <b>Standard</b>. All 30 cards are always in it: choose which ones have their effect on (up to 9 Tier 1, 6 Tier 2, 3 Tier 3).';
+    $('stdStepN').textContent='2';$('stdBack').textContent='◂ MENU';$('stdBack').href='./index.html#deck';
+    $('stdStart').textContent='✓ SAVE DECK';
+    $('stdStart').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();const list=[...stdSel];if(!C.validDeck(list))return;
+      try{localStorage.setItem(STD_KEY,JSON.stringify(list))}catch(err){}location.href='./index.html#deck'},true)}
+  else{const lv=new URLSearchParams(location.search).get('lv');if(lv&&/^(easy|normal|expert)$/.test(lv))$('stdLevel').value=lv}
   stdTipInit();stdLogInit();stdOpenBuilder()}
 //@@NEWGAME
 async function newGame(){

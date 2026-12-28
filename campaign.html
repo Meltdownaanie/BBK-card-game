@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>184 — Campaign</title>
+<link rel="stylesheet" href="./crt-game.css?v=20261129a">
+<style>
+/* Campaign + Craft (demo, no story yet). Same palette and pixel font as the game (crt-game.css). */
+:root{--cp-w:560px;--c-blue:#5aa9e8;--c-purple:#b277ff;--c-goldstar:#ffd34d}
+*{box-sizing:border-box}
+html,body,button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;font-family:var(--pf);color:var(--c-ink);user-select:none;-webkit-user-select:none;letter-spacing:0}
+body *{letter-spacing:0!important}
+.cp{max-width:var(--cp-w);margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left))}
+.cp-top{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.cp-back{flex:none;padding:9px 12px;border-radius:10px;border:0;background:var(--c-panel-in);color:var(--c-ink);font:700 12px var(--pf);box-shadow:0 0 0 3px var(--c-line),0 4px 0 3px var(--c-line);text-decoration:none;cursor:pointer}
+.cp-title{flex:1;text-align:center;font-size:18px;color:var(--c-gold);text-shadow:2px 2px 0 var(--c-line);margin:0}
+.wallet{display:flex;gap:6px;flex:none}
+.star{display:inline-flex;align-items:center;gap:3px;padding:5px 7px;border-radius:8px;background:var(--c-line);font-size:12px;font-weight:700;min-width:40px;justify-content:center}
+.star i{font-style:normal}.star.b i{color:var(--c-blue)}.star.p i{color:var(--c-purple)}.star.g i{color:var(--c-goldstar)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.tab{padding:11px 6px;border:0;border-radius:10px;background:var(--c-panel-in);color:var(--c-mute);font:700 14px var(--pf);cursor:pointer;box-shadow:0 0 0 3px var(--c-line),0 4px 0 3px var(--c-line)}
+.tab[aria-selected="true"]{background:var(--c-gold);color:var(--c-dark)}
+.panel{background:var(--c-panel);border-radius:14px;box-shadow:0 0 0 4px var(--c-line),0 6px 0 4px var(--c-line);padding:12px;margin:0 0 18px}
+.boss{--bc:var(--c-hammer)}.boss.paper{--bc:var(--c-paper)}.boss.scissors{--bc:var(--c-scissors)}
+.boss-h{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.boss-h img{width:34px;height:34px;image-rendering:pixelated;background:var(--c-ink);border-radius:8px;padding:3px;box-shadow:0 0 0 3px var(--bc)}
+.boss-h b{font-size:16px;color:var(--bc)}
+.boss-h small{display:block;font-size:10px;color:var(--c-mute);margin-top:2px}
+.boss-h .pct{margin-left:auto;font-size:12px;color:var(--c-mute)}
+.tier{padding:9px 0 4px;border-top:2px dashed #3a2d63}
+.tier:first-of-type{border-top:0}
+.tier-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:10px;color:var(--c-mute);margin-bottom:7px;line-height:1.5}
+.tier-h b{color:var(--c-ink);font-size:11px}.tier-h>span{white-space:nowrap}
+.tier.locked .tier-h b::after{content:" · LOCKED";color:#8f84b5}
+.nodes{display:flex;gap:8px;flex-wrap:wrap}
+.node{width:52px;height:52px;border:0;border-radius:10px;font:700 15px var(--pf);cursor:pointer;color:var(--c-dark);background:var(--bc);box-shadow:0 0 0 3px var(--c-line),0 4px 0 3px var(--c-line);position:relative}
+.node.cleared{background:#2b3f3a;color:var(--c-scissors)}
+.node.cleared::after{content:"✓";position:absolute;right:3px;top:1px;font-size:10px}
+.node.next{animation:nodePulse 1.2s ease-in-out infinite}
+.node.locked{background:#2a2148;color:#6d6390;cursor:not-allowed}
+.node.final{border-radius:50%}
+@keyframes nodePulse{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.node.next{animation:none}}
+.hint{font-size:10px;color:var(--c-mute);line-height:1.6;margin:0 0 12px;text-align:center}
+.demo{display:flex;gap:8px;justify-content:center;margin:6px 0 0}
+.demo button{padding:8px 10px;border:2px dashed #6d6390;border-radius:8px;background:transparent;color:#a79bc4;font:700 10px var(--pf);cursor:pointer}
+/* craft */
+.craft-tier{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 0;border-top:2px dashed #3a2d63}
+.craft-tier:first-of-type{border-top:0}
+.craft-tier b{font-size:14px}.craft-tier small{font-size:10px;color:var(--c-mute);line-height:1.5}
+.craft-btn{grid-row:1/3;grid-column:2;padding:12px 14px;border:0;border-radius:10px;font:700 13px var(--pf);cursor:pointer;color:var(--c-dark);box-shadow:0 0 0 3px var(--c-line),0 4px 0 3px var(--c-line);min-width:120px}
+.craft-btn.t1{background:var(--c-blue)}.craft-btn.t2{background:var(--c-purple)}.craft-btn.t3{background:var(--c-goldstar)}
+.craft-btn:disabled{background:#2a2148;color:#6d6390;cursor:not-allowed}
+.coll-h{display:flex;justify-content:space-between;font-size:12px;margin:0 0 8px}
+.coll{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.cc{position:relative;aspect-ratio:3/4;border:0;border-radius:6px;background:#2a2148;color:#6d6390;font:700 13px var(--pf);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+.cc img{width:60%;max-width:20px;image-rendering:pixelated;opacity:.35}
+.cc.own{background:var(--c-ink);color:var(--c-dark);box-shadow:inset 0 4px 0 var(--sc)}
+.cc.own img{opacity:1}
+.cc.hammer{--sc:var(--c-hammer)}.cc.paper{--sc:var(--c-paper)}.cc.scissors{--sc:var(--c-scissors)}
+.cc .n{position:absolute;right:2px;top:2px;font-size:8px;background:var(--c-line);color:var(--c-gold);border-radius:3px;padding:1px 2px}
+.coll-row-h{grid-column:1/-1;font-size:10px;color:var(--c-mute);margin:6px 0 0}
+/* sheet (match start / craft result / rewards) */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(7,4,15,.72);display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.sheet[hidden]{display:none}
+.sheet-box{width:100%;max-width:440px;background:var(--c-panel);border-radius:14px;box-shadow:0 0 0 4px var(--c-line),0 6px 0 4px var(--c-line);padding:16px;margin-bottom:max(8px,env(safe-area-inset-bottom));text-align:center}
+@media (min-height:600px){.sheet{align-items:center}}
+.sheet-box h3{margin:0 0 6px;font-size:17px;color:var(--c-gold)}
+.sheet-box p{font-size:11px;color:var(--c-mute);line-height:1.7;margin:0 0 10px}
+.sheet-row{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.sheet-row button{flex:1;padding:12px 8px;border:0;border-radius:10px;font:700 13px var(--pf);cursor:pointer;box-shadow:0 0 0 3px var(--c-line),0 4px 0 3px var(--c-line)}
+.btn-go{background:var(--c-gold);color:var(--c-dark)}.btn-sec{background:var(--c-panel-in);color:var(--c-ink)}.btn-warn{background:var(--c-coral);color:var(--c-dark)}
+.rcard{display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:96px;padding:10px 0 8px;margin:4px auto 10px;border-radius:10px;background:var(--c-ink);color:var(--c-dark);box-shadow:0 0 0 3px var(--c-line),inset 0 6px 0 var(--sc)}
+.rcard img{width:38px;image-rendering:pixelated}.rcard b{font-size:22px}
+.rcard.hammer{--sc:var(--c-hammer)}.rcard.paper{--sc:var(--c-paper)}.rcard.scissors{--sc:var(--c-scissors)}
+.rfx{font-size:11px;line-height:1.6;color:var(--c-ink);text-align:left;background:var(--c-line);border-radius:8px;padding:8px 10px;margin:0 0 4px}
+.rfx small{display:block;color:var(--c-gold);margin-bottom:3px}
+.tag{display:inline-block;font-size:11px;padding:4px 8px;border-radius:6px;background:var(--c-teal);color:var(--c-dark);margin-bottom:8px}
+.tag.dup{background:var(--c-coral)}.tag.same{background:var(--c-gold)}
+.stars-won{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
+.stars-won i{font-style:normal;font-size:26px;animation:starPop .35s both}
+.stars-won i.b{color:var(--c-blue)}.stars-won i.p{color:var(--c-purple)}.stars-won i.g{color:var(--c-goldstar)}
+@keyframes starPop{from{transform:scale(0) rotate(-40deg);opacity:0}}
+@media (max-width:380px){.wallet .star{min-width:0;padding:4px 5px;font-size:11px}.cp-title{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="cp">
+  <div class="cp-top">
+    <a class="cp-back" href="./index.html">← MENU</a>
+    <h1 class="cp-title" id="cpTitle">CAMPAIGN</h1>
+    <div class="wallet" aria-label="Stars"><span class="star b" title="Blue stars"><i>★</i><span id="wB">0</span></span><span class="star p" title="Purple stars"><i>★</i><span id="wP">0</span></span><span class="star g" title="Gold stars"><i>★</i><span id="wG">0</span></span></div>
+  </div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" id="tabCampaign" aria-selected="true">CAMPAIGN</button><button class="tab" role="tab" id="tabCraft" aria-selected="false">CRAFT</button></div>
+
+  <section id="viewCampaign">
+    <p class="hint">Beat every match of a tier to open the next tier of that boss. Wins drop stars: Tier 1 = 2, Tier 2 = 3, Tier 3 = 4. The first clear of a tier's last match gives a bonus.</p>
+    <div id="bosses"></div>
+  </section>
+
+  <section id="viewCraft" hidden>
+    <p class="hint">Crafting always works and gives a random effect card of that tier (all suits). Same card as your last craft of that tier: keep it or uncraft for all your stars back. Another duplicate: keep it or uncraft for half.</p>
+    <div class="panel" id="craftTiers"></div>
+    <div class="panel"><div class="coll-h"><b>COLLECTION</b><span id="collCount">0 / 30</span></div><div class="coll" id="coll"></div>
+      <p class="hint" style="margin:10px 0 0">Tap a card you own to read it or uncraft a copy (half the stars back).</p></div>
+  </section>
+
+  <div class="demo"><button type="button" id="demoStars">DEMO: +40 ★ EACH</button><button type="button" id="demoReset">DEMO: RESET</button></div>
+</main>
+
+<div class="sheet" id="sheet" hidden><div class="sheet-box" role="dialog" aria-modal="true" id="sheetBox"></div></div>
+
+<script src="./std-core.js?v=20261129r"></script>
+<script>
+(function(){
+const C=window.Std184,KEY='184.campaign.v1',RES='184.campaign.result';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---- design (chốt 01/12/2026) ---- */
+const BOSSES=[{id:'rock',suit:'hammer',S:'H',name:'HAMMER BOSS'},{id:'paper',suit:'paper',S:'P',name:'PAPER BOSS'},{id:'scissors',suit:'scissors',S:'S',name:'SCISSORS BOSS'}];
+const TIERS=[{n:4,nums:[0,1,2,3],stars:2,bonus:[5,0,0],level:'EASY'},{n:3,nums:[4,5,6],stars:3,bonus:[0,3,0],level:'NORMAL'},{n:3,nums:[7,8,9],stars:4,bonus:[0,0,1],level:'EXPERT'}];
+const DROP=[[.97,.02,.01],[.87,.09,.04],[.70,.20,.10]];         // blue / purple / gold per star, by stage tier
+const COST=[20,10,6];                                              // craft cost per tier, paid in that tier's colour
+const COL=['b','p','g'],COLN=['blue','purple','gold'];
+const tierCards=t=>{const l=[];for(let c=0;c<30;c++)if(C.tier(c)===t)l.push(c);return l};
+/* ---- state ---- */
+const fresh=()=>({stars:[0,0,0],owned:{},cleared:{},bonus:{},lastCraft:{},playing:null,seen:null});
+let st;try{st=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'null')||{})}catch(e){st=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const key=(b,t,m)=>b+'-'+(t+1)+'-'+(m+1);
+const tierDone=(b,t)=>{for(let m=0;m<TIERS[t].n;m++)if(!st.cleared[key(b,t,m)])return false;return true};
+const tierOpen=(b,t)=>t===0||tierDone(b,t-1);
+const matchOpen=(b,t,m)=>tierOpen(b,t)&&(m===0||!!st.cleared[key(b,t,m-1)]);
+const ownedCount=()=>Object.values(st.owned).filter(n=>n>0).length;
+function icon(s,size){return '<img src="./icons/'+s+'.png?v=20261105e" width="'+size+'" height="'+size+'" alt="" draggable="false">'}
+const SUITN=['hammer','paper','scissors'];
+/* ---- render ---- */
+function wallet(){$('wB').textContent=st.stars[0];$('wP').textContent=st.stars[1];$('wG').textContent=st.stars[2]}
+function renderCampaign(){
+ $('bosses').innerHTML=BOSSES.map(B=>{let done=0;for(let t=0;t<3;t++)for(let m=0;m<TIERS[t].n;m++)if(st.cleared[key(B.id,t,m)])done++;
+  return '<div class="panel boss '+B.suit+'"><div class="boss-h">'+icon(B.suit,28)+'<div><b>'+B.name+'</b><small>3 tiers · 10 matches</small></div><span class="pct">'+done+' / 10</span></div>'+
+  TIERS.map((T,t)=>{const open=tierOpen(B.id,t);let nextFound=false;
+   return '<div class="tier'+(open?'':' locked')+'"><div class="tier-h"><span><b>TIER '+(t+1)+'</b> · AI '+T.level+'</span><span>★ '+T.stars+' / win · first clear +'+(T.bonus[0]||T.bonus[1]||T.bonus[2])+' '+COLN[t]+'</span></div><div class="nodes">'+
+   Array.from({length:T.n},(_,m)=>{const k=key(B.id,t,m),cl=!!st.cleared[k],op=matchOpen(B.id,t,m);let cls=cl?'cleared':op?'':'locked';if(!cl&&op&&!nextFound){cls+=' next';nextFound=true}
+    return '<button type="button" class="node '+cls+(m===T.n-1?' final':'')+'" data-k="'+k+'" '+(op||cl?'':'disabled aria-disabled="true"')+' aria-label="'+B.name+' tier '+(t+1)+' match '+(m+1)+(cl?' cleared':op?'':' locked')+'">'+(m+1)+'</button>'}).join('')+'</div></div>'}).join('')+'</div>'}).join('');
+ $('bosses').querySelectorAll('.node:not([disabled])').forEach(n=>n.addEventListener('click',()=>openMatch(n.dataset.k)))}
+function renderCraft(){
+ $('craftTiers').innerHTML=[0,1,2].map(t=>{const own=tierCards(t).filter(c=>st.owned[c]>0).length,tot=tierCards(t).length;
+  return '<div class="craft-tier"><b>TIER '+(t+1)+'</b><button type="button" class="craft-btn t'+(t+1)+'" data-t="'+t+'" '+(st.stars[t]<COST[t]?'disabled':'')+'>CRAFT · '+COST[t]+' ★</button><small>'+own+' / '+tot+' cards · costs '+COST[t]+' '+COLN[t]+' stars (you have '+st.stars[t]+')</small></div>'}).join('');
+ $('craftTiers').querySelectorAll('.craft-btn').forEach(b=>b.addEventListener('click',()=>craft(+b.dataset.t)));
+ let html='';for(let t=0;t<3;t++){html+='<div class="coll-row-h">TIER '+(t+1)+'</div>';
+  for(const s of [0,1,2])for(const c of tierCards(t))if(C.S(c)===s){const n=st.owned[c]||0;html+='<button type="button" class="cc '+SUITN[s]+(n?' own':'')+'" data-c="'+c+'" aria-label="'+esc(C.VI(c))+(n?' owned x'+n:' not owned')+'">'+icon(SUITN[s],20)+C.N(c)+(n>1?'<span class="n">x'+n+'</span>':'')+'</button>'}}
+ $('coll').innerHTML=html;$('collCount').textContent=ownedCount()+' / 30';
+ $('coll').querySelectorAll('.cc.own').forEach(b=>b.addEventListener('click',()=>cardSheet(+b.dataset.c)))}
+function render(){wallet();renderCampaign();renderCraft()}
+/* ---- sheet ---- */
+function sheet(html,binds){$('sheetBox').innerHTML=html;$('sheet').hidden=false;for(const id in binds){const e=$(id);if(e)e.addEventListener('click',binds[id])}}
+function closeSheet(){$('sheet').hidden=true}
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
+function cardHTML(c){const s=SUITN[C.S(c)],f=C.FX[c];return '<div class="rcard '+s+'">'+icon(s,38)+'<b>'+C.N(c)+'</b></div><div class="rfx"><small>'+esc(C.VI(c))+' · TIER '+(C.tier(c)+1)+' · '+esc(f[0])+'</small>'+esc(f[1])+'</div>'}
+/* ---- matches ---- */
+function parseKey(k){const [b,t,m]=k.split('-');return {b,t:+t-1,m:+m-1,B:BOSSES.find(x=>x.id===b)}}
+function openMatch(k){const {t,m,B}=parseKey(k),T=TIERS[t],cl=!!st.cleared[k];
+ const deck=[];for(let tt=0;tt<=t;tt++)for(const n of TIERS[tt].nums)deck.push(B.S+n);
+ sheet('<h3>'+B.name+' · TIER '+(t+1)+' · MATCH '+(m+1)+' / '+T.n+'</h3><p>AI level '+T.level+'. The boss plays its '+B.suit+' effect cards up to Tier '+(t+1)+' ('+deck.map(x=>x.replace(/^[HPS]/,'')).join(', ')+').<br>You play with the effect cards you have crafted ('+ownedCount()+' / 30).<br>Win: '+T.stars+' stars'+(m===T.n-1&&!st.bonus[B.id+'-'+(t+1)]?' + first-clear bonus '+(T.bonus[0]||T.bonus[1]||T.bonus[2])+' '+COLN[t]:'')+'.'+(cl?' Already cleared: replay to farm stars.':'')+'</p><div class="sheet-row"><button class="btn-sec" id="shNo">BACK</button><button class="btn-go" id="shGo">▶ PLAY</button></div>',
+ {shNo:closeSheet,shGo:()=>{st.playing=k;save();location.href='./standard.html?campaign='+encodeURIComponent(k)}})}
+function rollStars(t,n){const got=[];for(let i=0;i<n;i++){const r=Math.random(),d=DROP[t];got.push(r<d[0]?0:r<d[0]+d[1]?1:2)}return got}
+function applyResult(){let r=null;try{r=JSON.parse(localStorage.getItem(RES)||'null')}catch(e){}
+ if(!r||!r.key||r.id===st.seen)return;st.seen=r.id;
+ if(r.key!==st.playing){save();return}
+ st.playing=null;const {b,t,m,B}=parseKey(r.key),T=TIERS[t];
+ if(!r.won){save();render();sheet('<h3>DEFEAT</h3><p>'+B.name+' · Tier '+(t+1)+' · Match '+(m+1)+'.<br>No stars this time. Playing again costs nothing.</p><div class="sheet-row"><button class="btn-sec" id="shOk">OK</button><button class="btn-go" id="shRe">↻ RETRY</button></div>',{shOk:closeSheet,shRe:()=>openMatch(r.key)});return}
+ const first=!st.cleared[r.key];st.cleared[r.key]=true;
+ const got=rollStars(t,T.stars);got.forEach(c=>st.stars[c]++);
+ let bonus='';const bk=B.id+'-'+(t+1);
+ if(m===T.n-1&&first&&!st.bonus[bk]){st.bonus[bk]=true;T.bonus.forEach((n,c)=>st.stars[c]+=n);const c=T.bonus.findIndex(n=>n>0);bonus='<p>TIER '+(t+1)+' CLEARED! First-clear bonus: +'+T.bonus[c]+' '+COLN[c]+' stars.</p>'+'<div class="stars-won">'+Array.from({length:T.bonus[c]},(_,i)=>'<i class="'+COL[c]+'" style="animation-delay:'+(0.1*(got.length+i))+'s">★</i>').join('')+'</div>'}
+ const open=t<2&&tierDone(b,t)&&first&&m===T.n-1?'<p>Tier '+(t+2)+' of the '+B.name+' is open.</p>':'';
+ save();render();
+ sheet('<h3>VICTORY!</h3><p>'+B.name+' · Tier '+(t+1)+' · Match '+(m+1)+'</p><div class="stars-won">'+got.map((c,i)=>'<i class="'+COL[c]+'" style="animation-delay:'+(0.1*i)+'s">★</i>').join('')+'</div><p>+'+got.length+' stars ('+[0,1,2].map(c=>got.filter(x=>x===c).length?got.filter(x=>x===c).length+' '+COLN[c]:'').filter(Boolean).join(', ')+')</p>'+bonus+open+'<div class="sheet-row"><button class="btn-sec" id="shCraft">CRAFT</button><button class="btn-go" id="shOk">CONTINUE</button></div>',
+  {shOk:closeSheet,shCraft:()=>{closeSheet();tab('craft')}})}
+/* ---- craft ---- */
+function craft(t){if(st.stars[t]<COST[t])return;st.stars[t]-=COST[t];
+ const pool=tierCards(t),c=pool[Math.floor(Math.random()*pool.length)],same=st.lastCraft[t]===c,dup=(st.owned[c]||0)>0;
+ st.lastCraft[t]=c;
+ if(!dup){st.owned[c]=1;save();render();sheet('<span class="tag">NEW CARD!</span>'+cardHTML(c)+'<p>Its effect is now available in your campaign deck.</p><div class="sheet-row"><button class="btn-go" id="shOk">OK</button></div>',{shOk:closeSheet});return}
+ save();wallet();
+ const back=same?COST[t]:COST[t]/2;
+ sheet('<span class="tag '+(same?'same':'dup')+'">'+(same?'SAME AS YOUR LAST CRAFT':'DUPLICATE')+'</span>'+cardHTML(c)+'<p>You already own this card ('+st.owned[c]+'). '+(same?'Uncraft it to get all '+back+' stars back.':'Uncraft it for half the stars ('+back+').')+'</p><div class="sheet-row"><button class="btn-sec" id="shKeep">KEEP</button><button class="btn-go" id="shUn">UNCRAFT +'+back+' ★</button></div>',
+  {shKeep:()=>{st.owned[c]++;save();render();closeSheet()},shUn:()=>{st.stars[t]+=back;save();render();closeSheet()}})}
+function cardSheet(c){const t=C.tier(c),n=st.owned[c]||0,back=COST[t]/2;
+ sheet(cardHTML(c)+'<p>Owned: '+n+'.'+(n===1?' Uncrafting your only copy turns this card back into a plain card.':'')+'</p><div class="sheet-row"><button class="btn-sec" id="shOk">CLOSE</button><button class="'+(n===1?'btn-warn':'btn-go')+'" id="shUn">UNCRAFT +'+back+' ★</button></div>',
+  {shOk:closeSheet,shUn:()=>{st.owned[c]=n-1;if(!st.owned[c])delete st.owned[c];st.stars[t]+=back;save();render();closeSheet()}})}
+/* ---- tabs ---- */
+function tab(which){const cr=which==='craft';$('viewCraft').hidden=!cr;$('viewCampaign').hidden=cr;$('tabCraft').setAttribute('aria-selected',cr);$('tabCampaign').setAttribute('aria-selected',!cr);$('cpTitle').textContent=cr?'CRAFT':'CAMPAIGN';
+ try{history.replaceState(null,'',cr?'#craft':'#campaign')}catch(e){}}
+$('tabCampaign').addEventListener('click',()=>tab('campaign'));$('tabCraft').addEventListener('click',()=>tab('craft'));
+/* ---- demo helpers ---- */
+$('demoStars').addEventListener('click',()=>{st.stars=st.stars.map(n=>n+40);save();render()});
+$('demoReset').addEventListener('click',()=>sheet('<h3>RESET?</h3><p>Clears all campaign progress, stars and crafted cards on this device.</p><div class="sheet-row"><button class="btn-sec" id="shNo">CANCEL</button><button class="btn-warn" id="shYes">RESET</button></div>',{shNo:closeSheet,shYes:()=>{st=fresh();save();render();closeSheet()}}));
+render();tab(location.hash==='#craft'?'craft':'campaign');applyResult();
+window.__CP={get st(){return st},render,craft,applyResult};   // test hook
+})();
+</script>
+</body>
+</html>

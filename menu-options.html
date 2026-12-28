@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>184 Menu Options</title>
+<link rel="stylesheet" href="./crt.css?v=20261126a">
+<style>
+/* Menu layout proposals for 184 (review page, not part of the game). Same palette and pixel font as the game. */
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 40px}
+.intro{max-width:720px}
+.intro p{font-size:13px;line-height:1.8;color:var(--crt-mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:22px}
+.opt{display:flex;flex-direction:column;gap:12px}
+.opt h2{margin:0;font-size:16px;letter-spacing:.06em;color:var(--crt-gold)}
+.opt .why{font-size:11px;line-height:1.8;color:var(--crt-mute);margin:0}
+.opt ul{margin:0;padding-left:16px;font-size:11px;line-height:1.8;color:var(--crt-ink)}
+.phone{position:relative;width:100%;max-width:330px;aspect-ratio:9/16;margin:0 auto 22px;border-radius:30px;background:#140b28;box-shadow:0 0 0 4px var(--crt-line),0 0 0 9px #2c2152,0 14px 0 9px var(--crt-line);overflow:hidden;display:flex;flex-direction:column}
+.scr{flex:1;min-height:0;overflow:hidden;padding:16px 12px 10px;display:flex;flex-direction:column;gap:9px}
+.logo{font-family:var(--crt-title);font-size:26px;text-align:center;letter-spacing:.04em;text-shadow:3px 3px 0 var(--crt-line)}
+.logo .h{color:#ff7a59}.logo .p{color:#5aa9e8}.logo .s{color:#6fd3a0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9px;color:var(--crt-mute)}
+.av{display:flex;align-items:center;gap:6px}.av i{width:24px;height:24px;border-radius:50%;background:#5ad1c4;box-shadow:0 0 0 2px var(--crt-line)}
+.stars{display:flex;gap:5px}.stars span{padding:3px 6px;border-radius:6px;background:#241a42;box-shadow:0 0 0 2px var(--crt-line)}
+.b{--c:var(--crt-gold);display:flex;flex-direction:column;gap:3px;padding:9px 10px;border-radius:11px;background:var(--c);color:var(--crt-dark);box-shadow:0 0 0 3px var(--crt-line),0 5px 0 3px var(--crt-line);position:relative}
+.b b{font-size:12px;letter-spacing:.05em}.b small{font-size:8px;line-height:1.5;opacity:.85}
+.b.big{padding:14px 12px}.b.big b{font-size:17px}
+.coral{--c:#ff7a59}.blue{--c:#3aa8ff}.teal{--c:#5ad1c4}.lilac{--c:#c9a7ff}.orange{--c:#ff9a3d}.gold{--c:var(--crt-gold)}.slate{--c:#9fb0d0}.dark{--c:#2c2152;color:var(--crt-ink)}
+.badge{position:absolute;top:-7px;right:8px;padding:2px 5px;border-radius:5px;background:#fff7e8;color:var(--crt-dark);font-size:7px;box-shadow:0 0 0 2px var(--crt-line)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.lab{font-size:8px;letter-spacing:.08em;color:var(--crt-gold);margin-top:2px}
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);background:#0f0820;border-top:3px solid var(--crt-line);padding:7px 4px 10px}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:7px;color:var(--crt-dim)}
+.tabbar span i{width:20px;height:20px;border-radius:6px;background:#2c2152}
+.tabbar span.on{color:var(--crt-gold)}.tabbar span.on i{background:var(--crt-gold)}
+.panel{padding:9px 10px;border-radius:11px;background:#241a42;box-shadow:0 0 0 3px var(--crt-line);display:flex;flex-direction:column;gap:6px}
+.panel b{font-size:10px;letter-spacing:.05em}.panel small{font-size:8px;color:var(--crt-mute);line-height:1.6}
+.bar{height:7px;border-radius:3px;background:#0f0820}.bar i{display:block;height:100%;width:30%;border-radius:3px;background:var(--crt-gold)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.seg span{text-align:center;padding:6px 0;border-radius:7px;background:#2c2152;font-size:8px}.seg span.on{background:var(--crt-gold);color:var(--crt-dark)}
+.tile{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:12px;background:var(--c);color:var(--crt-dark);box-shadow:0 0 0 3px var(--crt-line),0 5px 0 3px var(--crt-line);font-size:9px;letter-spacing:.04em;position:relative;text-align:center}
+.tile em{font-style:normal;font-size:7px;opacity:.8}
+.ring{width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--crt-dark) var(--p,30%),rgba(0,0,0,.18) 0);display:grid;place-items:center}
+.ring::after{content:"";width:20px;height:20px;border-radius:50%;background:var(--c)}
+.next{border:3px dashed var(--crt-gold);background:transparent;color:var(--crt-ink)}
+.next b{color:var(--crt-gold)}
+.cards{display:flex;gap:6px;overflow:hidden}
+.mc{flex:0 0 46%;padding:10px;border-radius:12px;background:var(--c);color:var(--crt-dark);box-shadow:0 0 0 3px var(--crt-line);display:flex;flex-direction:column;gap:4px;min-height:92px}
+.mc b{font-size:11px}.mc small{font-size:8px;line-height:1.5}
+.dots{display:flex;justify-content:center;gap:5px}.dots i{width:6px;height:6px;border-radius:2px;background:#3a2f5e}.dots i.on{background:var(--crt-gold)}
+.also{margin-top:34px}
+.also h2{font-size:15px;color:var(--crt-gold);letter-spacing:.06em}
+.also ol{font-size:12px;line-height:1.9;color:var(--crt-ink);padding-left:20px;max-width:820px}
+.also li b{color:var(--crt-gold)}
+.cur{font-size:11px;color:var(--crt-mute);line-height:1.8}
+</style>
+</head>
+<body class="crt-page">
+<main class="wrap">
+ <div class="intro">
+  <h1 class="crt-title">MENU OPTIONS</h1>
+  <p>Three ways to lay out the main menu, drawn at phone size. All of them keep every entry the game has today: Campaign, Classic, Standard, Craft, Multiplayer, Tutorial and Ranking. The current demo uses the menu built this week (Campaign on top, then VS AI with level and mode, then 4 smaller buttons).</p>
+ </div>
+
+ <div class="grid">
+  <!-- A -->
+  <section class="opt">
+   <h2>A · ONE BIG PLAY BUTTON</h2>
+   <div class="phone" aria-label="Option A mockup"><div class="scr">
+    <div class="top"><span class="av"><i></i>GUEST</span><span class="stars"><span style="color:#6fb8ff">★ 12</span><span style="color:#c79bff">★ 3</span><span style="color:#ffd34d">★ 1</span></span></div>
+    <div class="logo"><span class="h">1</span><span class="p">8</span><span class="s">4</span></div>
+    <div class="b big gold"><b>▶ CONTINUE</b><small>Campaign · Hammer boss · Tier 1 · Match 2</small></div>
+    <div class="lab">OR PICK A MODE</div>
+    <div class="cards">
+     <div class="mc orange"><b>CAMPAIGN</b><small>3 bosses · stars · craft</small><small>1 / 30</small></div>
+     <div class="mc blue"><b>STANDARD</b><small>Effect cards · 150 HP</small></div>
+    </div>
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="lab">VS AI LEVEL</div>
+    <div class="seg"><span>EASY</span><span class="on">MEDIUM</span><span>SUXVAT</span></div>
+   </div>
+   <div class="tabbar"><span class="on"><i></i>PLAY</span><span><i></i>CARDS</span><span><i></i>LEARN</span><span><i></i>RANK</span><span><i></i>ME</span></div></div>
+   <p class="why">Best for returning players: the first tap resumes whatever they played last. Modes become a swipe row. Craft lives in CARDS with your collection.</p>
+   <ul><li>Fastest to get into a match</li><li>Needs a "last played" memory (easy: the game already saves progress)</li><li>New players see CONTINUE → TUTORIAL instead</li></ul>
+  </section>
+
+  <!-- B -->
+  <section class="opt">
+   <h2>B · TAB BAR, LIKE A MOBILE APP</h2>
+   <div class="phone" aria-label="Option B mockup"><div class="scr">
+    <div class="top"><span class="av"><i></i>GUEST · 1000</span><span>⚙</span></div>
+    <div class="logo"><span class="h">1</span><span class="p">8</span><span class="s">4</span></div>
+    <div class="lab">SOLO</div>
+    <div class="b orange"><b>CAMPAIGN</b><small>Hammer boss · tier 1 · 1 / 10</small><span class="badge">NEW</span></div>
+    <div class="row2"><div class="b coral"><b>CLASSIC</b><small>No effects · 100 HP</small></div><div class="b blue"><b>STANDARD</b><small>Effects · 150 HP</small></div></div>
+    <div class="seg"><span>EASY</span><span class="on">MEDIUM</span><span>SUXVAT</span></div>
+    <div class="lab">ONLINE</div>
+    <div class="row2"><div class="b teal"><b>RANKED</b><small>Find a match</small></div><div class="b dark"><b>ROOM</b><small>Play a friend</small></div></div>
+   </div>
+   <div class="tabbar"><span class="on"><i></i>PLAY</span><span><i></i>CRAFT</span><span><i></i>LEARN</span><span><i></i>RANK</span><span><i></i>ME</span></div></div>
+   <p class="why">Splits the menu into SOLO and ONLINE on one PLAY page. Craft, Tutorial, Ranking and the account get their own tabs at the bottom, always one tap away.</p>
+   <ul><li>Clearest structure as the game grows</li><li>Ranked and rooms get their own buttons</li><li>The bottom bar also works inside the game pages</li></ul>
+  </section>
+
+  <!-- C -->
+  <section class="opt">
+   <h2>C · TILES + "NEXT STEP" GUIDE</h2>
+   <div class="phone" aria-label="Option C mockup"><div class="scr">
+    <div class="logo"><span class="h">1</span><span class="p">8</span><span class="s">4</span></div>
+    <div class="panel next"><b>NEXT STEP</b><small>You finished the Classic basics. Try STANDARD lesson S1: effect cards in 3 minutes.</small><div class="bar"><i></i></div></div>
+    <div class="row3">
+     <div class="tile orange" style="--p:10%"><span class="ring"></span>CAMPAIGN<em>1 / 30</em></div>
+     <div class="tile coral" style="--p:100%"><span class="ring"></span>CLASSIC<em>VS AI</em></div>
+     <div class="tile blue" style="--p:0%"><span class="ring"></span>STANDARD<em>VS AI</em></div>
+     <div class="tile lilac" style="--p:7%"><span class="ring"></span>CRAFT<em>2 / 30</em><span class="badge">READY</span></div>
+     <div class="tile teal" style="--p:0%"><span class="ring"></span>ONLINE<em>Ranked</em></div>
+     <div class="tile gold" style="--p:100%"><span class="ring"></span>LEARN<em>5 / 5</em></div>
+    </div>
+    <div class="b slate"><b>🏆 RANKING</b><small>Season leaderboard</small></div>
+   </div></div>
+   <p class="why">Every mode is a same-size tile with its own progress ring. A NEXT STEP banner on top always says what to do next, based on the player's progress.</p>
+   <ul><li>Best for new players: the game guides them</li><li>Progress is visible at a glance</li><li>CRAFT shows READY when you have enough stars</li></ul>
+  </section>
+ </div>
+
+ <section class="also">
+  <h2>SMALL WINS FOR ANY LAYOUT</h2>
+  <ol>
+   <li><b>Remember the last level and mode.</b> Open the menu with the same AI level and mode already selected.</li>
+   <li><b>"Ready to craft" badge.</b> Show a badge on CRAFT when the player has 20 blue, 10 purple or 6 gold stars.</li>
+   <li><b>Stars always visible.</b> Show your star counts at the top of the menu, not only inside Campaign.</li>
+   <li><b>One "?" per mode.</b> A small ? on Classic and Standard opens that mode's rule book in the tutorial.</li>
+   <li><b>Settings button.</b> Sound, reduced motion and language in one place.</li>
+   <li><b>Back always returns to the menu.</b> Every page uses the same top-left ← MENU button.</li>
+  </ol>
+  <p class="cur">Tell me A, B or C (or mix: for example B's tab bar plus C's NEXT STEP banner) and I will build it into the demo.</p>
+ </section>
+</main>
+</body>
+</html>

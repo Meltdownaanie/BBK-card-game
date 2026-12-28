@@ -56,6 +56,62 @@
 .circle{display:flex;justify-content:center;align-items:center;gap:6px;font-size:11px;color:var(--crt-mute)}
 .circle span{display:flex;align-items:center;gap:4px}
 @media (prefers-reduced-motion:reduce){.hint,.crt-slot.hint,.flip{animation:none}}
+
+/* ---- hub v2 ---- */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;margin:0 -2px}
+.tab{flex:0 0 auto;min-height:40px;padding:8px 12px;border:0;border-radius:10px;background:var(--crt-panel);color:var(--crt-mute);font-family:var(--crt-font);font-size:11px;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 0 3px var(--crt-line)}
+.tab.on{background:var(--crt-gold);color:var(--crt-dark)}
+.tab:focus-visible,.lesson-row:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sec-h{margin:6px 0 0;font-size:12px;letter-spacing:.08em;color:var(--crt-gold);font-weight:700}
+.lesson-row.open .no{background:var(--crt-panel-in);color:var(--crt-ink)}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{padding:10px;border-radius:10px;box-shadow:0 0 0 3px var(--crt-line);display:flex;flex-direction:column;gap:5px;color:var(--crt-dark)}
+.mini b{font-size:13px;letter-spacing:.06em}.mini small{font-size:10px}
+.mini.c{background:var(--crt-coral)}.mini.s{background:#3aa8ff}
+.rule{display:flex;flex-direction:column;gap:10px}
+.rule-h{display:flex;align-items:center;gap:10px}.rule-h i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--crt-gold);color:var(--crt-dark);font-style:normal;font-size:13px;box-shadow:0 0 0 2px var(--crt-line)}
+.rule-h b{font-size:13px;letter-spacing:.06em}
+.ex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ex-vs{font-size:10px;color:var(--crt-dim)}.ex-t{flex:1 1 140px;font-size:11px;line-height:1.6;color:var(--crt-mute)}
+.crt-card.xs{width:44px;height:60px;flex:none;position:relative}.crt-card.xs svg{width:46%}.crt-card.xs b{font-size:14px!important}
+.circle.big{flex-wrap:wrap;font-size:11px;gap:8px;color:var(--crt-ink)}.circle .gt{color:var(--crt-dim);font-size:9px}
+.cmp{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5}
+.cmp th,.cmp td{padding:7px 6px;text-align:left;border-bottom:2px solid var(--crt-line);vertical-align:top}
+.cmp thead th{color:var(--crt-gold);font-size:10px;letter-spacing:.06em}.cmp tbody th{color:var(--crt-mute);font-weight:400}
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 12px;margin:0;font-size:11px;line-height:1.6}
+.kw dt{color:var(--crt-gold)}.kw dd{margin:0;color:var(--crt-mute)}
+@media(max-width:420px){.kw{grid-template-columns:1fr}.kw dd{margin:-6px 0 4px}}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.meter{padding:7px;border-radius:9px;background:#1a1332;box-shadow:0 0 0 2px var(--crt-line);display:flex;flex-direction:column;gap:5px}
+.meter b{font-size:11px}.meter span{display:flex;gap:2px}.meter i{flex:1;height:6px;border-radius:2px;background:#3a2f5e}
+.meter.t1 b{color:#6fb8ff}.meter.t2 b{color:#c79bff}.meter.t3 b{color:var(--crt-gold)}
+.meter.t1 i.f{background:#6fb8ff}.meter.t2 i.f{background:#c79bff}.meter.t3 i.f{background:var(--crt-gold)}
+.star{font-size:12px}.star.b{color:#6fb8ff}.star.p{color:#c79bff}.star.g{color:var(--crt-gold)}
+.cost{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px}
+.crt-card.fx{position:relative}
+.crt-card .stars{position:absolute;left:3px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1px;font-size:13px;line-height:1;letter-spacing:0;text-shadow:0 1px 0 var(--crt-line)}
+.crt-card.xs .stars,.hand .crt-card.fx .stars{font-size:10px;left:2px}
+.crt-card .stars.t1{color:#2d8bff}.crt-card .stars.t2{color:#9b55ff}.crt-card .stars.t3{color:#e0a400}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;justify-items:center}
+.row4 .crt-card{width:100%;max-width:84px;aspect-ratio:1/1.36;height:auto;position:relative}
+.fxbox{padding:12px;border-radius:12px;background:#1a1332;box-shadow:0 0 0 3px var(--crt-line),inset 0 0 0 2px var(--crt-panel-in);display:flex;flex-direction:column;gap:8px}
+.fxbox b{font-size:13px}.fxbox p{margin:0;font-size:12px;line-height:1.7;color:var(--crt-ink)}
+.tierlab{font-size:10px}.tierlab.t1{color:#6fb8ff}.tierlab.t2{color:#c79bff}.tierlab.t3{color:var(--crt-gold)}
+.trg{align-self:flex-start;display:inline-block;padding:3px 7px;border-radius:5px;background:var(--crt-panel-in);color:var(--crt-ink);font-size:9px;letter-spacing:.06em}
+.fxlist summary{cursor:pointer;font-size:12px;letter-spacing:.06em;min-height:30px;display:flex;align-items:center}
+.fxrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:2px solid var(--crt-line)}
+.fxrow p{margin:6px 0 0;font-size:11px;line-height:1.6;color:var(--crt-mute)}
+.cw{position:relative;display:flex}.cw>.crt-card{width:100%;height:100%}
+.trig{position:absolute;left:50%;top:-12px;transform:translateX(-50%);z-index:2;padding:3px 5px;border-radius:5px;background:var(--crt-gold);color:var(--crt-dark);font-size:8px;letter-spacing:.04em;white-space:nowrap;box-shadow:0 0 0 2px var(--crt-line);animation:trigpop .3s steps(3)}
+@keyframes trigpop{from{transform:translateX(-50%) scale(.4)}to{transform:translateX(-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.trig{animation:none}}
+.learned{padding:10px 12px;border-radius:10px;background:#123a2c;box-shadow:0 0 0 3px var(--crt-line),inset 0 0 0 2px #2f8f6a;display:flex;flex-direction:column;gap:6px}
+.learned b{font-size:10px;letter-spacing:.08em;color:#6fd3a0}.learned p{margin:0;font-size:12px;line-height:1.7;color:var(--crt-ink)}
+.askbox{padding:12px;border-radius:12px;background:#1a1332;box-shadow:0 0 0 3px var(--crt-gold);display:flex;flex-direction:column;gap:10px}
+.askbox>b{font-size:12px;color:var(--crt-gold);letter-spacing:.05em}
+.askcards{display:flex;flex-wrap:wrap;gap:8px}.askcards .crt-card{width:52px;height:72px;position:relative}
+.crt-card.new{box-shadow:0 0 0 3px var(--crt-gold),0 0 14px var(--crt-gold)}
+
 </style>
 </head>
 <body class="crt-page">
@@ -68,6 +124,7 @@
 <symbol id="i-lock" viewBox="0 0 8 8"><path fill="#7a6e96" d="M2 0h4v1H2zM2 1h1v2H2zM5 1h1v2H5zM1 3h6v5H1z"/><path fill="#1a1332" d="M3 5h2v2H3z"/></symbol>
 </svg>
 <main class="crt-wrap" id="app" aria-live="polite"></main>
+<script src="./std-core.js?v=20261129r"></script>
 <script src="./bbk-account.js?v=20261105h"></script>
 <script>
 (()=>{'use strict';
@@ -98,41 +155,14 @@ function clash(a,b){
  return{w:BEATS[a.suit]===b.suit?0:1,dmg:a.n===b.n?(a.n||10)*2:Math.abs(a.n-b.n)};
 }
 let view=null;           // null = lesson list, 1..5 = lesson
-function go(v){if(stage.cancel)stage.cancel();view=v;render();window.scrollTo(0,0);}
+function go(v){if(stage.cancel)stage.cancel();if(typeof stdPuzzle!=='undefined'&&stdPuzzle.cancel)stdPuzzle.cancel();view=v;if(v===null)history.replaceState(null,'','#'+tab);else if(typeof v==='string')history.replaceState(null,'','#'+v);render();window.scrollTo(0,0);}
 
 
-/* ---------- lesson list ---------- */
+/* ---------- hub: tabs (lessons / rule books) ---------- */
 function hub(){
- const s=step();
- const bar=el('div',{class:'crt-panel stack'},el('div',{class:'row-sp'},el('span',{style:'color:var(--crt-mute)',text:'PROGRESS'}),el('b',{style:'color:var(--crt-gold)',text:s+' / 5'})),
-  el('div',{class:'crt-bar'},el('i',{style:'width:'+(s*20)+'%'})));
- const rows=LESSONS.map((L,i)=>{
-  const k=i+1,state=k<=s?'done':k===s+1?'cur':'lock';
-  const b=el('button',{type:'button',class:'lesson-row '+state,onclick:()=>{location.href=k===5?'./index.html?practice=1':'./index.html?lesson='+k}},
-   el('span',{class:'no'},state==='done'?svg('i-check',22,22):state==='lock'?svg('i-lock',22,22):String(k)),
-   el('span',{},el('b',{text:k+' · '+L.t}),el('small',{text:L.d})),
-   state==='cur'?el('span',{class:'crt-badge crt-pulse',text:s===0?'START':'NEXT'}):state==='done'?el('span',{class:'crt-note',style:'font-size:9px;color:var(--crt-mute)',text:'REPLAY'}):el('span'));
-  if(state==='lock')b.disabled=true;
-  return b;
- });
- const done=s>=5;
- const reward=done
-  ?el('div',{class:'crt-panel stack'},el('b',{style:'color:#6fd3a0;font-size:12px',text:'RANKED UNLOCKED'}),el('p',{class:'crt-note',text:'You finished the tutorial. Ranked matches are open to you.'}),el('a',{class:'crt-btn',href:'./online.html',text:'PLAY MULTIPLAYER'}))
-  :el('div',{class:'crt-panel',style:'border:3px dashed var(--crt-gold)'},el('b',{style:'color:var(--crt-gold);font-size:11px',text:'REWARD'}),el('p',{class:'crt-note',style:'margin-top:8px',text:'Finish all 5 lessons to unlock RANKED matches.'}));
- const bd=bonusDone();
- const bonusRows=BONUS.map((L,i)=>{
-  const k=i+6,isDone=bd.includes(k);
-  const b=el('button',{type:'button',class:'lesson-row '+(done?(isDone?'done':'cur'):'lock'),onclick:()=>{location.href='./index.html?lesson='+k}},
-   el('span',{class:'no'},isDone?svg('i-check',22,22):done?'+':svg('i-lock',22,22)),
-   el('span',{},el('b',{text:'BONUS · '+L.t}),el('small',{text:L.d})),
-   isDone?el('span',{class:'crt-note',style:'font-size:9px;color:var(--crt-mute)',text:'REPLAY'}):el('span'));
-  if(!done)b.disabled=true;
-  return b;
- });
- const replay=done?el('a',{class:'crt-btn teal',href:'./index.html?lesson=1',text:'REPLAY TUTORIAL FROM LESSON 1'}):null;
- return [head('TUTORIAL','./index.html'),bar,el('div',{class:'stack'},rows),el('div',{class:'stack'},el('b',{style:'color:var(--crt-gold);font-size:11px',text:'COMBO LESSONS'+(done?'':' (unlock after lesson 5)')}),bonusRows),replay,el('div',{style:'margin-top:auto'},reward)].filter(Boolean);
+ const body=tab==='classic'?classicTab():tab==='standard'?standardTab():tab==='campaign'?campaignTab():lessonsTab();
+ return [head('TUTORIAL','./index.html'),tabsBar(),el('div',{class:'stack',role:'tabpanel'},body)];
 }
-
 const P=(t)=>el('p',{class:'crt-note',text:t});
 /* ---------- guided stage: a real mini board with a coach ---------- */
 const C=(suit,n)=>({suit,n});
@@ -275,16 +305,308 @@ function lesson5(){
   el('a',{class:'crt-btn coral',href:'./index.html?practice=1',text:done?'PLAY AGAIN':'START PRACTICE MATCH'}));
 }
 
+
+/* ===================== TUTORIAL HUB v2: lessons + rule book (Classic · Standard · Campaign) ===================== */
+const X=window.Std184||null;                       // Standard rules engine (std-core.js): the Standard lessons run the real rules
+const SUITI=['hammer','paper','scissors'];
+const stdDone=()=>{try{const b=JSON.parse(localStorage.getItem('184.tutorial.std')||'[]');return Array.isArray(b)?b:[]}catch(e){return []}};
+const stdMark=k=>{try{const b=stdDone();if(!b.includes(k)){b.push(k);localStorage.setItem('184.tutorial.std',JSON.stringify(b))}}catch(e){}};
+const TABS=[['lessons','LESSONS'],['classic','CLASSIC RULES'],['standard','STANDARD RULES'],['campaign','CAMPAIGN + CRAFT']];
+let tab='lessons';
+/* a Standard card: c = 0..29 (Hammer 0-9, Paper 0-9, Scissors 0-9); fx = its effect is on */
+function scard(c,fx,cls='',tag='div',attrs={}){
+ const n=card(SUITI[Math.floor(c/10)],c%10,cls+(fx?' fx':''),tag,attrs);
+ if(fx&&X){const t=X.tier(c)+1;n.append(el('span',{class:'stars t'+t,'aria-label':'Tier '+t},'★'.repeat(t)))}
+ return n;
+}
+const cname=c=>NAME[SUITI[Math.floor(c/10)]]+' '+(c%10);
+function fxBox(c){
+ if(!X)return null;const f=X.FX[c],t=X.tier(c)+1;
+ return el('div',{class:'fxbox t'+t},el('div',{class:'row-sp'},el('b',{text:cname(c)}),el('span',{class:'tierlab t'+t,text:'★'.repeat(t)+' TIER '+t})),
+  el('span',{class:'trg',text:f[0].toUpperCase()}),el('p',{text:f[1]}));
+}
+function tabsBar(){
+ return el('div',{class:'tabs',role:'tablist'},TABS.map(([id,lab])=>el('button',{type:'button',role:'tab','aria-selected':String(tab===id),class:'tab'+(tab===id?' on':''),text:lab,onclick:()=>{tab=id;history.replaceState(null,'','#'+id);render();window.scrollTo(0,0)}})));
+}
+function section(title,...kids){return el('div',{class:'stack'},el('h2',{class:'sec-h',text:title}),...kids.flat())}
+/* ---------- LESSONS tab: Classic basics (unlock ranked), combo lessons, Standard lessons ---------- */
+function lessonsTab(){
+ const s=step(),done=s>=5,bd=bonusDone(),sd=stdDone();
+ const bar=el('div',{class:'crt-panel stack'},el('div',{class:'row-sp'},el('span',{style:'color:var(--crt-mute)',text:'CLASSIC BASICS'}),el('b',{style:'color:var(--crt-gold)',text:s+' / 5'})),
+  el('div',{class:'crt-bar'},el('i',{style:'width:'+(s*20)+'%'})));
+ const rows=LESSONS.map((L,i)=>{
+  const k=i+1,state=k<=s?'done':k===s+1?'cur':'lock';
+  const b=el('button',{type:'button',class:'lesson-row '+state,onclick:()=>{location.href=k===5?'./index.html?practice=1':'./index.html?lesson='+k}},
+   el('span',{class:'no'},state==='done'?svg('i-check',22,22):state==='lock'?svg('i-lock',22,22):String(k)),
+   el('span',{},el('b',{text:k+' · '+L.t}),el('small',{text:L.d})),
+   state==='cur'?el('span',{class:'crt-badge crt-pulse',text:s===0?'START':'NEXT'}):state==='done'?el('span',{class:'crt-note',style:'font-size:9px;color:var(--crt-mute)',text:'REPLAY'}):el('span'));
+  if(state==='lock')b.disabled=true;return b;});
+ const bonusRows=BONUS.map((L,i)=>{
+  const k=i+6,isDone=bd.includes(k);
+  const b=el('button',{type:'button',class:'lesson-row '+(done?(isDone?'done':'cur'):'lock'),onclick:()=>{location.href='./index.html?lesson='+k}},
+   el('span',{class:'no'},isDone?svg('i-check',22,22):done?'+':svg('i-lock',22,22)),
+   el('span',{},el('b',{text:'COMBO · '+L.t}),el('small',{text:L.d})),
+   isDone?el('span',{class:'crt-note',style:'font-size:9px;color:var(--crt-mute)',text:'REPLAY'}):el('span'));
+  if(!done)b.disabled=true;return b;});
+ const stdRows=STD_LESSONS.map((L,i)=>{
+  const k=i+1,isDone=sd.includes(k),cur=!isDone&&(k===1||sd.includes(k-1));
+  return el('button',{type:'button',class:'lesson-row '+(isDone?'done':cur?'cur':'open'),onclick:()=>go('s'+k)},
+   el('span',{class:'no'},isDone?svg('i-check',22,22):'S'+k),
+   el('span',{},el('b',{text:'S'+k+' · '+L.t}),el('small',{text:L.d})),
+   isDone?el('span',{class:'crt-note',style:'font-size:9px;color:var(--crt-mute)',text:'REPLAY'}):cur?el('span',{class:'crt-badge',text:k===1?'START':'NEXT'}):el('span'));});
+ const reward=done
+  ?el('div',{class:'crt-panel stack'},el('b',{style:'color:#6fd3a0;font-size:12px',text:'RANKED UNLOCKED'}),el('p',{class:'crt-note',text:'You finished the Classic basics. Ranked matches are open to you.'}),el('a',{class:'crt-btn',href:'./online.html',text:'PLAY MULTIPLAYER'}))
+  :el('div',{class:'crt-panel',style:'border:3px dashed var(--crt-gold)'},el('b',{style:'color:var(--crt-gold);font-size:11px',text:'REWARD'}),el('p',{class:'crt-note',style:'margin-top:8px',text:'Finish the 5 Classic lessons to unlock RANKED matches.'}));
+ return [
+  el('div',{class:'crt-panel stack intro'},el('b',{style:'color:var(--crt-gold);font-size:12px',text:'NEW TO 184?'}),
+   P('Start with CLASSIC: plain cards, 100 HP, pure tactics. Then try STANDARD: the same game, but some cards have effects and you start with 150 HP.'),
+   el('div',{class:'cmp2'},el('div',{class:'mini c'},el('b',{text:'CLASSIC'}),el('small',{text:'No effects · 100 HP'})),el('div',{class:'mini s'},el('b',{text:'STANDARD'}),el('small',{text:'Effect cards · 150 HP'})))),
+  section('CLASSIC · THE BASICS',bar,rows),
+  section('COMBO LESSONS'+(done?'':' · AFTER LESSON 5'),bonusRows),
+  section('STANDARD · EFFECT CARDS',el('p',{class:'crt-note',text:STD_N+' short lessons. Each one is a real round of Standard: play it to learn one rule.'}),stdRows),
+  reward,
+  done?el('a',{class:'crt-btn teal',href:'./index.html?lesson=1',text:'REPLAY TUTORIAL FROM LESSON 1'}):null
+ ].filter(Boolean);
+}
+/* small visual helpers for the rule book */
+const vs=(a,b,txt)=>el('div',{class:'ex'},card(a[0],a[1],'xs'),el('span',{class:'ex-vs',text:'VS'}),card(b[0],b[1],'xs'),el('span',{class:'ex-t',text:txt}));
+const rule=(no,title,...body)=>el('div',{class:'crt-panel rule'},el('div',{class:'rule-h'},el('i',{text:String(no)}),el('b',{text:title})),...body.flat());
+const circleRow=()=>el('div',{class:'circle big'},['hammer','scissors','paper','hammer'].map((s,i)=>[i?el('span',{class:'gt',text:'beats'}):null,el('span',{},svg('i-'+s,22,22),NAME[s].toUpperCase())]).flat().filter(Boolean));
+function classicTab(){
+ return [
+  P('Classic is the base game. Every rule here is also true in Standard.'),
+  rule(1,'THE GOAL',P('Each player starts with 100 HP. Bring the opponent to 0 HP. If all the cards run out, the player with more HP wins.')),
+  rule(2,'YOUR CARDS',P('You have 30 cards: Hammer, Paper and Scissors, each numbered 0 to 9. You start with 5 in your hand and normally draw 1 each round.')),
+  rule(3,'A ROUND',P('Put one card in each of your 3 slots. The opponent does the same in secret. Both sides reveal together, then slot 1, 2 and 3 fight their facing card. You have 75 seconds to place.')),
+  rule(4,'THE CIRCLE',circleRow(),P('A different suit wins by the circle. The same suit: the higher number wins.')),
+  rule(5,'DAMAGE',P('The slot winner deals the gap between the two numbers.'),
+   vs(['hammer',7],['scissors',3],'Hammer wins · 4 damage'),
+   vs(['paper',5],['hammer',5],'Same number, other suit · 5 × 2 = 10'),
+   vs(['scissors',8],['scissors',2],'Same suit · 8 wins · 6 damage'),
+   vs(['paper',4],['paper',4],'Same card · tie · no damage'),
+   P('A card facing an empty slot hits HP directly (a 0 hits for 10).')),
+  rule(6,'WINNING THE ROUND',P('Win more slots than the opponent (ties do not count, so 1 win + 2 ties is a win). Same number of slots won: more damage dealt wins. Win all 3 slots: +5 bonus damage.')),
+  rule(7,'DISCARD & DRAW',P('The round winner chooses 1 played card to discard. The loser discards 1 played card at random. If all 3 slots tie, both players choose. The other played cards go back to your hand. Discarded cards never come back.')),
+  rule(8,'THE END',P('A player at 0 HP loses. Both at 0 HP in the same round is a draw. With fewer than 3 cards in hand you play fewer cards.')),
+  rule(9,'COMBOS',P('Some number patterns in your 3 slots trigger combos. Find them by playing, or unlock the combo lessons after lesson 5.')),
+  el('a',{class:'crt-btn coral',href:'./index.html',text:'PLAY CLASSIC'})
+ ];
+}
+function standardTab(){
+ const T=X?X.FX:null;
+ const all=X?[0,1,2].map(t=>el('details',{class:'crt-panel fxlist'},el('summary',{text:'★'.repeat(t+1)+' TIER '+(t+1)+' CARDS ('+[...Array(30).keys()].filter(c=>X.tier(c)===t).length+')'}),
+   ...[...Array(30).keys()].filter(c=>X.tier(c)===t).map(c=>el('div',{class:'fxrow'},scard(c,true,'xs'),el('div',{},el('span',{class:'trg',text:T[c][0].toUpperCase()}),el('p',{text:T[c][1]})))))):[];
+ const trig=[['WIN SLOT','Fires right after your card wins its slot. A card facing an empty slot wins it.'],['LOSE SLOT','Fires right after your card loses its slot.'],['WIN / LOSE SLOT','Does one thing on a win, another on a loss.'],['LOSE ROUND','Fires when you lose the whole round.'],['WHEN DISCARDED','Fires whenever this card is discarded, from anywhere.'],['DECK BUILDING','Changes the rules of your deck while it is on.']];
+ return [
+  P('Standard is Classic with effect cards. Everything in Classic still applies.'),
+  el('div',{class:'crt-panel'},el('table',{class:'cmp'},el('thead',{},el('tr',{},el('th'),el('th',{text:'CLASSIC'}),el('th',{text:'STANDARD'}))),
+   el('tbody',{},[['HP','100','150 (healing stops at 150)'],['Cards','30 plain cards','The same 30 cards'],['Effects','None','Up to 18 cards with an effect'],['Where','VS AI · Multiplayer','VS AI · Campaign']].map(r=>el('tr',{},el('th',{text:r[0]}),el('td',{text:r[1]}),el('td',{text:r[2]})))))),
+  rule(1,'STARS = EFFECT',el('div',{class:'ex'},scard(14,false,'xs'),scard(0,true,'xs'),scard(15,true,'xs'),scard(9,true,'xs')),
+   P('Stars on the left edge mean the effect is on: 1 blue star = Tier 1, 2 purple = Tier 2, 3 gold = Tier 3. A card without stars plays like Classic. Hold a card to read its effect.')),
+  rule(2,'WHEN IT FIRES',el('dl',{class:'kw'},trig.map(([k,v])=>[el('dt',{text:k}),el('dd',{text:v})]).flat())),
+  rule(3,'ORDER',P('Effects fire slot by slot: slot 1, then 2, then 3. In each slot the winner\'s effect goes first, then the loser\'s. Damage and healing are added up after slot 3.'),
+   P('A card shows TRIGGERED when its effect fires. Tap ≡ at the left of the board to read the effect log.')),
+  rule(4,'YOUR DECK',P('All 30 cards are always in your deck. Before a match you choose which ones have their effect on: up to 9 Tier 1, 6 Tier 2 and 3 Tier 3 (4 with Hammer 2 on). Ready-made decks get you started.'),
+   el('div',{class:'meters'},[[9,'t1'],[6,'t2'],[3,'t3']].map(([n,c],t)=>el('div',{class:'meter '+c},el('b',{text:'★'.repeat(t+1)+' '+n}),el('span',{},...Array.from({length:n},()=>el('i',{class:'f'})))))),
+   P('In Campaign you can only turn on cards you have crafted.')),
+  rule(5,'KEYWORDS',el('dl',{class:'kw'},(X?X.KEYWORDS:[]).map(([k,v])=>[el('dt',{text:k}),el('dd',{text:v})]).flat())),
+  rule(6,'CONTROLS',P('Tap or drag cards into slots like Classic. Hold a card to read its effect. Double-tap a card to choose it for a discard.')),
+  section('ALL 30 EFFECTS',all),
+  el('button',{type:'button',class:'crt-btn lilac',text:'LEARN BY PLAYING ('+STD_N+' LESSONS)',onclick:()=>go('s1')}),
+  el('a',{class:'crt-btn coral',href:'./standard.html?lv=easy',text:'PLAY STANDARD (EASY)'})
+ ];
+}
+function campaignTab(){
+ const st=(c,t)=>el('span',{class:'star '+c,text:'★'+(t||'')});
+ return [
+  P('Campaign is a series of Standard matches against 3 bosses. Win to earn stars, then craft effect cards.'),
+  rule(1,'3 BOSSES',P('The Hammer, Paper and Scissors bosses each play their own suit\'s effect cards. Each boss has 3 tiers: 4, 3 and 3 matches. Each boss has its own progress.')),
+  rule(2,'TIERS',el('table',{class:'cmp'},el('thead',{},el('tr',{},el('th',{text:'TIER'}),el('th',{text:'AI'}),el('th',{text:'STARS / WIN'}),el('th',{text:'FIRST CLEAR'}))),
+   el('tbody',{},[['1','Easy','2','+5 blue'],['2','Normal','3','+3 purple'],['3','Expert','4','+1 gold']].map(r=>el('tr',{},r.map(x=>el('td',{text:x})))))),
+   P('Win every match of a tier to open the next one. Playing costs nothing, and you can replay any match you opened.')),
+  rule(3,'STAR COLOURS',P('Each star you win rolls its colour:'),
+   el('table',{class:'cmp'},el('thead',{},el('tr',{},el('th',{text:'TIER'}),el('th',{},st('b')),el('th',{},st('p')),el('th',{},st('g')))),
+    el('tbody',{},[['1','97%','2%','1%'],['2','87%','9%','4%'],['3','70%','20%','10%']].map(r=>el('tr',{},r.map(x=>el('td',{text:x}))))))),
+  rule(4,'CRAFT',P('Spend stars to craft a random effect card of a tier:'),
+   el('div',{class:'cost'},el('span',{},st('b',' 20'),' → Tier 1'),el('span',{},st('p',' 10'),' → Tier 2'),el('span',{},st('g',' 6'),' → Tier 3')),
+   P('Got the same card as your last craft of that tier? Uncraft it for all the stars back. Any other duplicate: keep it, or uncraft for half.')),
+  rule(5,'YOUR CAMPAIGN DECK',P('Only cards you have crafted can have their effect on. Every other card plays as a plain card.')),
+  el('a',{class:'crt-btn',href:'./campaign.html',text:'OPEN CAMPAIGN'})
+ ];
+}
+/* ---------- Standard lessons: each one is a single real round (Std184.resolve) ---------- */
+const STD_LESSONS=[
+ {t:'EFFECT CARDS',d:'Stars show a card has an effect. Tap to read it.'},
+ {t:'WIN SLOT',d:'Win the slot and the effect fires: heal back up.'},
+ {t:'LOSE SLOT',d:'Some effects fire when the card loses. Soak a hit.'},
+ {t:'DRAW & SEARCH',d:'Win to pull more cards into your hand.'},
+ {t:'SLOT ORDER',d:'Slot 1 → 2 → 3. Block the bot before it fires.'},
+ {t:'DISCARD COUNTER',d:'Discard the bot\'s cards, then hit harder.'},
+ {t:'DAMAGE × 2',d:'Double the round and finish the bot.'},
+ {t:'YOUR CHOICE',d:'Some effects let you pick the card.'},
+ {t:'YOUR DECK',d:'Pick which cards have effects, then play.'}
+];
+const STD_N=STD_LESSONS.length;
+function stdLesson(k){
+ const next=k<STD_N?el('button',{type:'button',class:'crt-btn teal',text:'NEXT LESSON',onclick:()=>go('s'+(k+1))}):el('button',{type:'button',class:'crt-btn teal',text:'BACK TO LESSONS',onclick:()=>go(null)});
+ if(!X)return [P('The Standard rules could not load. Check your connection and reload.')];
+ if(k===1){
+  let picked=null,seen=new Set();const root=el('div',{class:'stage'});
+  const cards=[14,0,15,9];
+  const draw=()=>{
+   const ok=[...seen].some(c=>c!==14);
+   root.replaceChildren(...[
+    el('div',{class:'coach'+(ok?' ok':'')},el('span',{class:'face'},svg('i-hand',24,24)),el('p',{text:ok?'That is how you read a card: the first line says WHEN it fires, the rest says WHAT it does. Tap the others too, then go on.':'Standard uses the same 30 cards as Classic. Stars on the left edge show the card has an effect: 1 blue star = Tier 1, 2 purple = Tier 2, 3 gold = Tier 3. Tap a card with stars.'})),
+    el('div',{class:'row4'},cards.map(c=>scard(c,c!==14,(picked===c?'sel ':'')+(!ok&&c!==14&&!seen.has(c)?'hint':''),'button',{onclick:()=>{picked=c;seen.add(c);if([...seen].some(x=>x!==14))stdMark(1);draw()},'aria-label':cname(c)+(c!==14?', tier '+(X.tier(c)+1)+' effect':', no effect')}))),
+    picked===null?P('In a match, hold a card to read it like this.'):picked===14?el('div',{class:'fxbox'},el('b',{text:'Paper 4'}),P('No stars: this card has no effect. It plays exactly like Classic.')):fxBox(picked),
+    ok?learned('Stars = effect. Tier 1 is common, Tier 3 is the strongest. Cards without stars play like Classic. Everyone starts with 150 HP instead of 100.'):null,
+    ok?next:null].filter(Boolean));
+  };draw();return [root];
+ }
+ if(k===STD_N){
+  stdMark(STD_N);
+  return [el('div',{class:'stack'},
+   el('div',{class:'coach ok'},el('span',{class:'face'},svg('i-hand',24,24)),el('p',{text:'Last step: your deck. It always has all 30 cards. Before each match you choose which ones have their effect on.'})),
+   rule(1,'PICK A DECK',P('Tap a ready-made deck, like HAMMER 9 CORE or CARD DRAW. It turns on a good set of effects for you.')),
+   rule(2,'CHOOSE YOUR OPPONENT',P('EASY plays at random. NORMAL picks strong cards. EXPERT reads your hand.')),
+   rule(3,'FINE-TUNE',P('Tap a card to turn its effect on or off. The meters show how many of each tier are on: up to 9 Tier 1, 6 Tier 2, 3 Tier 3. A full tier says FULL: turn one off first.'),
+    el('div',{class:'meters'},[[9,'t1',7],[6,'t2',6],[3,'t3',2]].map(([n,c,f],t)=>el('div',{class:'meter '+c},el('b',{text:'★'.repeat(t+1)+' '+f+' / '+n}),el('span',{},...Array.from({length:n},(_,i)=>el('i',{class:i<f?'f':''}))))))),
+   learned('You know Standard now: stars, WIN / LOSE SLOT, slot order, Block, draws, the discard counter, × 2 and choices. The rest of the rules are the same as Classic.'),
+   el('a',{class:'crt-btn coral',href:'./standard.html?lv=easy',text:'BUILD A DECK & PLAY (EASY)'}),
+   el('a',{class:'crt-btn',href:'./campaign.html',text:'OR START THE CAMPAIGN'}))];
+ }
+ return [stdPuzzle(k,next)];
+}
+function learned(t){return el('div',{class:'learned'},el('b',{text:'YOU LEARNED'}),el('p',{text:t}))}
+const has=(log,p,c)=>log.some(e=>e.p===p&&e.c===c);
+const SPZ={
+ 2:{me:{fx:['H4'],hand:['H4','P9','S8','H1','P0'],hp:110},bot:{fx:[],rows:['S2','H3','P1'],hand:['H6','P4']},
+  say:'Your Hammer 4 has 2 purple stars. WIN SLOT: heal HP equal to all the damage you deal this round. You are at 110 HP. Win every slot, and make sure Hammer 4 wins its slot.',
+  judge:(c,g,log)=>has(log,0,4)?{ok:true,say:'Hammer 4 won its slot, so its effect fired. You dealt '+c.dmg[1]+' damage and healed '+c.heal[0]+' HP.'}
+   :{ok:false,say:'Hammer 4 did not win its slot, so nothing happened. A WIN SLOT effect only fires when that card wins. Hammer beats Scissors.'},
+  learned:'WIN SLOT effects fire right after that card wins its slot. Healing stops at 150 HP.'},
+ 3:{me:{fx:['H3'],hand:['H3','H0','P1','S2','P0'],hp:150},bot:{fx:[],rows:['P9','S8','H7'],hand:['H5','P4']},
+  say:'The bot has strong cards. Your Hammer 3 says LOSE SLOT: take 9 less damage this round. Goal: take NO damage this round. You cannot win every slot, so let Hammer 3 lose where the hit is small enough.',
+  judge:(c,g,log)=>has(log,0,3)&&c.dmg[0]===0?{ok:true,say:'No damage taken! Hammer 3 lost its slot on purpose and blocked 9 damage, and your other cards won their slots.'}
+   :has(log,0,3)?{ok:false,say:'Hammer 3 fired (−9), but you still took '+c.dmg[0]+' damage. Win the other two slots, and let Hammer 3 lose to the Paper 9: that hit is only 6.'}
+   :{ok:false,say:'Hammer 3 did not lose its slot, so its effect did not fire. A LOSE SLOT effect needs the card to lose. Paper beats Hammer.'},
+  learned:'LOSE SLOT effects fire when that card loses. Use them where you would lose anyway.'},
+ 4:{me:{fx:['P3','H1'],hand:['P3','H1','S5','H6','P8'],hp:150},bot:{fx:[],rows:['H2','S0','P4'],hand:['H5','S9']},showHand:true,
+  say:'Paper 3: WIN SLOT, draw 1 card. Hammer 1: WIN SLOT, search your deck for Hammer 7 (you pick it, not at random). Make both of them win their slots.',
+  judge:(c,g,log)=>has(log,0,13)&&has(log,0,1)?{ok:true,say:'Both fired: Paper 3 drew 1 card and Hammer 1 found Hammer 7. Your hand is bigger for next round (look below).'}
+   :{ok:false,say:(has(log,0,13)?'Paper 3 drew a card, but Hammer 1 did not win.':has(log,0,1)?'Hammer 1 found Hammer 7, but Paper 3 did not win.':'Neither effect fired.')+' Paper beats Hammer, Hammer beats Scissors, and the other slot needs a Scissors.'},
+  learned:'Draw takes cards at random. Search lets you take a chosen card from your deck. Call works like Search but also looks in your discard pile.'},
+ 5:{me:{fx:['P5'],hand:['P5','P9','S4','S1','P0'],hp:150},bot:{fx:['S6'],rows:['H2','S6','P3'],hand:['H7','P6']},
+  say:'The bot\'s Scissors 6 in slot 2 will win and make you discard a card. Your Paper 5 can BLOCK: from its slot on, the bot\'s effects do not fire. Effects go slot 1 → 2 → 3. Where must Paper 5 go?',
+  judge:(c,g,log)=>!has(log,1,26)?{ok:true,say:'Blocked! Paper 5 won slot 1 and fired first, so Scissors 6 could not fire in slot 2.'}
+   :{ok:false,say:has(log,0,15)?'Paper 5 fired, but only after slot 2. Scissors 6 had already made you discard. Put Paper 5 in a slot BEFORE slot 2.':'Paper 5 did not win its slot, so it did not block. Paper beats Hammer.'},
+  learned:'Effects go slot 1, then 2, then 3. In each slot the winner\'s effect fires first. Early slots can stop later ones.'},
+ 6:{me:{fx:['S9','S3'],hand:['S9','S3','P6','H0','H2'],hp:150},bot:{fx:[],rows:['P2','P5','H1'],hand:['H5','S4']},showD:true,
+  say:'Scissors 9: WIN SLOT, discard 3 cards from the bot\'s deck, discard counter +3. Scissors 3: WIN SLOT, damage + your discard counter. The counter (D) starts at 0. Make Scissors 3 hit for +3.',
+  judge:(c,g,log)=>{const i9=log.findIndex(e=>e.p===0&&e.c===29),i3=log.findIndex(e=>e.p===0&&e.c===23);
+   return i9>=0&&i3>i9?{ok:true,say:'Scissors 9 fired first: D went to 3. Then Scissors 3 added +3 damage.'}
+   :{ok:false,say:i3>=0&&i9<0?'Scissors 3 fired with D = 0, so it added nothing. Scissors 9 must win an EARLIER slot.':i3>=0?'Scissors 3 fired before Scissors 9, so D was still 0. Put Scissors 9 in an earlier slot.':'Scissors 3 did not win its slot. Scissors beats Paper.'}},
+  learned:'The discard counter (D on the HUD) goes up each time your effects discard a card. Some cards turn D into damage.'},
+ 7:{me:{fx:['S5'],hand:['S5','P8','H9','S0','P0'],hp:150},bot:{fx:[],rows:['P1','H2','S3'],hand:['H5','P4'],hp:40},
+  say:'The bot has 40 HP. Scissors 5: WIN SLOT, all the damage you deal this round × 2. Win all 3 slots (+5 bonus) with Scissors 5 winning, and finish the bot in one round.',
+  judge:(c,g,log)=>g.hp[1]<=0?{ok:true,say:'K.O.! You dealt '+c.dmg[1]+' damage: everything was doubled, the +5 bonus too.'}
+   :{ok:false,say:has(log,0,25)?'Doubled, but only '+c.dmg[1]+' damage. Win all 3 slots for the +5 bonus and use your biggest gaps.':'Scissors 5 did not win, so nothing was doubled. Scissors beats Paper.'},
+  learned:'Damage × 2 doubles the whole round, not just one slot. Big rounds can end the game fast.'},
+ 8:{me:{fx:['S7'],hand:['S7','H4','P6','S1','H0'],hp:150},bot:{fx:['H9'],rows:['P3','S2','H5'],hand:['P1','S6']},
+  say:'The bot\'s deck holds its Hammer 9 (3 gold stars). Scissors 7: WIN SLOT, look at the bot\'s deck and discard 1 card of your choice. Win with Scissors 7, then pick Hammer 9.',
+  judge:(c,g,log)=>g.disc[1].includes(9)?{ok:true,say:'Hammer 9 is gone. You looked at the bot\'s deck and chose the most dangerous card.'}
+   :{ok:false,say:has(log,0,27)?'Scissors 7 fired, but you discarded another card. Pick Hammer 9 when the choice opens.':'Scissors 7 did not win, so you got no choice. Scissors beats Paper.'},
+  learned:'When an effect lets you choose, a window opens in the match. Tap a card to read it, then confirm. HIDE lets you look at the table first.'}
+};
+function stdPuzzle(k,next){
+ const Z=SPZ[k],Pp=X.parse,mine=Z.me.hand.map(Pp),botRows=Z.bot.rows.map(Pp),meFx=new Set(Z.me.fx.map(Pp)),botFx=new Set(Z.bot.fx.map(Pp));
+ const BHP=Z.bot.hp||X.MAXHP;
+ let slots,sel,phase,shown,res,trig,hp,note,tone,ctx,tok=0,after=null,dcnt=[0,0],ask=null,info=null;
+ const root=el('div',{class:'stage'});
+ function reset(){slots=[null,null,null];sel=null;phase='plan';shown=-1;res=[null,null,null];trig=[[],[],[]];hp=[Z.me.hp,BHP];note=null;tone='';ctx=null;after=null;dcnt=[0,0];ask=null}
+ reset();
+ const placed=()=>slots.filter(x=>x!==null).length;
+ function pick(i){if(phase!=='plan')return;sel=sel===i?null:i;const free=slots.indexOf(null);if(sel!==null&&free>=0&&!root.querySelector('.crt-slot.target')){/* tap a card, then a slot */}draw()}
+ function slotTap(s){if(phase!=='plan')return;if(slots[s]!==null){slots[s]=null;draw();return}if(sel===null)return;slots[s]=sel;sel=null;draw()}
+ function setup(){
+  const g=X.newGame(X.mask([...meFx]),X.mask([...botFx]));
+  g.hand=[mine.filter((c,i)=>!slots.includes(i)),Z.bot.hand.map(Pp)];
+  g.deck=[[...Array(30).keys()].filter(c=>!mine.includes(c)),[...Array(30).keys()].filter(c=>!botRows.includes(c)&&!g.hand[1].includes(c))];
+  g.hp=[Z.me.hp,BHP];g.log=[];return g}
+ const askUser=spec=>new Promise(res=>{ask={spec,res,sel:new Set()};note=spec.title||'Choose a card.';tone='';draw()});
+ async function lock(){
+  if(phase!=='plan'||placed()<3)return;const my=++tok;phase='reveal';note='Revealing slot by slot…';tone='';draw();
+  const rows=[slots.map(i=>mine[i]),botRows.slice()],answers=[];let g;
+  for(;;){g=setup();let qi=0;g.human=0;g.ask=s=>{if(qi<answers.length)return answers[qi++];throw {need:s}};X.setSeed(184+k);
+   try{ctx=X.resolve(g,rows);break}catch(e){if(!e||!e.need)throw e;
+    const s=e.need;
+    // show the slots up to the one asking, then ask
+    for(let i=0;i<3;i++){if(i>shown){shown=i;res[i]=null}}
+    answers.push(await askUser(s));ask=null;if(my!==tok)return}}
+  shown=-1;res=[null,null,null];
+  for(let i=0;i<3;i++){
+   await wait(650);if(my!==tok)return;shown=i;res[i]=ctx.out[i];
+   const ev=g.log.filter(e=>e.slot===i&&e.t);trig[i]=ev;
+   if(ev.length)note=ev.map(e=>(e.p===0?'YOUR ':'BOT ')+cname(e.c).toUpperCase()+': '+e.t).join(' · ');
+   else note='Slot '+(i+1)+': '+(ctx.out[i][0]<0?'tie.':ctx.out[i][0]===0?'you win it.':'the bot wins it.')+(ctx.out[i][0]>=0?' No effect fires.':'');
+   draw();if(ev.length)await wait(1100);if(my!==tok)return;
+  }
+  await wait(600);if(my!==tok)return;hp=[g.hp[0],g.hp[1]];dcnt=[g.cnt[0],g.cnt[1]];after=g.hand[0].slice();
+  const v=Z.judge(ctx,g,g.log);phase=v.ok?'win':'fail';tone=v.ok?'ok':'bad';
+  note=v.say+'  Round: you took '+ctx.dmg[0]+', the bot took '+ctx.dmg[1]+(ctx.heal[0]?', you healed '+ctx.heal[0]:'')+'.';
+  if(v.ok)stdMark(k);draw();
+ }
+ function askBox(){
+  const s=ask.spec,list=s.list||[],k=s.kind==='suit'?1:Math.min(s.k||1,list.length);
+  if(s.kind==='suit')return el('div',{class:'askbox'},el('b',{text:s.title||'Choose a suit'}),el('div',{class:'row3'},[0,1,2].map(i=>el('button',{type:'button',class:'crt-btn',text:NAME[SUITI[i]].toUpperCase(),onclick:()=>ask.res(i)}))));
+  const ok=el('button',{type:'button',class:'crt-btn teal',text:'CONFIRM '+ask.sel.size+' / '+k,onclick:()=>ask.res([...ask.sel].map(i=>list[i]))});if(ask.sel.size!==k)ok.disabled=true;
+  return el('div',{class:'askbox',role:'dialog','aria-label':s.title||'Choose'},el('b',{text:(s.title||'Choose')+' · pick '+k}),
+   el('div',{class:'askcards'},list.map((c,i)=>scard(c,(s.owner===1?botFx:meFx).has(c),ask.sel.has(i)?'sel':'','button',{onclick:()=>{if(ask.sel.has(i))ask.sel.delete(i);else{if(k===1)ask.sel.clear();if(ask.sel.size<k)ask.sel.add(i)}info=c;draw()},'aria-label':cname(c)}))),
+   info!==null&&list.includes(info)?(botFx.has(info)||meFx.has(info)?fxBox(info):el('div',{class:'fxbox'},el('b',{text:cname(info)}),P('No effect.'))):null,
+   s.optional?el('button',{type:'button',class:'crt-btn',text:'SKIP',onclick:()=>ask.res([])}):null,ok);
+ }
+ function draw(){
+  const pill=i=>{const r=res[i];if(!r)return el('div',{class:'pill',text:(i+1)+' VS '+(i+1)});if(r[0]<0)return el('div',{class:'pill',text:'TIE'});return el('div',{class:'pill '+(r[0]===0?'me':'bot'),text:(r[0]===0?'YOU':'BOT')+' −'+r[1]})};
+  const tag=(i,p)=>trig[i].some(e=>e.p===p)?el('span',{class:'trig',text:'TRIGGERED'}):null;
+  const wrap=(n,t)=>{const w=el('div',{class:'cw'},n);if(t)w.append(t);return w};
+  const hpb=(who,v,max,cls,d)=>el('div',{class:'crt-panel hpp '+cls},el('div',{class:'t'},el('span',{text:who}),el('span',{style:'color:var(--crt-mute)',text:(Z.showD?'D '+d+' · ':'')+Math.max(0,v)+' / '+max+' HP'})),el('div',{class:'crt-bar'},el('i',{style:'width:'+(Math.max(0,v)/max*100)+'%'})));
+  const opp=el('div',{class:'row3'},botRows.map((c,i)=>{const r=res[i];return wrap(scard(c,botFx.has(c),(r&&r[0]===1?'win ':'')+(r&&r[0]===0?'lose ':''),'button',{onclick:()=>{if(phase!=='plan')return;info=c;draw()},'aria-label':'Bot '+cname(c)+(botFx.has(c)?', effect on':'')}),tag(i,1))}));
+  const mineRow=el('div',{class:'row3'},slots.map((hi,s)=>{
+   if(hi!==null){const c=mine[hi],r=res[s];return wrap(scard(c,meFx.has(c),(r&&r[0]===0?'win ':'')+(r&&r[0]===1?'lose ':''),'button',{onclick:()=>slotTap(s),'aria-label':cname(c)+' in slot '+(s+1)+(phase==='plan'?', tap to take back':'')}),tag(s,0))}
+   return el('button',{type:'button',class:'crt-slot'+(sel!==null&&phase==='plan'?' hint':''),text:String(s+1),'aria-label':'Empty slot '+(s+1),onclick:()=>slotTap(s)})}));
+  let handEls;
+  if(after&&Z.showHand){const orig=new Set(mine);handEls=after.map(c=>scard(c,meFx.has(c),orig.has(c)?'':'new','div',{'aria-label':cname(c)+(orig.has(c)?'':', new')}))}
+  else handEls=mine.map((c,i)=>({c,i})).filter(h=>!slots.includes(h.i)).map(({c,i})=>scard(c,meFx.has(c),sel===i?'sel':'','button',{onclick:()=>{info=c;pick(i)},disabled:phase!=='plan'?'':undefined,'aria-label':cname(c)+(meFx.has(c)?', effect on':'')+(sel===i?', selected':'')}));
+  const full=placed()===3&&phase==='plan';
+  const btn=phase==='win'?next
+   :phase==='fail'?el('button',{type:'button',class:'crt-btn coral',text:'TRY AGAIN',onclick:()=>{tok++;reset();draw()}})
+   :ask?null:el('button',{type:'button',class:'crt-btn'+(full?' hint':''),disabled:full?undefined:'',text:phase==='reveal'?'REVEALING…':'REVEAL '+placed()+' / 3',onclick:lock});
+  const hint=phase==='plan'?(sel===null?'Tap a card in your hand, then a slot.':'Now tap a slot.'):null;
+  root.replaceChildren(...[hpb('TRAINING BOT',hp[1],BHP,'bot',dcnt[1]),opp,el('div',{class:'row3 pills'},[0,1,2].map(pill)),mineRow,hpb('YOU',hp[0],X.MAXHP,'me',dcnt[0]),
+   el('div',{class:'coach '+tone,role:'status'},el('span',{class:'face'},svg('i-hand',24,24)),el('p',{text:note||Z.say})),
+   ask?askBox():null,
+   phase==='win'?learned(Z.learned):null,
+   info!==null&&phase==='plan'&&(meFx.has(info)||botFx.has(info))?fxBox(info):null,
+   after&&Z.showHand?el('p',{class:'crt-note',text:'YOUR HAND AFTER THE ROUND · new cards glow'}):hint?el('p',{class:'crt-note',text:hint}):null,
+   el('div',{class:'hand','aria-label':'Your hand'},handEls),btn].filter(Boolean));
+ }
+ stdPuzzle.cancel=()=>{tok++};draw();return root;
+}
+
+
 function render(){
  let body;
  if(view===null)body=hub();
  else{
   const s=step();
-  if(view>s+1){view=null;body=hub();}
+  if(typeof view==='string'&&/^s[1-9]$/.test(view)){const k=+view[1];body=[head('STANDARD '+k+' / '+STD_N),el('div',{class:'stack'},el('b',{style:'font-size:14px;letter-spacing:.06em',text:STD_LESSONS[k-1].t}),stdLesson(k))];}
+  else if(view>s+1){view=null;body=hub();}
   else body=[head('LESSON '+view+' / 5'),el('div',{class:'stack'},el('b',{style:'font-size:14px;letter-spacing:.06em',text:LESSONS[view-1].t}),(view===5?lesson5:()=>stage(view))())];
  }
  app.replaceChildren(...[].concat(body));
 }
+{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))tab=h;else if(/^s[1-9]$/.test(h))view=h;}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&(view!==null||tab!==h)){if(stdPuzzle.cancel)stdPuzzle.cancel();tab=h;view=null;render()}else if(/^s[1-9]$/.test(h)&&view!==h){view=h;render()}});
 render();
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)return;if(view===null)location.href='./index.html';else go(null)});
 if(window.BBK)BBK.onChange(()=>{if(view===null)render();});
