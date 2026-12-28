@@ -502,12 +502,13 @@ body.tut-mode{--fixed:476px}
 .hx-modes [data-mode=campaign],.hx-play[data-mode=campaign]{--mc:#ff9a3d}.hx-modes [data-mode=classic],.hx-play[data-mode=classic]{--mc:#ff7a59}.hx-modes [data-mode=standard],.hx-play[data-mode=standard]{--mc:#3aa8ff}
 .hx-modes b{font-weight:400;font-size:14px;letter-spacing:.01em}.hx-modes small{font-size:9.5px;color:var(--c-mute)}
 .hx-modes [aria-selected=true]{background:var(--mc);color:#1b0d22;transform:translateY(3px);box-shadow:0 0 0 3px var(--c-line),0 0 0 6px #fff7e8}.hx-modes [aria-selected=true] small{color:#1b0d22}
-.hx-panel{display:flex;flex-direction:column;gap:12px;min-height:290px;padding:14px;border-radius:14px;background:#160d2c;box-shadow:0 0 0 3px var(--c-line)}
+.hx-panel{display:flex;flex-direction:column;gap:12px;min-height:294px;padding:14px;border-radius:14px;background:#160d2c;box-shadow:0 0 0 3px var(--c-line)}
 .hx-h{display:flex;align-items:center;gap:10px}.hx-h p{flex:1;margin:0;font-size:12px;line-height:1.5;color:var(--c-ink);text-align:left}
 .hx-type{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#0c0614}
 .hx-type button{min-height:50px;border:0;border-radius:9px;background:transparent;color:var(--c-mute);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.hx-type b{font-weight:400;font-size:14px}.hx-type small{font-size:9.5px}
 .hx-type [aria-pressed=true]{background:var(--c-gold);color:#1b0d22}
-.hx-deck{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 12px;border-radius:10px;background:#2c2152;color:var(--c-ink);text-decoration:none;font-size:12px}.hx-deck span,.hx-deck i{font-style:normal;font-size:10px;color:var(--c-mute)}.hx-deck b{flex:1;font-weight:400;text-align:left}.hx-deck i{color:var(--c-gold)}
+.hx-deck{display:flex;gap:6px}.hx-deck a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:50px;padding:4px 8px;border-radius:10px;background:#2c2152;color:var(--c-ink);text-decoration:none}.hx-deck b{font-weight:400;font-size:14px;color:var(--c-gold)}.hx-deck small{font-size:9.5px;color:var(--c-mute)}
+.hx-deck button{width:48px;border:0;border-radius:10px;background:#2c2152;color:var(--c-ink);font:400 16px/1 var(--pf);cursor:pointer}
 .hx-panel .menu-note{margin:0;font-size:12px;line-height:1.6;color:var(--c-gold)}
 .hx-camp p{margin:0 0 12px;font-size:12px;color:var(--c-gold);text-align:left}#hxBoss{display:grid;gap:12px}
 #hxBoss div{display:grid;grid-template-columns:104px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:10.5px;text-align:left}#hxBoss b{font-weight:400;text-align:right}#hxBoss i{height:12px;border-radius:4px;background:#0c0614;overflow:hidden}#hxBoss u{display:block;height:100%;background:var(--bc)}
@@ -556,15 +557,12 @@ body.tut-mode{--fixed:476px}
 .std-line b{font-weight:700}
 .overlay.std-builder{display:block;overflow:auto;padding:10px 8px 0;z-index:140;-webkit-overflow-scrolling:touch}
 .overlay.std-builder[hidden],.overlay.std-modal[hidden]{display:none!important}
-.std-panel{width:min(720px,100%);margin:0 auto;background:#1c1533;border:3px solid #0c0614;border-radius:16px;padding:14px 12px 0;box-shadow:0 6px 0 #0c0614;color:#efe6ff;font:14px/1.35 var(--pf),system-ui,sans-serif}
+.std-panel{width:min(880px,100%);margin:0 auto;background:#1c1533;border:3px solid #0c0614;border-radius:16px;padding:14px 12px 0;box-shadow:0 6px 0 #0c0614;color:#efe6ff;font:14px/1.35 var(--pf),system-ui,sans-serif}
 .std-panel h2{margin:0 0 6px;font:700 22px/1.1 var(--pn,var(--pf,monospace));letter-spacing:.04em;color:#fff7e8}
 .std-panel h2 .h{color:var(--c-hammer,#ff6b4a)}.std-panel h2 .p{color:var(--c-paper,#4aa3e8)}.std-panel h2 .s{color:var(--c-scissors,#4fc76a)}
 .std-panel h2 small{font-size:11px;background:#ffcf33;color:#2a1a00;padding:2px 6px;border-radius:5px;vertical-align:middle}
-.std-intro{margin:0 0 10px;color:#cdbfe8;font-size:13px}
 .std-controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
 .std-controls select{flex:1 1 150px;min-width:0;padding:9px 8px;border-radius:9px;border:2px solid #0c0614;background:#2c2152;color:#efe6ff;font:inherit}
-.std-tier-h{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 6px;font:700 12px/1 var(--pf,monospace);letter-spacing:.08em;color:#ffcf33}
-.std-tier-h span{color:#cdbfe8}.std-tier-h span.full{color:#4fd1c5}.std-tier-h span.bad{color:#ff5b5b}
 .std-row{display:grid;grid-template-columns:58px minmax(0,1fr) 26px;gap:10px;align-items:center;width:100%;margin:0 0 5px;padding:7px 8px;border-radius:10px;background:#241a42;border:2px solid #241a42;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .std-row.on{border-color:#ffcf33;background:#3a2d63}
 .std-row .txt{font-size:13px;line-height:1.3;min-width:0}
@@ -859,68 +857,67 @@ html,body,.slot,.card{touch-action:manipulation}
 /* campaign mode (demo) */
 .std-row.std-locked{opacity:.38;cursor:not-allowed;filter:grayscale(.7)}
 .std-row.std-locked .std-check::after{content:"🔒";font-size:12px}
-body.std-cp .std-opp{display:none}
 .std-cpsub{margin:0 0 8px;font-size:11px;letter-spacing:.06em;color:#ffd36b}
 
 /* deck builder v2: steps, preset tiles, tier meters, filter */
-.std-intro b{white-space:nowrap}.std-intro .t1{color:#6fb8ff}.std-intro .t2{color:#c79bff}.std-intro .t3{color:#ffcf33}
 .std-step{margin:12px 0 4px;padding-top:10px;border-top:2px dashed #2f2456}
 .std-sh{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:700 13px/1.2 var(--pf,monospace);letter-spacing:.08em;color:#fff7e8}
 .std-sh i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ffcf33;color:#2a1a00;font-style:normal;font-size:12px;box-shadow:0 2px 0 #0c0614}
 .std-sub{margin:0 0 8px;color:#b9a9e6;font-size:12px}
-.std-presets{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,46%);gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
-@media(min-width:640px){.std-presets{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}}
-.std-pt{scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;min-height:118px;padding:9px 10px;border-radius:12px;border:2px solid #0c0614;background:#2a1f4a;color:#efe6ff;text-align:left;font:inherit;cursor:pointer;box-shadow:0 3px 0 #0c0614}
-.std-pt b{font:700 12px/1.2 var(--pf,monospace);letter-spacing:.05em;color:#fff7e8}
-.std-pt small{flex:1;font-size:11px;line-height:1.35;color:#cdbfe8}
-.std-pt em{font-style:normal;font-size:10px;color:#9d8fc7;letter-spacing:.05em}
-.std-pt.on{border-color:#ffcf33;background:#3a2d63;box-shadow:0 3px 0 #0c0614,0 0 0 2px #ffcf33 inset}
-.std-pt.on em::after{content:" · SELECTED";color:#ffcf33}
-.std-pt:focus-visible,.std-meter:focus-visible,.std-filter button:focus-visible,.std-seg button:focus-visible,.std-row:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.std-mix{display:flex;height:6px;border-radius:3px;overflow:hidden;background:#1a1332}
-.std-mix i.hammer{background:var(--c-hammer,#ff6b4a)}.std-mix i.paper{background:var(--c-paper,#4aa3e8)}.std-mix i.scissors{background:var(--c-scissors,#4fc76a)}
 .std-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 8px}
 .std-seg button{display:flex;flex-direction:column;gap:3px;align-items:center;min-height:52px;padding:7px 4px;border-radius:10px;border:2px solid #0c0614;background:#2a1f4a;color:#efe6ff;font:inherit;cursor:pointer;box-shadow:0 3px 0 #0c0614}
 .std-seg button b{font:700 12px/1 var(--pf,monospace);letter-spacing:.06em}.std-seg button small{font-size:10px;color:#b9a9e6;text-align:center}
 .std-seg button.on{background:#ffcf33;color:#2a1a00}.std-seg button.on small{color:#5a4300}
 .std-ailab{display:flex;align-items:center;gap:8px;font-size:12px;color:#cdbfe8}
 .std-ailab select{flex:1;min-width:0;padding:9px 8px;border-radius:9px;border:2px solid #0c0614;background:#2c2152;color:#efe6ff;font:inherit}
-.std-meters{position:sticky;top:-14px;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px -4px 6px;padding:8px 4px;background:#1c1533}
-.std-meter{display:flex;flex-direction:column;gap:4px;padding:7px 6px;border-radius:10px;border:2px solid #0c0614;background:#241a42;color:#efe6ff;font:inherit;cursor:pointer;text-align:left}
-.std-meter span:first-child{font:700 10px/1 var(--pf,monospace);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.std-meter.t1 span:first-child{color:#6fb8ff}.std-meter.t2 span:first-child{color:#c79bff}.std-meter.t3 span:first-child{color:#ffcf33}
-.std-meter b{font:700 16px/1 var(--pn,var(--pf,monospace))}
-.std-meter .pips{display:flex;gap:2px}.std-meter .pips i{flex:1;height:6px;border-radius:2px;background:#3a2f5e}
-.std-meter.t1 .pips i.f{background:#6fb8ff}.std-meter.t2 .pips i.f{background:#c79bff}.std-meter.t3 .pips i.f{background:#ffcf33}.std-meter .pips i.x{background:#ff5b5b}
-.std-meter.full{border-color:#4fd1c5}.std-meter.full b::after{content:" FULL";font-size:9px;color:#4fd1c5;vertical-align:middle}
-.std-meter.bad{border-color:#ff5b5b}.std-meter.bad b{color:#ff5b5b}
-.std-meter.shake{animation:stdShake .4s}
 @keyframes stdShake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
-.std-filter{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.std-filter button{flex:0 0 auto;min-height:34px;padding:6px 10px;border-radius:999px;border:2px solid #0c0614;background:#241a42;color:#cdbfe8;font:700 10px/1 var(--pf,monospace);letter-spacing:.06em;cursor:pointer}
-.std-filter button.on{background:#efe6ff;color:#1a1332}
-.std-tier-h{scroll-margin-top:96px}
-.std-tier-h.t1 b{color:#6fb8ff}.std-tier-h.t2 b{color:#c79bff}.std-tier-h.t3 b{color:#ffcf33}
 .std-trg{display:inline-block;margin-right:4px;padding:1px 5px;border-radius:4px;background:#3a2f5e;color:#efe6ff;font-size:9px;letter-spacing:.05em;text-transform:uppercase;vertical-align:1px}
 .std-row{grid-template-columns:58px minmax(0,1fr) 40px}
 .std-check{font:700 10px/1 var(--pf,monospace);letter-spacing:.04em;color:#7a6e96}
 .std-row.on .std-check{color:#2a1a00;background:#ffcf33;border-radius:5px;padding:5px 0}
-.std-row.std-full{opacity:.55}.std-row.std-full .std-check{color:#ff9a7a}
-.std-empty{margin:4px 2px 8px;font-size:12px;color:#9d8fc7}
-#stdCount.warn{color:#ffb36b}
 .std-how{margin:10px 0 4px;padding:8px 10px;border-radius:10px;background:#241a42;font-size:12px;color:#cdbfe8}
 .std-how summary{cursor:pointer;font:700 11px/1.4 var(--pf,monospace);letter-spacing:.06em;color:#fff7e8;min-height:28px;display:flex;align-items:center}
 .std-how dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px;margin:8px 0 0}.std-how dt{color:#ffcf33;font-weight:700}.std-how dd{margin:0}
-@media(prefers-reduced-motion:reduce){.std-meter.shake{animation:none}}
 .std-bar{z-index:4}
-.std-learn{display:inline-block;margin-top:6px;color:#4fd1c5;text-decoration:underline;text-underline-offset:3px}
-body.std-deckonly .std-opp{display:none}
 /* Standard lessons: effect box in the brief, deck guide */
 .t-fx{display:flex;gap:12px;align-items:center;margin:0 0 10px;padding:10px;border-radius:12px;background:#1a1332;box-shadow:inset 0 0 0 2px #6fb8ff;font-size:12px;line-height:1.5}
 .t-fx.t2{box-shadow:inset 0 0 0 2px #c79bff}.t-fx.t3{box-shadow:inset 0 0 0 2px #ffcf33}.t-fx>div:last-child{flex:1;min-width:0}.t-fx small{display:block;margin-bottom:4px;font-size:10px;letter-spacing:.06em;color:#ffcf33}
 .ts-body .t-line>span{display:flex;flex-direction:column;align-items:center;gap:9px}.ts-body .t-line small{font-size:9px;color:var(--c-mute)}
 .std-guide{position:sticky;top:-14px;z-index:5;margin:8px 0;padding:10px 12px;border-radius:12px;background:#241a42;box-shadow:0 0 0 3px #0c0614,inset 0 0 0 2px #ffcf33}.std-guide>b{display:block;margin-bottom:6px;font:400 11px/1.2 var(--pf);letter-spacing:.06em;color:#ffcf33}
-.std-guide~.std-step .std-meters{position:static}
+/* deck builder v3 */
+.std-builder [hidden]{display:none!important}
+.db-sub{margin:0 0 14px;font-size:12px;line-height:1.5;color:#cdbfe8}
+.db-new{display:block;width:100%;margin:0 0 14px;padding:16px;border:3px dashed #ffcf33;border-radius:14px;background:#2a1f4a;color:#ffcf33;font:inherit;text-align:center;cursor:pointer}.db-new b{display:block;font-weight:400;font-size:20px;letter-spacing:.04em}.db-new small{display:block;margin-top:6px;font-size:11px;color:#cdbfe8}.db-new:disabled{opacity:.5}
+.db-list{display:grid;gap:12px;margin-bottom:14px}@media(min-width:640px){.db-list{grid-template-columns:1fr 1fr}}
+.db-deck{display:flex;flex-direction:column;border-radius:14px;background:#2a1f4a;box-shadow:0 0 0 3px #0c0614,0 4px 0 3px #0c0614;overflow:hidden}
+.db-deck.on{background:#3a2d63;box-shadow:0 0 0 3px #0c0614,0 0 0 6px #ffcf33}.db-list:has(.db-deck.on){padding:0 3px}
+.db-sel{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:9px;width:100%;padding:13px 14px;border:0;background:none;color:#efe6ff;font:inherit;text-align:left;cursor:pointer}
+.db-sel>b{font-weight:400;font-size:18px;letter-spacing:.03em;color:#fff7e8}.db-deck.on .db-sel>b{color:#ffcf33}.db-sel>small{font-size:11.5px;line-height:1.45;color:#cdbfe8}
+.db-gold{display:flex;gap:6px;min-height:38px}.db-gold .std-chip{width:52px;font-weight:400}
+.db-tiers{display:flex;gap:6px}.db-tiers i{font-style:normal;font-size:11px;padding:4px 7px;border-radius:6px;background:#160d2c}.db-tiers .t1{color:#6fb8ff}.db-tiers .t2{color:#c79bff}.db-tiers .t3{color:#ffcf33}.db-tiers .low{opacity:.6}
+.db-acts{display:flex;gap:8px;padding:0 12px 12px}.db-acts button{flex:1;min-height:44px;border:0;border-radius:9px;background:#160d2c;color:#efe6ff;font:400 12px/1 var(--pf);cursor:pointer;box-shadow:0 0 0 2px #0c0614}.db-acts [data-a=edit]{background:#ffcf33;color:#2a1a00}
+.db-deck.empty{background:none;box-shadow:inset 0 0 0 3px #5a4596}
+.db-name{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:10px;color:#cdbfe8}.db-name input{flex:1;min-width:0;min-height:44px;padding:4px 12px;border:0;border-radius:10px;background:#160d2c;color:#fff7e8;font:400 16px/1 var(--pf);text-transform:uppercase;box-shadow:inset 0 0 0 2px #5a4596}
+.db-steps{position:sticky;top:-10px;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 -12px 8px;padding:8px 12px;background:#1c1533}
+.db-steps button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:58px;padding:9px 2px;border:0;border-radius:11px;background:#2a1f4a;color:var(--tc);font:inherit;cursor:pointer;box-shadow:0 0 0 3px #0c0614}.db-steps .t1{--tc:#6fb8ff}.db-steps .t2{--tc:#c79bff}.db-steps .t3{--tc:#ffcf33}
+.db-steps small{font-size:9.5px;color:#cdbfe8}.db-steps b{font-weight:400;font-size:14px;white-space:nowrap}.db-steps [aria-selected=true]{background:var(--tc);color:#1b0d22}.db-steps [aria-selected=true] small{color:#1b0d22}
+.db-steps .full:not([aria-selected=true]){box-shadow:0 0 0 3px #0c0614,inset 0 0 0 2px var(--tc)}
+.db-tip{margin:0 0 9px;font-size:12px;color:#fff7e8}
+.std-row{grid-template-columns:58px minmax(0,1fr) 28px;min-height:58px;margin-bottom:7px}
+.db-tick{width:26px;height:26px;border-radius:7px;background:#160d2c;box-shadow:inset 0 0 0 2px #5a4596;position:relative}.std-row.on .db-tick{background:#ffcf33;box-shadow:none}.std-row.on .db-tick::after{content:"";position:absolute;left:9px;top:4px;width:6px;height:12px;border:solid #1b0d22;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.std-row.std-locked .db-tick{visibility:hidden}
+@media(min-width:640px){.std-builder[data-view=edit] #dbBody{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.db-name,.db-steps,.db-tip{grid-column:1/-1}}
+.std-bar button.std-back{border:0;cursor:pointer;min-height:44px}.std-bar .std-back{font-weight:400;font-size:12px}.std-bar #stdCount{flex:1;text-align:center}.std-bar .std-back:disabled{opacity:.4;cursor:default}
+#dbNext{font-size:14px!important;font-weight:400}#dbNext:not(.go){background:#4a3a7a;color:#efe6ff}
+@media(max-width:480px){.std-builder[data-view=edit] #stdCount{display:none}.std-builder[data-view=edit] .std-bar{gap:7px}.std-builder[data-view=edit] .std-bar>*{flex:1 1 auto;padding:8px 8px!important;font-size:11px!important;text-align:center}}
+.std-panel{min-height:calc(100dvh - 10px);display:flex;flex-direction:column;box-sizing:border-box}.std-bar{margin-top:auto}
+.std-opp{margin-bottom:12px}.std-sh{font-weight:400}
+.db-toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 28px);padding:11px 15px;border-radius:12px;background:#fff7e8;color:#1b0d22;font:400 12px/1.4 var(--pf);box-shadow:0 0 0 3px #0c0614,0 4px 0 3px #0c0614}.db-toast button{min-height:36px;padding:6px 12px;border:0;border-radius:8px;background:#1b0d22;color:#ffcf33;font:400 12px/1 var(--pf);cursor:pointer}
+.db-swapv{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(7,4,15,.8)}@media(min-height:640px){.db-swapv{align-items:center}}
+.db-swap{width:min(460px,100%);max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:16px;border-radius:16px;background:#2a1f4a;box-shadow:0 0 0 4px #0c0614,inset 0 0 0 3px #ffcf33;font:400 13px/1.4 var(--pf);color:#efe6ff}.db-swap h3{margin:0 0 10px;font-weight:400;font-size:19px;color:#ffcf33}.db-swap>p{margin:0 0 9px}
+.db-swap button,.db-in{display:grid;grid-template-columns:58px minmax(0,1fr);gap:11px;align-items:center;width:100%;margin:0 0 8px;padding:8px;border:0;border-radius:10px;background:#160d2c;color:inherit;font:400 11.5px/1.4 var(--pf);text-align:left;cursor:pointer}.db-in{background:#3a2d63;cursor:default;margin-bottom:14px}.db-in p{margin:0}
+.db-swap .db-x{display:block;min-height:46px;margin:4px 0 0;background:#4a3a7a;text-align:center;font-size:13px}
+.std-builder button:focus-visible,.db-swap button:focus-visible,.db-name input:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head><body>
 <script src="./fx2.js?v=20261124a"></script>
@@ -955,19 +952,14 @@ body.std-deckonly .std-opp{display:none}
 </div></div>
 </div>
 <div class="overlay std-builder" id="stdBuilder" hidden><section class="std-panel" role="dialog" aria-modal="true" aria-labelledby="stdTitle">
- <h2 id="stdTitle"><span class="h">1</span><span class="p">8</span><span class="s">4</span> STANDARD</h2>
- <p class="std-intro">All 30 cards are always in your deck. Turn the effect on for up to <b class="t1">9 Tier 1</b>, <b class="t2">6 Tier 2</b> and <b class="t3">3 Tier 3</b> cards. The rest play as plain cards. <a class="std-learn" href="./standard.html?learn=1">New to Standard? Learn it in 3 minutes ▸</a></p>
- <div class="std-step std-pre"><h3 class="std-sh"><i>1</i>PICK A DECK</h3><p class="std-sub">Tap a ready-made deck. You can change any card below.</p><div class="std-presets" id="stdPresets" role="list"></div></div>
- <div class="std-step std-opp"><h3 class="std-sh"><i>2</i>CHOOSE YOUR OPPONENT</h3>
+ <h2 id="stdTitle">MY DECKS</h2><p class="db-sub" id="dbSub"></p>
+ <div id="dbBody"></div>
+ <div class="std-step std-opp"><h3 class="std-sh">YOUR OPPONENT</h3>
   <div class="std-seg" id="stdLevelSeg" role="radiogroup" aria-label="AI level"><button type="button" data-lv="easy" role="radio"><b>EASY</b><small>Plays at random</small></button><button type="button" data-lv="normal" role="radio"><b>NORMAL</b><small>Picks strong cards</small></button><button type="button" data-lv="expert" role="radio"><b>EXPERT</b><small>Reads your hand</small></button></div>
   <label class="std-ailab">AI deck <select id="stdAi" aria-label="AI deck"></select></label>
   <select id="stdLevel" aria-label="Level" hidden><option value="expert">EXPERT</option><option value="normal">NORMAL</option><option value="easy">EASY</option></select></div>
- <div class="std-step std-fine"><h3 class="std-sh"><i id="stdStepN">3</i>FINE-TUNE YOUR EFFECTS</h3>
-  <div class="std-meters" id="stdMeters"></div>
-  <div class="std-filter" id="stdFilter" role="group" aria-label="Show"><button type="button" data-f="all" class="on">ALL</button><button type="button" data-f="hammer">HAMMER</button><button type="button" data-f="paper">PAPER</button><button type="button" data-f="scissors">SCISSORS</button><button type="button" data-f="on">ON ONLY</button></div>
-  <div id="stdRows"></div>
-  <details class="std-how"><summary>HOW EFFECTS WORK</summary><p>Effects trigger right after their slot is decided, slot 1 → 2 → 3, winner before loser. A card facing an empty slot wins it. Damage and healing are added up after slot 3.</p><dl id="stdHowKw"></dl></details></div>
- <div class="std-demo" hidden><span>777 DEMO</span><button type="button" id="stdDemoMe">YOU WIN</button><button type="button" id="stdDemoAi">AI WINS</button></div><div class="std-bar"><a href="./index.html" class="std-back" id="stdBack">◂ CLASSIC</a><span id="stdCount"></span><button type="button" id="stdStart" class="primary">▶ START</button></div>
+ <div class="std-demo" hidden><span>777 DEMO</span><button type="button" id="stdDemoMe">YOU WIN</button><button type="button" id="stdDemoAi">AI WINS</button></div><div class="std-bar"><a href="./index.html" class="std-back" id="stdBack">◂ MENU</a><button type="button" class="std-back" id="dbBack" data-a="back" hidden>◂ MY DECKS</button><span id="stdCount"></span><button type="button" class="std-back" id="dbFill" data-a="fill" hidden>FILL THE REST</button><button type="button" id="dbNext" class="primary" data-a="next" hidden>NEXT ▶</button><button type="button" id="stdStart" class="primary">▶ PLAY</button></div>
+<div id="dbToast" class="db-toast" role="status" hidden></div><div id="dbSwap" class="db-swapv" hidden></div>
 </section></div>
 <div class="overlay std-modal" id="stdModal" hidden><section class="std-modal-box" role="dialog" aria-modal="true"></section><button type="button" class="std-unpeek" id="stdUnpeek">▴ BACK TO CHOICE</button></div>
 <div class="overlay std-modal std-logov" id="stdLog" hidden><section class="std-modal-box" role="dialog" aria-modal="true" aria-labelledby="stdLogTitle"><div class="std-log-h"><h3 id="stdLogTitle">EFFECT LOG</h3><button type="button" id="stdLogClose" aria-label="Close">✕</button></div><div id="stdLogBody"></div></section></div>
@@ -1003,7 +995,7 @@ body.std-deckonly .std-opp{display:none}
 <button type="button" class="hx-plq play" data-go="play"><b>PLAY</b><small>Campaign · Classic · Standard</small></button>
 <a href="./tutorial.html" id="menuTutorial" class="hx-plq learn"><b>TUTORIAL</b><small id="menuTutorialSub">0 / 5 lessons</small><span id="menuTutorialBadge" class="mb-badge" hidden>START HERE</span></a>
 <div class="hx-shelf"><h2>DECK BUILDER</h2>
-<a href="./standard.html?deck=1" id="hubYourDeck" class="hx-drw deck"><b>YOUR DECK</b><small id="hubDeckInfo">Choose your effect cards</small><span class="hx-tiers" id="hubDeckMeters"></span></a>
+<a href="./standard.html?deck=1" id="hubYourDeck" class="hx-drw deck"><b>MY DECKS</b><small id="hubDeckInfo">Make and pick decks</small><span class="hx-tiers" id="hubDeckMeters"></span></a>
 <a href="./campaign.html#craft" id="menuCraft" class="hx-drw craft"><b>CRAFTING</b><small id="menuCraftSub">0 / 30 effect cards</small><span class="hx-tiers" id="hubStars" aria-label="Your stars"><span class="t1">★ <b>0</b></span><span class="t2">★ <b>0</b></span><span class="t3">★ <b>0</b></span></span></a></div>
 </div>
 <a id="hubNext" class="hx-quest" href="./tutorial.html"><span>NEXT STEP</span><b id="hubNextT">LEARN THE BASICS</b><small id="hubNextS">5 short lessons</small></a>
@@ -1018,7 +1010,7 @@ body.std-deckonly .std-opp{display:none}
 <div class="hx-camp" id="hxCamp"><p id="menuCampaignSub">0 / 30 matches</p><div id="hxBoss"></div></div>
 <div class="hx-type" id="hxType" role="group" aria-label="Match type"><button type="button" data-type="rank"><b>RANK</b><small>Online</small></button><button type="button" data-type="normal"><b>NORMAL</b><small>VS AI</small></button></div>
 <div id="hxLevel"><div class="difficulty-options" role="group" aria-label="AI difficulty"><button type="button" class="difficulty-option selected" data-difficulty="easy" aria-pressed="true"><b>EASY</b><span class="dmeter" aria-hidden="true"><i class="on"></i><i></i><i></i></span><small>Plays at random</small></button><button type="button" class="difficulty-option" data-difficulty="medium" aria-pressed="false"><b>MEDIUM</b><span class="dmeter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><small>Picks strong cards</small></button><button type="button" class="difficulty-option" data-difficulty="hard" aria-pressed="false"><b>SUXVAT</b><span class="dmeter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Calculates odds, reads habits</small></button></div><select id="aiDifficulty" class="screen-only" aria-label="Difficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Suxvat</option></select></div>
-<a id="hxDeck" class="hx-deck" href="./standard.html?deck=1"><span>DECK</span><b id="hxDeckName"></b><i>CHANGE</i></a>
+<div id="hxDeck" class="hx-deck"><button type="button" data-step="-1" aria-label="Previous deck">◂</button><a href="./standard.html?deck=1"><b id="hxDeckName"></b><small id="hxDeckN"></small></a><button type="button" data-step="1" aria-label="Next deck">▸</button></div>
 <div id="hxLock"><p id="menuLockNote" class="menu-note" hidden>Finish the 5 Classic lessons to unlock ranked matches.</p></div>
 <p id="hubStdRankNote" class="menu-note" hidden>Standard ranked matches are coming soon. Play NORMAL for now.</p>
 </div></div>
@@ -1034,6 +1026,7 @@ body.std-deckonly .std-opp{display:none}
 </div></div>
 <script src="./bbk-account.js?v=20261105h"></script>
 <script src="./std-core.js?v=20261129r"></script>
+<script src="./decks.js?v=1"></script>
 <script src="./bot-brain.js?v=20261107a"></script>
 <script>
 (()=>{'use strict';
@@ -1667,70 +1660,83 @@ const STD_CP=(()=>{try{const k=new URLSearchParams(location.search).get('campaig
   const boss=[];for(let tt=0;tt<=T;tt++)for(const n of [[0,1,2,3],[4,5,6],[7,8,9]][tt])boss.push(C.parse(L+n));
   return {key:k,t:T,m:+m-1,name:{rock:'HAMMER BOSS',paper:'PAPER BOSS',scissors:'SCISSORS BOSS'}[b],boss,level:['easy','normal','expert'][T],
    owned:new Set(Object.keys(c.owned||{}).filter(x=>c.owned[x]>0).map(Number))}}catch(e){return null}})();
-const STD_CP_DECK='184.campaign.deck.v1';
 if(STD_CP){const sd0=showDialog;showDialog=function(...a){sd0(...a);$('startButton').textContent='★ BACK TO CAMPAIGN'}}
 function stdCpResult(won){if(!STD_CP)return;try{localStorage.setItem('184.campaign.result',JSON.stringify({key:STD_CP.key,won:!!won,id:Date.now()+'-'+Math.random().toString(36).slice(2)}))}catch(e){}}
-/* ---------- deck builder ---------- */
-const STD_KEY='bbk.std.deck.v1';
-function stdLoadDeck(){
-  if(STD_CP){let l=null;try{l=JSON.parse(localStorage.getItem(STD_CP_DECK)||'null')}catch(e){}
-    if(Array.isArray(l)){l=l.filter(c=>STD_CP.owned.has(c));if(C.validDeck(l))return l}
-    return stdPresetList()[0].list}
-  try{const l=JSON.parse(localStorage.getItem(STD_KEY)||'null');if(Array.isArray(l)&&C.validDeck(l))return l}catch(e){}return Object.values(C.PRESETS)[0].map(C.parse)}
-let stdSel=new Set(),stdFilt='all',stdHintT=0;
-const STD_PRE_INFO={'Hammer 9 core':'Win with Hammer 9 early: +10 damage and +10 heal every round after.','Combo 7 7 7':'Search and draw toward the three 7s.','Card draw':'Draw lots of cards. Paper 7 turns them into damage.','Discard counter':'Discard cards to power Scissors 3 and 8.','Control / heal':'Ban suits, block effects and heal back up.'};
-function stdSuitMix(list){const n=[0,0,0];for(const c of list)n[C.S(c)]++;return '<span class="std-mix">'+ORDER.map((o,i)=>n[i]?'<i class="'+o+'" style="flex:'+n[i]+'"></i>':'').join('')+'</span>'}
-function stdPresetList(){
-  if(STD_CP){const auto=[];for(const c of [...STD_CP.owned].sort((a,b)=>C.tier(b)-C.tier(a)||a-b)){if(C.validDeck([...auto,c]))auto.push(c)}
-    return [{id:'auto',name:'BEST OF MY CARDS',info:'Turns on as many of your crafted cards as the limits allow.',list:auto},{id:'none',name:'ALL OFF',info:'Every card plays as a plain card.',list:[]}]}
-  return Object.keys(C.PRESETS).map((n,i)=>({id:'p'+i,name:n.toUpperCase(),info:STD_PRE_INFO[n]||'',list:C.PRESETS[n].map(C.parse)})).concat([{id:'none',name:'ALL OFF',info:'Every card plays as a plain card, like Classic.',list:[]}])}
-function stdHint(t){const el=$('stdCount');el.textContent=t;el.classList.add('warn');clearTimeout(stdHintT);stdHintT=setTimeout(()=>{el.classList.remove('warn');stdBuilderRender(true)},2400)}
-function stdToggle(c){
-  if(stdSel.has(c)){stdSel.delete(c);return true}
-  const list=[...stdSel,c];if(C.validDeck(list)){stdSel.add(c);return true}
-  const t=C.tier(c),lim=C.limits(list)[t];stdHint('Tier '+(t+1)+' is full ('+lim+' / '+lim+'). Turn one off first.');
-  const m=document.querySelector('.std-meter[data-t="'+t+'"]');if(m){m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake')}return false}
-function stdBuilderRender(keepHint){
-  const list=[...stdSel],lim=C.limits(list),cnt=[0,0,0];for(const c of list)cnt[C.tier(c)]++;
-  const over=cnt.some((n,i)=>n>lim[i]),key=list.slice().sort((a,b)=>a-b).join(',');
-  $('stdPresets').innerHTML=stdPresetList().map(pr=>{const on=pr.list.slice().sort((a,b)=>a-b).join(',')===key;
-    return '<button type="button" role="listitem" class="std-pt'+(on?' on':'')+'" data-p="'+pr.id+'" aria-pressed="'+on+'"><b>'+esc(pr.name)+'</b><small>'+esc(pr.info)+'</small>'+(pr.list.length?stdSuitMix(pr.list):'<span class="std-mix"></span>')+'<em>'+pr.list.length+' effect'+(pr.list.length===1?'':'s')+'</em></button>'}).join('');
-  $('stdMeters').innerHTML=[0,1,2].map(t=>{let pips='';for(let i=0;i<Math.max(lim[t],cnt[t]);i++)pips+='<i class="'+(i<cnt[t]?(i<lim[t]?'f':'x'):'')+'"></i>';
-    return '<button type="button" class="std-meter t'+(t+1)+(cnt[t]>lim[t]?' bad':cnt[t]===lim[t]?' full':'')+'" data-t="'+t+'"><span>'+'★'.repeat(t+1)+' TIER '+(t+1)+'</span><b>'+cnt[t]+' / '+lim[t]+'</b><span class="pips">'+pips+'</span></button>'}).join('');
-  let html='';
-  for(let t=0;t<3;t++){let rows='';
-    for(let c=0;c<30;c++){if(C.tier(c)!==t)continue;const f=C.FX[c],on=stdSel.has(c),lock=!!STD_CP&&!STD_CP.owned.has(c),su=ORDER[C.S(c)];
-      if(stdFilt==='on'?!on:stdFilt!=='all'&&stdFilt!==su)continue;
-      const full=!on&&!lock&&!C.validDeck([...list,c])&&!over;
-      rows+='<button type="button" class="std-row'+(on?' on':'')+(lock?' std-locked':'')+(full?' std-full':'')+'" data-c="'+c+'" aria-pressed="'+on+'"'+(lock?' disabled aria-disabled="true" title="Not crafted yet"':'')+'><span class="std-chip '+su+'">'+SUITS[su].icon+'<b>'+C.N(c)+'</b></span><span class="txt"><small><span class="std-trg">'+esc(f[0])+'</span> '+esc(C.VI(c))+'</small>'+stdGrpHTML(c)+stdFxText(f[1])+'</span><span class="std-check" aria-hidden="true">'+(lock?'':on?'ON':full?'FULL':'OFF')+'</span></button>'}
-    html+='<div class="std-tier-h t'+(t+1)+'" id="stdTier'+t+'"><b>'+'★'.repeat(t+1)+' TIER '+(t+1)+'</b><span class="'+(cnt[t]>lim[t]?'bad':cnt[t]===lim[t]?'full':'')+'">'+cnt[t]+' / '+lim[t]+' on</span></div>'+(rows||'<p class="std-empty">'+(stdFilt==='on'?'No Tier '+(t+1)+' effects on.':'No cards here.')+'</p>')}
-  $('stdRows').innerHTML=html;
-  $('stdStart').disabled=over;
-  if(!$('stdCount').classList.contains('warn')){$('stdCount').classList.remove('warn');$('stdCount').textContent=over?'Over the limit: turn some cards off':list.length+' effect'+(list.length===1?'':'s')+' on · '+(30-list.length)+' plain'+(STD_CP?' · '+STD_CP.owned.size+' / 30 crafted':'')}
-  document.querySelectorAll('#stdFilter button').forEach(b=>b.classList.toggle('on',b.dataset.f===stdFilt));
-  document.querySelectorAll('#stdLevelSeg button').forEach(b=>{const on=b.dataset.lv===$('stdLevel').value;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
-}
+/* ---------- deck builder v3: MY DECKS (list) -> NEW DECK (pick a play style, or start empty) -> EDIT (3 short steps, one per tier). Everything saves by itself. ---------- */
+const DK=window.Decks184,DB={view:'list',id:null,t:2,on:()=>{},undo:null,tm:0},STD_CP_PICK='184.campaign.pick';
+const DB_TAG={heal:'HEAL',draw:'DRAW',passive:'POWER UP',block:'BLOCK',lock:'BAN',discard:'DISCARD',damage:'DAMAGE'},DB_COL=['BLUE','PURPLE','GOLD'];
+const dbCnt=l=>{const n=[0,0,0];for(const c of l)n[C.tier(c)]++;return n};
+const dbChip=(c,x)=>'<span class="std-chip '+ORDER[C.S(c)]+(x?' '+x:'')+'">'+SUITS[ORDER[C.S(c)]].icon+'<b>'+C.N(c)+'</b></span>';
+const dbGold=l=>'<span class="db-gold">'+l.filter(c=>C.tier(c)===2).sort((a,b)=>a-b).map(c=>dbChip(c)).join('')+'</span>';
+function dbTags(l){const n={};for(const c of l)for(const g of STD_GRP[c]||[])n[g]=(n[g]||0)+1;const all={};for(const c in STD_GRP)for(const g of STD_GRP[c])all[g]=(all[g]||0)+1;return Object.keys(n).sort((a,b)=>n[b]/all[b]-n[a]/all[a]||n[b]-n[a]).slice(0,2).map(g=>DB_TAG[g]).join(' · ')||'PLAIN CARDS'}
+const dbTiers=l=>{const n=dbCnt(l),m=C.limits(l);return '<span class="db-tiers">'+[0,1,2].map(t=>'<i class="t'+(t+1)+(n[t]<m[t]?' low':'')+'">★ '+n[t]+'/'+m[t]+'</i>').join('')+'</span>'};
+/* campaign: only crafted cards can have their effect on; the quick pick turns on as many as the limits allow */
+const dbOwned=c=>!STD_CP||STD_CP.owned.has(c),dbBest=()=>DK.fill([],dbOwned);
+const dbPick=()=>{if(!STD_CP)return DK.activeId();let v=null;try{v=localStorage.getItem(STD_CP_PICK)}catch(e){}return v&&DK.get(v)?v:'best'};
+function dbUse(id){if(!STD_CP)DK.use(id);else{try{localStorage.setItem(STD_CP_PICK,id)}catch(e){}if(id!=='best')DK.use(id)}}
+function stdDeck(){const id=dbPick();return id==='best'?dbBest():DK.fit(DK.get(id).cards.filter(dbOwned))}
+function dbToast(t,undo){clearTimeout(DB.tm);const el=$('dbToast');DB.undo=undo||null;el.innerHTML='<span>'+esc(t)+'</span>'+(undo?'<button type="button" data-a="undo">UNDO</button>':'');el.hidden=false;DB.tm=setTimeout(()=>{el.hidden=true;DB.undo=null},undo?6000:2200)}
+function dbGo(v,id){DB.view=v;if(id!==undefined)DB.id=id;dbRender();$('stdBuilder').scrollTop=0}
+function dbList(){const sel=dbPick(),all=DK.all();
+ const tile=(id,name,l,sub)=>{const on=id===sel;return '<div class="db-deck'+(on?' on':'')+'" data-id="'+id+'"><button type="button" class="db-sel" data-a="use" aria-pressed="'+on+'"><b>'+esc(name)+'</b><small>'+sub+'</small>'+dbGold(l)+dbTiers(l)+'</button>'+(on&&id!=='best'?'<div class="db-acts"><button type="button" data-a="edit">EDIT</button><button type="button" data-a="copy">COPY</button>'+(all.length>1?'<button type="button" data-a="del">DELETE</button>':'')+'</div>':'')+'</div>'};
+ return '<button type="button" class="db-new" data-a="new"'+(all.length>=DK.MAX?' disabled':'')+'><b>+ NEW DECK</b><small>'+(all.length>=DK.MAX?'You have '+DK.MAX+' decks. Delete one first.':'Pick a play style. Done in 2 taps.')+'</small></button><div class="db-list">'+
+  (STD_CP?tile('best','BEST OF MY CARDS',dbBest(),STD_CP.owned.size+' / 30 crafted'):'')+
+  all.map(k=>{const u=STD_CP?DK.fit(k.cards.filter(dbOwned)):k.cards;return tile(k.id,k.name,u,STD_CP?k.cards.filter(dbOwned).length+' of '+k.cards.length+' cards crafted':dbTags(k.cards))}).join('')+'</div>'}
+function dbNew(){return '<div class="db-list">'+DK.STYLES.map((s,i)=>'<div class="db-deck"><button type="button" class="db-sel" data-a="style" data-i="'+i+'"><b>'+s.name+'</b><small>'+esc(s.info)+'</small>'+dbGold(s.cards)+'</button></div>').join('')+'<div class="db-deck empty"><button type="button" class="db-sel" data-a="empty"><b>PICK MY OWN CARDS</b><small>3 short steps. We can fill the rest for you.</small></button></div></div>'}
+function dbEdit(){const k=DK.get(DB.id),l=k.cards,n=dbCnt(l),m=C.limits(l),t=DB.t;let rows='';
+ for(let c=0;c<30;c++){if(C.tier(c)!==t)continue;const on=l.includes(c),lock=!on&&!dbOwned(c),f=C.FX[c];
+  rows+='<button type="button" class="std-row'+(on?' on':'')+(lock?' std-locked':'')+'" data-a="card" data-c="'+c+'" aria-pressed="'+on+'"'+(lock?' disabled':'')+'>'+dbChip(c)+'<span class="txt"><small><span class="std-trg">'+esc(f[0])+'</span> '+esc(C.VI(c))+(dbOwned(c)?'':' · NOT CRAFTED')+'</small>'+stdGrpHTML(c)+stdFxText(f[1])+'</span><span class="db-tick" aria-hidden="true"></span></button>'}
+ return '<label class="db-name"><span>DECK NAME</span><input id="dbName" maxlength="'+DK.LEN+'" value="'+esc(k.name)+'" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>'+
+  '<div class="db-steps" role="tablist">'+[2,1,0].map((x,i)=>'<button type="button" role="tab" data-a="tier" data-t="'+x+'" class="t'+(x+1)+(n[x]>=m[x]?' full':'')+'" aria-selected="'+(x===t)+'"><small>STEP '+(i+1)+'</small><b>'+'★'.repeat(x+1)+' '+n[x]+' / '+m[x]+'</b></button>').join('')+'</div>'+
+  '<p class="db-tip">'+(n[t]>=m[t]?'Step done. Tap another card to swap it in.':'Pick '+(m[t]-n[t])+' more '+DB_COL[t].toLowerCase()+' card'+(m[t]-n[t]>1?'s':'')+'.')+'</p>'+rows}
+function dbNext(){const l=DK.get(DB.id).cards,n=dbCnt(l),m=C.limits(l),free=t=>n[t]<m[t]&&[...Array(30).keys()].some(c=>C.tier(c)===t&&!l.includes(c)&&dbOwned(c));return [2,1,0].filter(t=>t!==DB.t).find(free)??(free(DB.t)?DB.t:-1)}
+function dbRender(){const v=DB.view,P=$('stdBuilder');P.dataset.view=v;
+ $('dbBody').innerHTML=v==='list'?dbList():v==='new'?dbNew():dbEdit();
+ const T={list:STD_CP?'CHOOSE A DECK':'MY DECKS',new:'NEW DECK',edit:'EDIT DECK'};$('stdTitle').textContent=T[v];
+ $('dbSub').textContent=v==='new'?'How do you want to win? You can change any card later.':v==='edit'?'Pick the cards whose effect is on. All 30 cards stay in your deck.':STD_CP?STD_CP.name+' · TIER '+(STD_CP.t+1)+' · MATCH '+(STD_CP.m+1)+' · AI '+STD_CP.level.toUpperCase():'Tap a deck to use it in Standard.';
+ document.querySelector('.std-opp').hidden=v!=='list'||!!DB.ctx||!!STD_CP;$('stdBack').hidden=v!=='list';$('dbBack').hidden=v==='list';
+ $('stdStart').hidden=v!=='list'||DB.ctx==='learn';$('stdStart').textContent='▶ PLAY';$('dbFill').hidden=$('dbNext').hidden=v!=='edit';
+ $('stdCount').textContent=v==='list'?DK.all().length+' / '+DK.MAX+' decks':'';
+ if(v==='edit'){const nx=dbNext(),l=DK.get(DB.id).cards,fill=DK.fill(l,dbOwned);$('dbFill').disabled=DK.same(fill,l);$('dbNext').textContent=nx<0?'✓ DONE':'NEXT ▶';$('dbNext').classList.toggle('go',nx<0||dbCnt(l)[DB.t]>=C.limits(l)[DB.t])}
+ document.querySelectorAll('#stdLevelSeg button').forEach(b=>{const on=b.dataset.lv===$('stdLevel').value;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
+function dbSet(cards,why){const y=$('stdBuilder').scrollTop;DK.save(DB.id,{cards});dbRender();$('stdBuilder').scrollTop=y;DB.on(why||'card')}
+function dbCard(c){const l=DK.get(DB.id).cards;
+ if(l.includes(c)){const rest=l.filter(x=>x!==c),ok=DK.fit(rest),gone=rest.filter(x=>!ok.includes(x));dbSet(ok,'off');if(gone.length)dbToast('Without Hammer 2 you have 3 gold cards. '+C.VI(gone[0])+' was taken out.',()=>dbSet(l));return}
+ if(C.validDeck([...l,c])){dbSet([...l,c],'on');return}
+ /* the step is full: swap instead of blocking */
+ const cur=l.filter(x=>C.tier(x)===C.tier(c)),sh=$('dbSwap');sh.innerHTML='<div class="db-swap" role="dialog" aria-modal="true" aria-labelledby="dbSwapT"><h3 id="dbSwapT">SWAP</h3><div class="db-in">'+dbChip(c)+'<p>'+stdFxText(C.FX[c][1])+'</p></div><p>Which card goes out?</p>'+cur.map(x=>'<button type="button" data-out="'+x+'">'+dbChip(x)+'<span>'+stdFxText(C.FX[x][1])+'</span></button>').join('')+'<button type="button" class="db-x" data-out="">CANCEL</button></div>';
+ sh.hidden=false;const f=sh.querySelector('button');if(f)f.focus();
+ sh.onclick=e=>{const b=e.target.closest('[data-out]');if(!b&&e.target!==sh)return;sh.hidden=true;if(!b||b.dataset.out==='')return;const o=+b.dataset.out;let nl=l.map(x=>x===o?c:x);nl=DK.fit(nl);dbSet(nl,'swap')}}
 function stdBuilderWire(){
-  const keep=fn=>{const y=$('stdBuilder').scrollTop;$('stdCount').classList.remove('warn');fn();stdBuilderRender();$('stdBuilder').scrollTop=y};
-  $('stdRows').addEventListener('click',e=>{const b=e.target.closest('.std-row');if(!b||b.classList.contains('std-locked'))return;keep(()=>stdToggle(+b.dataset.c))});
-  $('stdPresets').addEventListener('click',e=>{const b=e.target.closest('.std-pt');if(!b)return;const pr=stdPresetList().find(x=>x.id===b.dataset.p);if(pr)keep(()=>{stdSel=new Set(pr.list)})});
-  $('stdMeters').addEventListener('click',e=>{const b=e.target.closest('.std-meter');if(!b)return;if(stdFilt==='on'&&!stdSel.size)stdFilt='all';const h=$('stdTier'+b.dataset.t);if(h)h.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'})});
-  $('stdFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;keep(()=>{stdFilt=b.dataset.f})});
-  $('stdLevelSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('stdLevel').value=b.dataset.lv;stdBuilderRender(true)});
-  $('stdHowKw').innerHTML=C.KEYWORDS.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('');
+ $('stdBuilder').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,tile=b.closest('.db-deck'),id=tile&&tile.dataset.id;
+  if(a==='use'){dbUse(id);const y=$('stdBuilder').scrollTop;dbRender();$('stdBuilder').scrollTop=y}
+  else if(a==='new'){dbGo('new');DB.on('new')}
+  else if(a==='style'){const s=DK.STYLES[+b.dataset.i],k=DK.add(s.name,s.cards);if(k){dbUse(k.id);dbGo('list');dbToast('Deck saved: '+k.name);DB.on('style')}}
+  else if(a==='empty'){const k=DK.add('MY DECK',[]);if(k){dbUse(k.id);DB.t=2;dbGo('edit',k.id);DB.on('style')}}
+  else if(a==='edit'){DB.t=2;dbGo('edit',id);DB.on('edit')}
+  else if(a==='copy'){const o=DK.get(id),k=DK.add(o.name,o.cards);if(k){dbUse(k.id);dbGo('list');dbToast('Copied: '+k.name)}else dbToast('You have '+DK.MAX+' decks. Delete one first.')}
+  else if(a==='del'){const r=DK.remove(id);if(r){dbUse(DK.activeId());dbRender();dbToast('Deleted: '+r.deck.name,()=>{DK.restore(r);dbUse(r.deck.id);dbRender()})}}
+  else if(a==='undo'){const u=DB.undo;$('dbToast').hidden=true;DB.undo=null;if(u)u()}
+  else if(a==='tier'){DB.t=+b.dataset.t;dbGo('edit')}
+  else if(a==='card')dbCard(+b.dataset.c)
+  else if(a==='fill'){const old=DK.get(DB.id).cards;dbSet(DK.fill(old,dbOwned),'fill');dbToast('Deck filled.',()=>dbSet(old))}
+  else if(a==='next'){const nx=dbNext();if(nx<0){dbGo('list');dbToast('Deck saved: '+DK.get(DB.id).name);DB.on('done')}else{DB.t=nx;dbGo('edit')}}
+  else if(a==='back')dbGo('list')});
+ $('dbBody').addEventListener('change',e=>{if(e.target.id==='dbName'){const k=DK.save(DB.id,{name:e.target.value});e.target.value=k.name}});
+ $('dbBody').addEventListener('keydown',e=>{if(e.target.id==='dbName'&&e.key==='Enter')e.target.blur()});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||$('stdBuilder').hidden)return;if(!$('dbSwap').hidden){e.preventDefault();e.stopImmediatePropagation();$('dbSwap').hidden=true}else if(DB.view!=='list'){e.preventDefault();e.stopImmediatePropagation();dbGo('list')}},true);
+ $('stdLevelSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('stdLevel').value=b.dataset.lv;dbRender()});
 }
 function stdOpenBuilder(){
   S.token++;clearInterval(S.timer);S.phase='idle';$('overlay').hidden=true;$('forfeitOverlay').hidden=true;closeDiscardPile();updateForfeitButton();
-  stdSel=new Set(stdLoadDeck());stdFilt='all';
   const names=Object.keys(C.PRESETS);
-  $('stdAi').innerHTML='<option value="rand">Random preset</option>'+names.map((n,i)=>'<option value="'+i+'">'+esc(n)+'</option>').join('')+'<option value="none">Plain cards (no effects)</option>';
-  stdBuilderRender();$('stdBuilder').hidden=false;$('stdBuilder').scrollTop=0}
+  $('stdAi').innerHTML='<option value="rand">Random deck</option>'+names.map((n,i)=>'<option value="'+i+'">'+esc((DK.STYLES.find(s=>DK.same(s.cards,C.PRESETS[n].map(C.parse)))||{name:n}).name)+'</option>').join('')+'<option value="none">Plain cards (no effects)</option>';
+  $('stdBuilder').hidden=false;dbGo('list')}
 function stdStartMatch(){stdEmblems(false);
-  const list=[...stdSel];if(!C.validDeck(list))return;
-  if(!STD_CP)try{localStorage.setItem(STD_KEY,JSON.stringify(list))}catch(e){}
+  const list=stdDeck();
   const names=Object.keys(C.PRESETS),a=$('stdAi').value;let ai=[],nm='Plain cards';
   if(a!=='none'){const i=a==='rand'?Math.floor(Math.random()*names.length):+a;nm=names[i];ai=C.PRESETS[nm].map(C.parse)}
-  if(STD_CP){try{localStorage.setItem(STD_CP_DECK,JSON.stringify(list))}catch(e){}ai=STD_CP.boss;nm=STD_CP.name}
+  if(STD_CP){ai=STD_CP.boss;nm=STD_CP.name}
   STD.mine=C.mask(list);STD.theirs=C.mask(ai);STD.theirName=nm;STD.level=STD_CP?STD_CP.level:$('stdLevel').value;
   $('stdBuilder').hidden=true;newGame()}
 function stdFillHelp(){
@@ -1802,36 +1808,25 @@ function stdLearnSetup(){
 }
 /* lesson 9: the real deck builder with a 3-step guide on top */
 function stdLearnDeck(){
- TUT.k=9;$('stdTitle').textContent='LESSON 9 / 9';$('stdBack').textContent='◂ LESSONS';$('stdBack').href='./tutorial.html#lessons';
- const intro=document.querySelector('.std-intro');if(intro)intro.innerHTML='Your deck always has all 30 cards. Here you choose which ones have their effect on.';
- const G=document.createElement('div');G.className='std-guide';document.querySelector('.std-step').before(G);const done=[false,false,false];
- const draw=()=>{G.innerHTML='<b>YOUR DECK</b><ul class="tc-checks">'+['Tap a ready-made deck','Turn one effect off, then turn one on','Press SAVE DECK'].map((t,i)=>'<li class="'+(done[i]?'ok':'')+'"><i></i><span>'+t+'</span></li>').join('')+'</ul>';
-  document.querySelectorAll('.tut-pulse').forEach(e=>e.classList.remove('tut-pulse'));if(done[0]&&done[1])$('stdStart').classList.add('tut-pulse')};
- let off=false;draw();
- $('stdPresets').addEventListener('click',e=>{if(e.target.closest('.std-pt')){done[0]=true;off=false;draw()}},true);
- $('stdRows').addEventListener('click',e=>{const b=e.target.closest('.std-row');if(!b||b.disabled)return;const on=b.classList.contains('on');if(on)off=true;else if(off&&!b.classList.contains('std-full'))done[1]=true;draw()},true);
- return ()=>{done[2]=true;draw();TUT.save();TUT.sheet('result ok','ALL LESSONS COMPLETE','<p>Your deck is saved. It is used in every Standard match.</p><h3>YOU LEARNED</h3><ul class="ts-list"><li>Up to 9 Tier 1, 6 Tier 2 and 3 Tier 3 effects</li><li>All other cards play as plain cards</li></ul>',[['PLAY STANDARD ▶',()=>{location.href='./standard.html?lv=easy'},'primary'],['CAMPAIGN',()=>{location.href='./campaign.html'}],['LESSON LIST',()=>{location.href=TUT.home}]])}}
+ TUT.k=9;$('stdBack').textContent='◂ LESSONS';$('stdBack').href='./tutorial.html#lessons';
+ const G=document.createElement('div');G.className='std-guide';$('dbBody').before(G);let n=0;const steps=['Tap NEW DECK','Pick a play style','Tap EDIT, then change 1 card'];
+ const draw=()=>{G.innerHTML='<b>LESSON 9 / 9 · YOUR DECK</b><ul class="tc-checks">'+steps.map((t,i)=>'<li class="'+(i<n?'ok':'')+'"><i></i><span>'+t+'</span></li>').join('')+'</ul>'};draw();
+ DB.on=w=>{if(n===0&&w==='new')n=1;else if(n===1&&w==='style')n=2;else if(n===2&&/^(on|off|swap|fill)$/.test(w)){n=3;TUT.save();setTimeout(()=>TUT.sheet('result ok','ALL LESSONS COMPLETE','<p>Your deck is saved in MY DECKS. You can make up to '+DK.MAX+'.</p><h3>YOU LEARNED</h3><ul class="ts-list"><li>A deck has up to 3 gold, 6 purple and 9 blue effect cards</li><li>All other cards play as plain cards</li><li>Every change saves by itself</li></ul>',[['PLAY STANDARD ▶',()=>{location.href='./standard.html?go=1&lv=easy'},'primary'],['CAMPAIGN',()=>{location.href='./campaign.html'}],['LESSON LIST',()=>{location.href=TUT.home}]]),900)}draw()}}
 function stdInit(){
   $('overlay').hidden=true;window.__STD={STD,S,render,C,objOf,sync:stdSync,ask:stdAsk,over:stdGameOver};   // test hook (test build only)
-  $('showTutorialGame').textContent='★ EFFECTS';$('dialogBack').textContent='← DECK BUILDER';$('backToMenu').textContent='☰ CHANGE DECK / LEVEL';
+  $('showTutorialGame').textContent='★ EFFECTS';$('dialogBack').textContent='← MY DECKS';$('backToMenu').textContent='☰ CHANGE DECK / LEVEL';
   $('showTutorialGame').addEventListener('click',()=>{if(STD.g)stdFillHelp()},true);
   stdBuilderWire();
   $('stdStart').addEventListener('click',stdStartMatch);$('stdDemoMe').addEventListener('click',()=>stdDemo777(0));$('stdDemoAi').addEventListener('click',()=>stdDemo777(1));
   if(STD_CP){document.body.classList.add('std-cp');
-    $('stdTitle').textContent='CAMPAIGN · '+STD_CP.name;$('stdTitle').insertAdjacentHTML('afterend','<p class="std-cpsub">TIER '+(STD_CP.t+1)+' · MATCH '+(STD_CP.m+1)+' · AI '+STD_CP.level.toUpperCase()+'</p>');
-    const intro=document.querySelector('.std-intro');if(intro)intro.innerHTML='Turn on effects for the cards you have <b>crafted</b> (up to 9 Tier 1, 6 Tier 2, 3 Tier 3). Locked cards play as plain cards. The boss uses its own suit\'s effect cards.';$('stdStepN').textContent='2';
     $('stdBack').textContent='◂ CAMPAIGN';$('stdBack').href='./campaign.html';
     const toCp=e=>{e.preventDefault();e.stopImmediatePropagation();location.href='./campaign.html'};
     for(const id of ['dialogBack','startButton'])$(id).addEventListener('click',toCp,true);
     $('dialogBack').textContent='← CAMPAIGN';$('startButton').textContent='★ BACK TO CAMPAIGN';$('backToMenu').textContent='☰ CHANGE DECK'}
-  else if(STD_LEARN===9||new URLSearchParams(location.search).get('deck')==='1'){let learned=null;/* YOUR DECK (from the menu's DECK BUILDER): edit and save only */
-    document.body.classList.add('std-deckonly');$('stdTitle').textContent='YOUR DECK';
-    const intro=document.querySelector('.std-intro');if(intro)intro.innerHTML='This is the deck you play in <b>Standard</b>. All 30 cards are always in it: choose which ones have their effect on (up to 9 Tier 1, 6 Tier 2, 3 Tier 3).';
-    $('stdStepN').textContent='2';$('stdBack').textContent='◂ MENU';$('stdBack').href='./index.html';
-    $('stdStart').textContent='✓ SAVE DECK';
-    $('stdStart').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();const list=[...stdSel];if(!C.validDeck(list))return;
-      try{localStorage.setItem(STD_KEY,JSON.stringify(list))}catch(err){}if(learned)learned();else location.href='./index.html'},true);
-    if(STD_LEARN)stdLearnSetup();if(STD_LEARN===9)learned=stdLearnDeck()}
+  else if(STD_LEARN===9||new URLSearchParams(location.search).get('deck')==='1'){/* MY DECKS from the menu: make and pick decks; PLAY goes to the menu's play screen */
+    DB.ctx=STD_LEARN?'learn':'deck';$('stdBack').textContent='◂ MENU';$('stdBack').href='./index.html';
+    $('stdStart').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem('184.menu.mode',JSON.stringify({mode:'standard',type:'normal'}))}catch(err){}location.href='./index.html#play'},true);
+    if(STD_LEARN){stdLearnSetup();stdLearnDeck()}}
   else{const lv=new URLSearchParams(location.search).get('lv');if(lv&&/^(easy|normal|expert)$/.test(lv))$('stdLevel').value=lv}
   stdTipInit();stdLogInit();if(STD_LEARN&&STD_LEARN<9){stdLearnSetup();TUT.start(STD_LEARN)}else{stdOpenBuilder();if(!STD_CP&&/[?&]go=1(&|$)/.test(location.search))stdStartMatch()}}   // go=1: straight from the menu with the saved deck
 async function newGame(){
@@ -2353,7 +2348,7 @@ stdInit();
   const k=document.getElementById('menuCraftSub');if(k)k.textContent=owned+' / 30 effect cards';
   const cb=document.getElementById('menuCraft');if(cb&&(st[0]>=20||st[1]>=10||st[2]>=6)&&owned<30){const bd=document.createElement('span');bd.className='mb-badge';bd.textContent='READY';bd.title='You have enough stars to craft';cb.append(bd)}}
 }());
-</script><script src="./std-core.js?v=20261129r"></script>
+</script><script src="./std-core.js?v=20261129r"></script><script src="./decks.js?v=1"></script>
 <script>/* menu v5: HOME = one box (PLAY · TUTORIAL · DECK BUILDER shelf) + quest line + account / ranking;
    PLAY = pick a mode, pick RANK / NORMAL, one big PLAY button */
 (function(){
@@ -2388,12 +2383,10 @@ stdInit();
  function nextMatch(c){const cl=c.cleared||{},order=['rock','paper','scissors'];const last=(c.playing||'').split('-')[0];
   if(order.includes(last)){order.splice(order.indexOf(last),1);order.unshift(last)}
   for(const b of order)for(let t=1;t<=3;t++)for(let m=1;m<=NM[t-1];m++){if(!cl[b+'-'+t+'-'+m])return {b,t,m}}return null}
- function deckInfo(){const X=window.Std184;let l=null;try{l=JSON.parse(localStorage.getItem('bbk.std.deck.v1')||'null')}catch(e){}
-  if(!X)return;let name=null;if(!Array.isArray(l)||!X.validDeck(l)){const n0=Object.keys(X.PRESETS)[0];l=X.PRESETS[n0].map(X.parse);name=n0}
-  else{const key=l.slice().sort((a,b)=>a-b).join(',');for(const n of Object.keys(X.PRESETS)){if(X.PRESETS[n].map(X.parse).sort((a,b)=>a-b).join(',')===key)name=n}}
-  const lim=X.limits(l),cnt=[0,0,0];for(const c of l)cnt[X.tier(c)]++;
-  $('hubDeckInfo').textContent=$('hxDeckName').textContent=name?name.toUpperCase():'CUSTOM DECK';
+ function deckInfo(){const X=window.Std184,D=window.Decks184;if(!X||!D)return;const k=D.active(),n=D.all().length,lim=X.limits(k.cards),cnt=[0,0,0];for(const c of k.cards)cnt[X.tier(c)]++;
+  $('hubDeckInfo').textContent=$('hxDeckName').textContent=k.name;$('hxDeckN').textContent=n+' deck'+(n>1?'s':'')+' · tap to edit';document.querySelectorAll('#hxDeck [data-step]').forEach(b=>b.hidden=n<2);
   $('hubDeckMeters').innerHTML=[0,1,2].map(t=>'<span class="t'+(t+1)+'">★ <b>'+cnt[t]+'/'+lim[t]+'</b></span>').join('')}
+ document.querySelectorAll('#hxDeck [data-step]').forEach(b=>b.addEventListener('click',()=>{Decks184.step(+b.dataset.step);deckInfo()}));
  function refresh(){
   const c=camp(),st=c.stars||[0,0,0],owned=Object.keys(c.owned||{}).filter(k=>c.owned[k]>0).length,cleared=Object.keys(c.cleared||{}).length;
   const ready=(st[0]>=20||st[1]>=10||st[2]>=6)&&owned<30;

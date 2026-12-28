@@ -348,70 +348,83 @@ const STD_CP=(()=>{try{const k=new URLSearchParams(location.search).get('campaig
   const boss=[];for(let tt=0;tt<=T;tt++)for(const n of [[0,1,2,3],[4,5,6],[7,8,9]][tt])boss.push(C.parse(L+n));
   return {key:k,t:T,m:+m-1,name:{rock:'HAMMER BOSS',paper:'PAPER BOSS',scissors:'SCISSORS BOSS'}[b],boss,level:['easy','normal','expert'][T],
    owned:new Set(Object.keys(c.owned||{}).filter(x=>c.owned[x]>0).map(Number))}}catch(e){return null}})();
-const STD_CP_DECK='184.campaign.deck.v1';
 if(STD_CP){const sd0=showDialog;showDialog=function(...a){sd0(...a);$('startButton').textContent='★ BACK TO CAMPAIGN'}}
 function stdCpResult(won){if(!STD_CP)return;try{localStorage.setItem('184.campaign.result',JSON.stringify({key:STD_CP.key,won:!!won,id:Date.now()+'-'+Math.random().toString(36).slice(2)}))}catch(e){}}
-/* ---------- deck builder ---------- */
-const STD_KEY='bbk.std.deck.v1';
-function stdLoadDeck(){
-  if(STD_CP){let l=null;try{l=JSON.parse(localStorage.getItem(STD_CP_DECK)||'null')}catch(e){}
-    if(Array.isArray(l)){l=l.filter(c=>STD_CP.owned.has(c));if(C.validDeck(l))return l}
-    return stdPresetList()[0].list}
-  try{const l=JSON.parse(localStorage.getItem(STD_KEY)||'null');if(Array.isArray(l)&&C.validDeck(l))return l}catch(e){}return Object.values(C.PRESETS)[0].map(C.parse)}
-let stdSel=new Set(),stdFilt='all',stdHintT=0;
-const STD_PRE_INFO={'Hammer 9 core':'Win with Hammer 9 early: +10 damage and +10 heal every round after.','Combo 7 7 7':'Search and draw toward the three 7s.','Card draw':'Draw lots of cards. Paper 7 turns them into damage.','Discard counter':'Discard cards to power Scissors 3 and 8.','Control / heal':'Ban suits, block effects and heal back up.'};
-function stdSuitMix(list){const n=[0,0,0];for(const c of list)n[C.S(c)]++;return '<span class="std-mix">'+ORDER.map((o,i)=>n[i]?'<i class="'+o+'" style="flex:'+n[i]+'"></i>':'').join('')+'</span>'}
-function stdPresetList(){
-  if(STD_CP){const auto=[];for(const c of [...STD_CP.owned].sort((a,b)=>C.tier(b)-C.tier(a)||a-b)){if(C.validDeck([...auto,c]))auto.push(c)}
-    return [{id:'auto',name:'BEST OF MY CARDS',info:'Turns on as many of your crafted cards as the limits allow.',list:auto},{id:'none',name:'ALL OFF',info:'Every card plays as a plain card.',list:[]}]}
-  return Object.keys(C.PRESETS).map((n,i)=>({id:'p'+i,name:n.toUpperCase(),info:STD_PRE_INFO[n]||'',list:C.PRESETS[n].map(C.parse)})).concat([{id:'none',name:'ALL OFF',info:'Every card plays as a plain card, like Classic.',list:[]}])}
-function stdHint(t){const el=$('stdCount');el.textContent=t;el.classList.add('warn');clearTimeout(stdHintT);stdHintT=setTimeout(()=>{el.classList.remove('warn');stdBuilderRender(true)},2400)}
-function stdToggle(c){
-  if(stdSel.has(c)){stdSel.delete(c);return true}
-  const list=[...stdSel,c];if(C.validDeck(list)){stdSel.add(c);return true}
-  const t=C.tier(c),lim=C.limits(list)[t];stdHint('Tier '+(t+1)+' is full ('+lim+' / '+lim+'). Turn one off first.');
-  const m=document.querySelector('.std-meter[data-t="'+t+'"]');if(m){m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake')}return false}
-function stdBuilderRender(keepHint){
-  const list=[...stdSel],lim=C.limits(list),cnt=[0,0,0];for(const c of list)cnt[C.tier(c)]++;
-  const over=cnt.some((n,i)=>n>lim[i]),key=list.slice().sort((a,b)=>a-b).join(',');
-  $('stdPresets').innerHTML=stdPresetList().map(pr=>{const on=pr.list.slice().sort((a,b)=>a-b).join(',')===key;
-    return '<button type="button" role="listitem" class="std-pt'+(on?' on':'')+'" data-p="'+pr.id+'" aria-pressed="'+on+'"><b>'+esc(pr.name)+'</b><small>'+esc(pr.info)+'</small>'+(pr.list.length?stdSuitMix(pr.list):'<span class="std-mix"></span>')+'<em>'+pr.list.length+' effect'+(pr.list.length===1?'':'s')+'</em></button>'}).join('');
-  $('stdMeters').innerHTML=[0,1,2].map(t=>{let pips='';for(let i=0;i<Math.max(lim[t],cnt[t]);i++)pips+='<i class="'+(i<cnt[t]?(i<lim[t]?'f':'x'):'')+'"></i>';
-    return '<button type="button" class="std-meter t'+(t+1)+(cnt[t]>lim[t]?' bad':cnt[t]===lim[t]?' full':'')+'" data-t="'+t+'"><span>'+'★'.repeat(t+1)+' TIER '+(t+1)+'</span><b>'+cnt[t]+' / '+lim[t]+'</b><span class="pips">'+pips+'</span></button>'}).join('');
-  let html='';
-  for(let t=0;t<3;t++){let rows='';
-    for(let c=0;c<30;c++){if(C.tier(c)!==t)continue;const f=C.FX[c],on=stdSel.has(c),lock=!!STD_CP&&!STD_CP.owned.has(c),su=ORDER[C.S(c)];
-      if(stdFilt==='on'?!on:stdFilt!=='all'&&stdFilt!==su)continue;
-      const full=!on&&!lock&&!C.validDeck([...list,c])&&!over;
-      rows+='<button type="button" class="std-row'+(on?' on':'')+(lock?' std-locked':'')+(full?' std-full':'')+'" data-c="'+c+'" aria-pressed="'+on+'"'+(lock?' disabled aria-disabled="true" title="Not crafted yet"':'')+'><span class="std-chip '+su+'">'+SUITS[su].icon+'<b>'+C.N(c)+'</b></span><span class="txt"><small><span class="std-trg">'+esc(f[0])+'</span> '+esc(C.VI(c))+'</small>'+stdGrpHTML(c)+stdFxText(f[1])+'</span><span class="std-check" aria-hidden="true">'+(lock?'':on?'ON':full?'FULL':'OFF')+'</span></button>'}
-    html+='<div class="std-tier-h t'+(t+1)+'" id="stdTier'+t+'"><b>'+'★'.repeat(t+1)+' TIER '+(t+1)+'</b><span class="'+(cnt[t]>lim[t]?'bad':cnt[t]===lim[t]?'full':'')+'">'+cnt[t]+' / '+lim[t]+' on</span></div>'+(rows||'<p class="std-empty">'+(stdFilt==='on'?'No Tier '+(t+1)+' effects on.':'No cards here.')+'</p>')}
-  $('stdRows').innerHTML=html;
-  $('stdStart').disabled=over;
-  if(!$('stdCount').classList.contains('warn')){$('stdCount').classList.remove('warn');$('stdCount').textContent=over?'Over the limit: turn some cards off':list.length+' effect'+(list.length===1?'':'s')+' on · '+(30-list.length)+' plain'+(STD_CP?' · '+STD_CP.owned.size+' / 30 crafted':'')}
-  document.querySelectorAll('#stdFilter button').forEach(b=>b.classList.toggle('on',b.dataset.f===stdFilt));
-  document.querySelectorAll('#stdLevelSeg button').forEach(b=>{const on=b.dataset.lv===$('stdLevel').value;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
-}
+/* ---------- deck builder v3: MY DECKS (list) -> NEW DECK (pick a play style, or start empty) -> EDIT (3 short steps, one per tier). Everything saves by itself. ---------- */
+const DK=window.Decks184,DB={view:'list',id:null,t:2,on:()=>{},undo:null,tm:0},STD_CP_PICK='184.campaign.pick';
+const DB_TAG={heal:'HEAL',draw:'DRAW',passive:'POWER UP',block:'BLOCK',lock:'BAN',discard:'DISCARD',damage:'DAMAGE'},DB_COL=['BLUE','PURPLE','GOLD'];
+const dbCnt=l=>{const n=[0,0,0];for(const c of l)n[C.tier(c)]++;return n};
+const dbChip=(c,x)=>'<span class="std-chip '+ORDER[C.S(c)]+(x?' '+x:'')+'">'+SUITS[ORDER[C.S(c)]].icon+'<b>'+C.N(c)+'</b></span>';
+const dbGold=l=>'<span class="db-gold">'+l.filter(c=>C.tier(c)===2).sort((a,b)=>a-b).map(c=>dbChip(c)).join('')+'</span>';
+function dbTags(l){const n={};for(const c of l)for(const g of STD_GRP[c]||[])n[g]=(n[g]||0)+1;const all={};for(const c in STD_GRP)for(const g of STD_GRP[c])all[g]=(all[g]||0)+1;return Object.keys(n).sort((a,b)=>n[b]/all[b]-n[a]/all[a]||n[b]-n[a]).slice(0,2).map(g=>DB_TAG[g]).join(' · ')||'PLAIN CARDS'}
+const dbTiers=l=>{const n=dbCnt(l),m=C.limits(l);return '<span class="db-tiers">'+[0,1,2].map(t=>'<i class="t'+(t+1)+(n[t]<m[t]?' low':'')+'">★ '+n[t]+'/'+m[t]+'</i>').join('')+'</span>'};
+/* campaign: only crafted cards can have their effect on; the quick pick turns on as many as the limits allow */
+const dbOwned=c=>!STD_CP||STD_CP.owned.has(c),dbBest=()=>DK.fill([],dbOwned);
+const dbPick=()=>{if(!STD_CP)return DK.activeId();let v=null;try{v=localStorage.getItem(STD_CP_PICK)}catch(e){}return v&&DK.get(v)?v:'best'};
+function dbUse(id){if(!STD_CP)DK.use(id);else{try{localStorage.setItem(STD_CP_PICK,id)}catch(e){}if(id!=='best')DK.use(id)}}
+function stdDeck(){const id=dbPick();return id==='best'?dbBest():DK.fit(DK.get(id).cards.filter(dbOwned))}
+function dbToast(t,undo){clearTimeout(DB.tm);const el=$('dbToast');DB.undo=undo||null;el.innerHTML='<span>'+esc(t)+'</span>'+(undo?'<button type="button" data-a="undo">UNDO</button>':'');el.hidden=false;DB.tm=setTimeout(()=>{el.hidden=true;DB.undo=null},undo?6000:2200)}
+function dbGo(v,id){DB.view=v;if(id!==undefined)DB.id=id;dbRender();$('stdBuilder').scrollTop=0}
+function dbList(){const sel=dbPick(),all=DK.all();
+ const tile=(id,name,l,sub)=>{const on=id===sel;return '<div class="db-deck'+(on?' on':'')+'" data-id="'+id+'"><button type="button" class="db-sel" data-a="use" aria-pressed="'+on+'"><b>'+esc(name)+'</b><small>'+sub+'</small>'+dbGold(l)+dbTiers(l)+'</button>'+(on&&id!=='best'?'<div class="db-acts"><button type="button" data-a="edit">EDIT</button><button type="button" data-a="copy">COPY</button>'+(all.length>1?'<button type="button" data-a="del">DELETE</button>':'')+'</div>':'')+'</div>'};
+ return '<button type="button" class="db-new" data-a="new"'+(all.length>=DK.MAX?' disabled':'')+'><b>+ NEW DECK</b><small>'+(all.length>=DK.MAX?'You have '+DK.MAX+' decks. Delete one first.':'Pick a play style. Done in 2 taps.')+'</small></button><div class="db-list">'+
+  (STD_CP?tile('best','BEST OF MY CARDS',dbBest(),STD_CP.owned.size+' / 30 crafted'):'')+
+  all.map(k=>{const u=STD_CP?DK.fit(k.cards.filter(dbOwned)):k.cards;return tile(k.id,k.name,u,STD_CP?k.cards.filter(dbOwned).length+' of '+k.cards.length+' cards crafted':dbTags(k.cards))}).join('')+'</div>'}
+function dbNew(){return '<div class="db-list">'+DK.STYLES.map((s,i)=>'<div class="db-deck"><button type="button" class="db-sel" data-a="style" data-i="'+i+'"><b>'+s.name+'</b><small>'+esc(s.info)+'</small>'+dbGold(s.cards)+'</button></div>').join('')+'<div class="db-deck empty"><button type="button" class="db-sel" data-a="empty"><b>PICK MY OWN CARDS</b><small>3 short steps. We can fill the rest for you.</small></button></div></div>'}
+function dbEdit(){const k=DK.get(DB.id),l=k.cards,n=dbCnt(l),m=C.limits(l),t=DB.t;let rows='';
+ for(let c=0;c<30;c++){if(C.tier(c)!==t)continue;const on=l.includes(c),lock=!on&&!dbOwned(c),f=C.FX[c];
+  rows+='<button type="button" class="std-row'+(on?' on':'')+(lock?' std-locked':'')+'" data-a="card" data-c="'+c+'" aria-pressed="'+on+'"'+(lock?' disabled':'')+'>'+dbChip(c)+'<span class="txt"><small><span class="std-trg">'+esc(f[0])+'</span> '+esc(C.VI(c))+(dbOwned(c)?'':' · NOT CRAFTED')+'</small>'+stdGrpHTML(c)+stdFxText(f[1])+'</span><span class="db-tick" aria-hidden="true"></span></button>'}
+ return '<label class="db-name"><span>DECK NAME</span><input id="dbName" maxlength="'+DK.LEN+'" value="'+esc(k.name)+'" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>'+
+  '<div class="db-steps" role="tablist">'+[2,1,0].map((x,i)=>'<button type="button" role="tab" data-a="tier" data-t="'+x+'" class="t'+(x+1)+(n[x]>=m[x]?' full':'')+'" aria-selected="'+(x===t)+'"><small>STEP '+(i+1)+'</small><b>'+'★'.repeat(x+1)+' '+n[x]+' / '+m[x]+'</b></button>').join('')+'</div>'+
+  '<p class="db-tip">'+(n[t]>=m[t]?'Step done. Tap another card to swap it in.':'Pick '+(m[t]-n[t])+' more '+DB_COL[t].toLowerCase()+' card'+(m[t]-n[t]>1?'s':'')+'.')+'</p>'+rows}
+function dbNext(){const l=DK.get(DB.id).cards,n=dbCnt(l),m=C.limits(l),free=t=>n[t]<m[t]&&[...Array(30).keys()].some(c=>C.tier(c)===t&&!l.includes(c)&&dbOwned(c));return [2,1,0].filter(t=>t!==DB.t).find(free)??(free(DB.t)?DB.t:-1)}
+function dbRender(){const v=DB.view,P=$('stdBuilder');P.dataset.view=v;
+ $('dbBody').innerHTML=v==='list'?dbList():v==='new'?dbNew():dbEdit();
+ const T={list:STD_CP?'CHOOSE A DECK':'MY DECKS',new:'NEW DECK',edit:'EDIT DECK'};$('stdTitle').textContent=T[v];
+ $('dbSub').textContent=v==='new'?'How do you want to win? You can change any card later.':v==='edit'?'Pick the cards whose effect is on. All 30 cards stay in your deck.':STD_CP?STD_CP.name+' · TIER '+(STD_CP.t+1)+' · MATCH '+(STD_CP.m+1)+' · AI '+STD_CP.level.toUpperCase():'Tap a deck to use it in Standard.';
+ document.querySelector('.std-opp').hidden=v!=='list'||!!DB.ctx||!!STD_CP;$('stdBack').hidden=v!=='list';$('dbBack').hidden=v==='list';
+ $('stdStart').hidden=v!=='list'||DB.ctx==='learn';$('stdStart').textContent='▶ PLAY';$('dbFill').hidden=$('dbNext').hidden=v!=='edit';
+ $('stdCount').textContent=v==='list'?DK.all().length+' / '+DK.MAX+' decks':'';
+ if(v==='edit'){const nx=dbNext(),l=DK.get(DB.id).cards,fill=DK.fill(l,dbOwned);$('dbFill').disabled=DK.same(fill,l);$('dbNext').textContent=nx<0?'✓ DONE':'NEXT ▶';$('dbNext').classList.toggle('go',nx<0||dbCnt(l)[DB.t]>=C.limits(l)[DB.t])}
+ document.querySelectorAll('#stdLevelSeg button').forEach(b=>{const on=b.dataset.lv===$('stdLevel').value;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})}
+function dbSet(cards,why){const y=$('stdBuilder').scrollTop;DK.save(DB.id,{cards});dbRender();$('stdBuilder').scrollTop=y;DB.on(why||'card')}
+function dbCard(c){const l=DK.get(DB.id).cards;
+ if(l.includes(c)){const rest=l.filter(x=>x!==c),ok=DK.fit(rest),gone=rest.filter(x=>!ok.includes(x));dbSet(ok,'off');if(gone.length)dbToast('Without Hammer 2 you have 3 gold cards. '+C.VI(gone[0])+' was taken out.',()=>dbSet(l));return}
+ if(C.validDeck([...l,c])){dbSet([...l,c],'on');return}
+ /* the step is full: swap instead of blocking */
+ const cur=l.filter(x=>C.tier(x)===C.tier(c)),sh=$('dbSwap');sh.innerHTML='<div class="db-swap" role="dialog" aria-modal="true" aria-labelledby="dbSwapT"><h3 id="dbSwapT">SWAP</h3><div class="db-in">'+dbChip(c)+'<p>'+stdFxText(C.FX[c][1])+'</p></div><p>Which card goes out?</p>'+cur.map(x=>'<button type="button" data-out="'+x+'">'+dbChip(x)+'<span>'+stdFxText(C.FX[x][1])+'</span></button>').join('')+'<button type="button" class="db-x" data-out="">CANCEL</button></div>';
+ sh.hidden=false;const f=sh.querySelector('button');if(f)f.focus();
+ sh.onclick=e=>{const b=e.target.closest('[data-out]');if(!b&&e.target!==sh)return;sh.hidden=true;if(!b||b.dataset.out==='')return;const o=+b.dataset.out;let nl=l.map(x=>x===o?c:x);nl=DK.fit(nl);dbSet(nl,'swap')}}
 function stdBuilderWire(){
-  const keep=fn=>{const y=$('stdBuilder').scrollTop;$('stdCount').classList.remove('warn');fn();stdBuilderRender();$('stdBuilder').scrollTop=y};
-  $('stdRows').addEventListener('click',e=>{const b=e.target.closest('.std-row');if(!b||b.classList.contains('std-locked'))return;keep(()=>stdToggle(+b.dataset.c))});
-  $('stdPresets').addEventListener('click',e=>{const b=e.target.closest('.std-pt');if(!b)return;const pr=stdPresetList().find(x=>x.id===b.dataset.p);if(pr)keep(()=>{stdSel=new Set(pr.list)})});
-  $('stdMeters').addEventListener('click',e=>{const b=e.target.closest('.std-meter');if(!b)return;if(stdFilt==='on'&&!stdSel.size)stdFilt='all';const h=$('stdTier'+b.dataset.t);if(h)h.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'})});
-  $('stdFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;keep(()=>{stdFilt=b.dataset.f})});
-  $('stdLevelSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('stdLevel').value=b.dataset.lv;stdBuilderRender(true)});
-  $('stdHowKw').innerHTML=C.KEYWORDS.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('');
+ $('stdBuilder').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,tile=b.closest('.db-deck'),id=tile&&tile.dataset.id;
+  if(a==='use'){dbUse(id);const y=$('stdBuilder').scrollTop;dbRender();$('stdBuilder').scrollTop=y}
+  else if(a==='new'){dbGo('new');DB.on('new')}
+  else if(a==='style'){const s=DK.STYLES[+b.dataset.i],k=DK.add(s.name,s.cards);if(k){dbUse(k.id);dbGo('list');dbToast('Deck saved: '+k.name);DB.on('style')}}
+  else if(a==='empty'){const k=DK.add('MY DECK',[]);if(k){dbUse(k.id);DB.t=2;dbGo('edit',k.id);DB.on('style')}}
+  else if(a==='edit'){DB.t=2;dbGo('edit',id);DB.on('edit')}
+  else if(a==='copy'){const o=DK.get(id),k=DK.add(o.name,o.cards);if(k){dbUse(k.id);dbGo('list');dbToast('Copied: '+k.name)}else dbToast('You have '+DK.MAX+' decks. Delete one first.')}
+  else if(a==='del'){const r=DK.remove(id);if(r){dbUse(DK.activeId());dbRender();dbToast('Deleted: '+r.deck.name,()=>{DK.restore(r);dbUse(r.deck.id);dbRender()})}}
+  else if(a==='undo'){const u=DB.undo;$('dbToast').hidden=true;DB.undo=null;if(u)u()}
+  else if(a==='tier'){DB.t=+b.dataset.t;dbGo('edit')}
+  else if(a==='card')dbCard(+b.dataset.c)
+  else if(a==='fill'){const old=DK.get(DB.id).cards;dbSet(DK.fill(old,dbOwned),'fill');dbToast('Deck filled.',()=>dbSet(old))}
+  else if(a==='next'){const nx=dbNext();if(nx<0){dbGo('list');dbToast('Deck saved: '+DK.get(DB.id).name);DB.on('done')}else{DB.t=nx;dbGo('edit')}}
+  else if(a==='back')dbGo('list')});
+ $('dbBody').addEventListener('change',e=>{if(e.target.id==='dbName'){const k=DK.save(DB.id,{name:e.target.value});e.target.value=k.name}});
+ $('dbBody').addEventListener('keydown',e=>{if(e.target.id==='dbName'&&e.key==='Enter')e.target.blur()});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||$('stdBuilder').hidden)return;if(!$('dbSwap').hidden){e.preventDefault();e.stopImmediatePropagation();$('dbSwap').hidden=true}else if(DB.view!=='list'){e.preventDefault();e.stopImmediatePropagation();dbGo('list')}},true);
+ $('stdLevelSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('stdLevel').value=b.dataset.lv;dbRender()});
 }
 function stdOpenBuilder(){
   S.token++;clearInterval(S.timer);S.phase='idle';$('overlay').hidden=true;$('forfeitOverlay').hidden=true;closeDiscardPile();updateForfeitButton();
-  stdSel=new Set(stdLoadDeck());stdFilt='all';
   const names=Object.keys(C.PRESETS);
-  $('stdAi').innerHTML='<option value="rand">Random preset</option>'+names.map((n,i)=>'<option value="'+i+'">'+esc(n)+'</option>').join('')+'<option value="none">Plain cards (no effects)</option>';
-  stdBuilderRender();$('stdBuilder').hidden=false;$('stdBuilder').scrollTop=0}
+  $('stdAi').innerHTML='<option value="rand">Random deck</option>'+names.map((n,i)=>'<option value="'+i+'">'+esc((DK.STYLES.find(s=>DK.same(s.cards,C.PRESETS[n].map(C.parse)))||{name:n}).name)+'</option>').join('')+'<option value="none">Plain cards (no effects)</option>';
+  $('stdBuilder').hidden=false;dbGo('list')}
 function stdStartMatch(){stdEmblems(false);
-  const list=[...stdSel];if(!C.validDeck(list))return;
-  if(!STD_CP)try{localStorage.setItem(STD_KEY,JSON.stringify(list))}catch(e){}
+  const list=stdDeck();
   const names=Object.keys(C.PRESETS),a=$('stdAi').value;let ai=[],nm='Plain cards';
   if(a!=='none'){const i=a==='rand'?Math.floor(Math.random()*names.length):+a;nm=names[i];ai=C.PRESETS[nm].map(C.parse)}
-  if(STD_CP){try{localStorage.setItem(STD_CP_DECK,JSON.stringify(list))}catch(e){}ai=STD_CP.boss;nm=STD_CP.name}
+  if(STD_CP){ai=STD_CP.boss;nm=STD_CP.name}
   STD.mine=C.mask(list);STD.theirs=C.mask(ai);STD.theirName=nm;STD.level=STD_CP?STD_CP.level:$('stdLevel').value;
   $('stdBuilder').hidden=true;newGame()}
 function stdFillHelp(){
@@ -483,36 +496,25 @@ function stdLearnSetup(){
 }
 /* lesson 9: the real deck builder with a 3-step guide on top */
 function stdLearnDeck(){
- TUT.k=9;$('stdTitle').textContent='LESSON 9 / 9';$('stdBack').textContent='◂ LESSONS';$('stdBack').href='./tutorial.html#lessons';
- const intro=document.querySelector('.std-intro');if(intro)intro.innerHTML='Your deck always has all 30 cards. Here you choose which ones have their effect on.';
- const G=document.createElement('div');G.className='std-guide';document.querySelector('.std-step').before(G);const done=[false,false,false];
- const draw=()=>{G.innerHTML='<b>YOUR DECK</b><ul class="tc-checks">'+['Tap a ready-made deck','Turn one effect off, then turn one on','Press SAVE DECK'].map((t,i)=>'<li class="'+(done[i]?'ok':'')+'"><i></i><span>'+t+'</span></li>').join('')+'</ul>';
-  document.querySelectorAll('.tut-pulse').forEach(e=>e.classList.remove('tut-pulse'));if(done[0]&&done[1])$('stdStart').classList.add('tut-pulse')};
- let off=false;draw();
- $('stdPresets').addEventListener('click',e=>{if(e.target.closest('.std-pt')){done[0]=true;off=false;draw()}},true);
- $('stdRows').addEventListener('click',e=>{const b=e.target.closest('.std-row');if(!b||b.disabled)return;const on=b.classList.contains('on');if(on)off=true;else if(off&&!b.classList.contains('std-full'))done[1]=true;draw()},true);
- return ()=>{done[2]=true;draw();TUT.save();TUT.sheet('result ok','ALL LESSONS COMPLETE','<p>Your deck is saved. It is used in every Standard match.</p><h3>YOU LEARNED</h3><ul class="ts-list"><li>Up to 9 Tier 1, 6 Tier 2 and 3 Tier 3 effects</li><li>All other cards play as plain cards</li></ul>',[['PLAY STANDARD ▶',()=>{location.href='./standard.html?lv=easy'},'primary'],['CAMPAIGN',()=>{location.href='./campaign.html'}],['LESSON LIST',()=>{location.href=TUT.home}]])}}
+ TUT.k=9;$('stdBack').textContent='◂ LESSONS';$('stdBack').href='./tutorial.html#lessons';
+ const G=document.createElement('div');G.className='std-guide';$('dbBody').before(G);let n=0;const steps=['Tap NEW DECK','Pick a play style','Tap EDIT, then change 1 card'];
+ const draw=()=>{G.innerHTML='<b>LESSON 9 / 9 · YOUR DECK</b><ul class="tc-checks">'+steps.map((t,i)=>'<li class="'+(i<n?'ok':'')+'"><i></i><span>'+t+'</span></li>').join('')+'</ul>'};draw();
+ DB.on=w=>{if(n===0&&w==='new')n=1;else if(n===1&&w==='style')n=2;else if(n===2&&/^(on|off|swap|fill)$/.test(w)){n=3;TUT.save();setTimeout(()=>TUT.sheet('result ok','ALL LESSONS COMPLETE','<p>Your deck is saved in MY DECKS. You can make up to '+DK.MAX+'.</p><h3>YOU LEARNED</h3><ul class="ts-list"><li>A deck has up to 3 gold, 6 purple and 9 blue effect cards</li><li>All other cards play as plain cards</li><li>Every change saves by itself</li></ul>',[['PLAY STANDARD ▶',()=>{location.href='./standard.html?go=1&lv=easy'},'primary'],['CAMPAIGN',()=>{location.href='./campaign.html'}],['LESSON LIST',()=>{location.href=TUT.home}]]),900)}draw()}}
 function stdInit(){
   $('overlay').hidden=true;window.__STD={STD,S,render,C,objOf,sync:stdSync,ask:stdAsk,over:stdGameOver};   // test hook (test build only)
-  $('showTutorialGame').textContent='★ EFFECTS';$('dialogBack').textContent='← DECK BUILDER';$('backToMenu').textContent='☰ CHANGE DECK / LEVEL';
+  $('showTutorialGame').textContent='★ EFFECTS';$('dialogBack').textContent='← MY DECKS';$('backToMenu').textContent='☰ CHANGE DECK / LEVEL';
   $('showTutorialGame').addEventListener('click',()=>{if(STD.g)stdFillHelp()},true);
   stdBuilderWire();
   $('stdStart').addEventListener('click',stdStartMatch);$('stdDemoMe').addEventListener('click',()=>stdDemo777(0));$('stdDemoAi').addEventListener('click',()=>stdDemo777(1));
   if(STD_CP){document.body.classList.add('std-cp');
-    $('stdTitle').textContent='CAMPAIGN · '+STD_CP.name;$('stdTitle').insertAdjacentHTML('afterend','<p class="std-cpsub">TIER '+(STD_CP.t+1)+' · MATCH '+(STD_CP.m+1)+' · AI '+STD_CP.level.toUpperCase()+'</p>');
-    const intro=document.querySelector('.std-intro');if(intro)intro.innerHTML='Turn on effects for the cards you have <b>crafted</b> (up to 9 Tier 1, 6 Tier 2, 3 Tier 3). Locked cards play as plain cards. The boss uses its own suit\'s effect cards.';$('stdStepN').textContent='2';
     $('stdBack').textContent='◂ CAMPAIGN';$('stdBack').href='./campaign.html';
     const toCp=e=>{e.preventDefault();e.stopImmediatePropagation();location.href='./campaign.html'};
     for(const id of ['dialogBack','startButton'])$(id).addEventListener('click',toCp,true);
     $('dialogBack').textContent='← CAMPAIGN';$('startButton').textContent='★ BACK TO CAMPAIGN';$('backToMenu').textContent='☰ CHANGE DECK'}
-  else if(STD_LEARN===9||new URLSearchParams(location.search).get('deck')==='1'){let learned=null;/* YOUR DECK (from the menu's DECK BUILDER): edit and save only */
-    document.body.classList.add('std-deckonly');$('stdTitle').textContent='YOUR DECK';
-    const intro=document.querySelector('.std-intro');if(intro)intro.innerHTML='This is the deck you play in <b>Standard</b>. All 30 cards are always in it: choose which ones have their effect on (up to 9 Tier 1, 6 Tier 2, 3 Tier 3).';
-    $('stdStepN').textContent='2';$('stdBack').textContent='◂ MENU';$('stdBack').href='./index.html';
-    $('stdStart').textContent='✓ SAVE DECK';
-    $('stdStart').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();const list=[...stdSel];if(!C.validDeck(list))return;
-      try{localStorage.setItem(STD_KEY,JSON.stringify(list))}catch(err){}if(learned)learned();else location.href='./index.html'},true);
-    if(STD_LEARN)stdLearnSetup();if(STD_LEARN===9)learned=stdLearnDeck()}
+  else if(STD_LEARN===9||new URLSearchParams(location.search).get('deck')==='1'){/* MY DECKS from the menu: make and pick decks; PLAY goes to the menu's play screen */
+    DB.ctx=STD_LEARN?'learn':'deck';$('stdBack').textContent='◂ MENU';$('stdBack').href='./index.html';
+    $('stdStart').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem('184.menu.mode',JSON.stringify({mode:'standard',type:'normal'}))}catch(err){}location.href='./index.html#play'},true);
+    if(STD_LEARN){stdLearnSetup();stdLearnDeck()}}
   else{const lv=new URLSearchParams(location.search).get('lv');if(lv&&/^(easy|normal|expert)$/.test(lv))$('stdLevel').value=lv}
   stdTipInit();stdLogInit();if(STD_LEARN&&STD_LEARN<9){stdLearnSetup();TUT.start(STD_LEARN)}else{stdOpenBuilder();if(!STD_CP&&/[?&]go=1(&|$)/.test(location.search))stdStartMatch()}}   // go=1: straight from the menu with the saved deck
 //@@NEWGAME

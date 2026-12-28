@@ -503,12 +503,13 @@ body.tut-mode{--fixed:476px}
 .hx-modes [data-mode=campaign],.hx-play[data-mode=campaign]{--mc:#ff9a3d}.hx-modes [data-mode=classic],.hx-play[data-mode=classic]{--mc:#ff7a59}.hx-modes [data-mode=standard],.hx-play[data-mode=standard]{--mc:#3aa8ff}
 .hx-modes b{font-weight:400;font-size:14px;letter-spacing:.01em}.hx-modes small{font-size:9.5px;color:var(--c-mute)}
 .hx-modes [aria-selected=true]{background:var(--mc);color:#1b0d22;transform:translateY(3px);box-shadow:0 0 0 3px var(--c-line),0 0 0 6px #fff7e8}.hx-modes [aria-selected=true] small{color:#1b0d22}
-.hx-panel{display:flex;flex-direction:column;gap:12px;min-height:290px;padding:14px;border-radius:14px;background:#160d2c;box-shadow:0 0 0 3px var(--c-line)}
+.hx-panel{display:flex;flex-direction:column;gap:12px;min-height:294px;padding:14px;border-radius:14px;background:#160d2c;box-shadow:0 0 0 3px var(--c-line)}
 .hx-h{display:flex;align-items:center;gap:10px}.hx-h p{flex:1;margin:0;font-size:12px;line-height:1.5;color:var(--c-ink);text-align:left}
 .hx-type{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#0c0614}
 .hx-type button{min-height:50px;border:0;border-radius:9px;background:transparent;color:var(--c-mute);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.hx-type b{font-weight:400;font-size:14px}.hx-type small{font-size:9.5px}
 .hx-type [aria-pressed=true]{background:var(--c-gold);color:#1b0d22}
-.hx-deck{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 12px;border-radius:10px;background:#2c2152;color:var(--c-ink);text-decoration:none;font-size:12px}.hx-deck span,.hx-deck i{font-style:normal;font-size:10px;color:var(--c-mute)}.hx-deck b{flex:1;font-weight:400;text-align:left}.hx-deck i{color:var(--c-gold)}
+.hx-deck{display:flex;gap:6px}.hx-deck a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:50px;padding:4px 8px;border-radius:10px;background:#2c2152;color:var(--c-ink);text-decoration:none}.hx-deck b{font-weight:400;font-size:14px;color:var(--c-gold)}.hx-deck small{font-size:9.5px;color:var(--c-mute)}
+.hx-deck button{width:48px;border:0;border-radius:10px;background:#2c2152;color:var(--c-ink);font:400 16px/1 var(--pf);cursor:pointer}
 .hx-panel .menu-note{margin:0;font-size:12px;line-height:1.6;color:var(--c-gold)}
 .hx-camp p{margin:0 0 12px;font-size:12px;color:var(--c-gold);text-align:left}#hxBoss{display:grid;gap:12px}
 #hxBoss div{display:grid;grid-template-columns:104px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:10.5px;text-align:left}#hxBoss b{font-weight:400;text-align:right}#hxBoss i{height:12px;border-radius:4px;background:#0c0614;overflow:hidden}#hxBoss u{display:block;height:100%;background:var(--bc)}
@@ -591,7 +592,7 @@ body.tut-mode{--fixed:476px}
 <button type="button" class="hx-plq play" data-go="play"><b>PLAY</b><small>Campaign · Classic · Standard</small></button>
 <a href="./tutorial.html" id="menuTutorial" class="hx-plq learn"><b>TUTORIAL</b><small id="menuTutorialSub">0 / 5 lessons</small><span id="menuTutorialBadge" class="mb-badge" hidden>START HERE</span></a>
 <div class="hx-shelf"><h2>DECK BUILDER</h2>
-<a href="./standard.html?deck=1" id="hubYourDeck" class="hx-drw deck"><b>YOUR DECK</b><small id="hubDeckInfo">Choose your effect cards</small><span class="hx-tiers" id="hubDeckMeters"></span></a>
+<a href="./standard.html?deck=1" id="hubYourDeck" class="hx-drw deck"><b>MY DECKS</b><small id="hubDeckInfo">Make and pick decks</small><span class="hx-tiers" id="hubDeckMeters"></span></a>
 <a href="./campaign.html#craft" id="menuCraft" class="hx-drw craft"><b>CRAFTING</b><small id="menuCraftSub">0 / 30 effect cards</small><span class="hx-tiers" id="hubStars" aria-label="Your stars"><span class="t1">★ <b>0</b></span><span class="t2">★ <b>0</b></span><span class="t3">★ <b>0</b></span></span></a></div>
 </div>
 <a id="hubNext" class="hx-quest" href="./tutorial.html"><span>NEXT STEP</span><b id="hubNextT">LEARN THE BASICS</b><small id="hubNextS">5 short lessons</small></a>
@@ -606,7 +607,7 @@ body.tut-mode{--fixed:476px}
 <div class="hx-camp" id="hxCamp"><p id="menuCampaignSub">0 / 30 matches</p><div id="hxBoss"></div></div>
 <div class="hx-type" id="hxType" role="group" aria-label="Match type"><button type="button" data-type="rank"><b>RANK</b><small>Online</small></button><button type="button" data-type="normal"><b>NORMAL</b><small>VS AI</small></button></div>
 <div id="hxLevel"><div class="difficulty-options" role="group" aria-label="AI difficulty"><button type="button" class="difficulty-option selected" data-difficulty="easy" aria-pressed="true"><b>EASY</b><span class="dmeter" aria-hidden="true"><i class="on"></i><i></i><i></i></span><small>Plays at random</small></button><button type="button" class="difficulty-option" data-difficulty="medium" aria-pressed="false"><b>MEDIUM</b><span class="dmeter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><small>Picks strong cards</small></button><button type="button" class="difficulty-option" data-difficulty="hard" aria-pressed="false"><b>SUXVAT</b><span class="dmeter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Calculates odds, reads habits</small></button></div><select id="aiDifficulty" class="screen-only" aria-label="Difficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Suxvat</option></select></div>
-<a id="hxDeck" class="hx-deck" href="./standard.html?deck=1"><span>DECK</span><b id="hxDeckName"></b><i>CHANGE</i></a>
+<div id="hxDeck" class="hx-deck"><button type="button" data-step="-1" aria-label="Previous deck">◂</button><a href="./standard.html?deck=1"><b id="hxDeckName"></b><small id="hxDeckN"></small></a><button type="button" data-step="1" aria-label="Next deck">▸</button></div>
 <div id="hxLock"><p id="menuLockNote" class="menu-note" hidden>Finish the 5 Classic lessons to unlock ranked matches.</p></div>
 <p id="hubStdRankNote" class="menu-note" hidden>Standard ranked matches are coming soon. Play NORMAL for now.</p>
 </div></div>
@@ -1642,7 +1643,7 @@ function stdJackpot(w,token){return new Promise(res=>{
   const k=document.getElementById('menuCraftSub');if(k)k.textContent=owned+' / 30 effect cards';
   const cb=document.getElementById('menuCraft');if(cb&&(st[0]>=20||st[1]>=10||st[2]>=6)&&owned<30){const bd=document.createElement('span');bd.className='mb-badge';bd.textContent='READY';bd.title='You have enough stars to craft';cb.append(bd)}}
 }());
-</script><script src="./std-core.js?v=20261129r"></script>
+</script><script src="./std-core.js?v=20261129r"></script><script src="./decks.js?v=1"></script>
 <script>/* menu v5: HOME = one box (PLAY · TUTORIAL · DECK BUILDER shelf) + quest line + account / ranking;
    PLAY = pick a mode, pick RANK / NORMAL, one big PLAY button */
 (function(){
@@ -1677,12 +1678,10 @@ function stdJackpot(w,token){return new Promise(res=>{
  function nextMatch(c){const cl=c.cleared||{},order=['rock','paper','scissors'];const last=(c.playing||'').split('-')[0];
   if(order.includes(last)){order.splice(order.indexOf(last),1);order.unshift(last)}
   for(const b of order)for(let t=1;t<=3;t++)for(let m=1;m<=NM[t-1];m++){if(!cl[b+'-'+t+'-'+m])return {b,t,m}}return null}
- function deckInfo(){const X=window.Std184;let l=null;try{l=JSON.parse(localStorage.getItem('bbk.std.deck.v1')||'null')}catch(e){}
-  if(!X)return;let name=null;if(!Array.isArray(l)||!X.validDeck(l)){const n0=Object.keys(X.PRESETS)[0];l=X.PRESETS[n0].map(X.parse);name=n0}
-  else{const key=l.slice().sort((a,b)=>a-b).join(',');for(const n of Object.keys(X.PRESETS)){if(X.PRESETS[n].map(X.parse).sort((a,b)=>a-b).join(',')===key)name=n}}
-  const lim=X.limits(l),cnt=[0,0,0];for(const c of l)cnt[X.tier(c)]++;
-  $('hubDeckInfo').textContent=$('hxDeckName').textContent=name?name.toUpperCase():'CUSTOM DECK';
+ function deckInfo(){const X=window.Std184,D=window.Decks184;if(!X||!D)return;const k=D.active(),n=D.all().length,lim=X.limits(k.cards),cnt=[0,0,0];for(const c of k.cards)cnt[X.tier(c)]++;
+  $('hubDeckInfo').textContent=$('hxDeckName').textContent=k.name;$('hxDeckN').textContent=n+' deck'+(n>1?'s':'')+' · tap to edit';document.querySelectorAll('#hxDeck [data-step]').forEach(b=>b.hidden=n<2);
   $('hubDeckMeters').innerHTML=[0,1,2].map(t=>'<span class="t'+(t+1)+'">★ <b>'+cnt[t]+'/'+lim[t]+'</b></span>').join('')}
+ document.querySelectorAll('#hxDeck [data-step]').forEach(b=>b.addEventListener('click',()=>{Decks184.step(+b.dataset.step);deckInfo()}));
  function refresh(){
   const c=camp(),st=c.stars||[0,0,0],owned=Object.keys(c.owned||{}).filter(k=>c.owned[k]>0).length,cleared=Object.keys(c.cleared||{}).length;
   const ready=(st[0]>=20||st[1]>=10||st[2]>=6)&&owned<30;
