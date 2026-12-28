@@ -325,7 +325,7 @@ body{padding:8px 12px 12px}
 .hub-next:focus-visible{box-shadow:0 0 0 3px var(--c-line),0 0 0 6px #fff,0 6px 0 6px var(--c-line)}
 .hub-panel{display:flex;flex-direction:column;gap:10px;margin-top:4px;animation:hubIn .22s steps(4)}
 .hub-panel[hidden]{display:none!important}
-@keyframes hubIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes hubFade{from{opacity:0}}@keyframes hubIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .hub-h{margin:6px 2px -2px;font-size:10px;letter-spacing:.16em;color:var(--c-mute)}
 .hub .big-btn.camp{position:relative;min-height:92px;padding-left:96px;text-align:left;align-items:flex-start;justify-content:center}
 .hub .big-btn.camp>span:not(.cb-art):not(.mb-badge){font-size:22px}
@@ -487,6 +487,7 @@ body.tut-mode{--fixed:476px}
 .hx-main{padding:26px 22px 20px}
 .hx-plq{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:100%;min-height:84px;padding:12px;border:0;border-radius:14px;background:var(--bc);color:#1b0d22;font:inherit;text-align:center;text-decoration:none;cursor:pointer;position:relative;box-shadow:0 0 0 3px var(--c-line),0 6px 0 3px var(--c-line),inset 0 -6px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.28)}
 .hx-plq.play{--bc:var(--c-coral);min-height:112px}.hx-plq.learn{--bc:var(--c-gold)}
+.hx-plq.lead{--bc:#5fd6a4;display:none}
 .hx-plq b{font-weight:400;font-size:25px;letter-spacing:.06em;line-height:1}.hx-plq.play b{font-size:40px}.hx-plq small{font-size:11px;line-height:1.4}
 .hx-plq .mb-badge{position:absolute;top:-10px;right:12px}
 .hx-shelf{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;border-radius:14px;background:#160d2c;box-shadow:inset 0 4px 0 #0c0614,0 0 0 3px var(--c-line)}
@@ -529,7 +530,9 @@ body.tut-mode{--fixed:476px}
 #menuPane :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(min-width:1000px) and (orientation:landscape){
  #overlay:has(#menuPane:not([hidden])) .dialog{width:min(1120px,100%)!important}
- #menuPane .hx-home{grid-template-columns:minmax(0,1fr) 500px minmax(0,1fr);gap:34px;align-items:end}.hx-main{grid-column:2;grid-row:1}.hx-quest{grid-column:1;grid-row:1}.hx-side{grid-column:3;grid-row:1;grid-template-columns:1fr}
+ #menuPane .hx-home{width:540px;margin:0 auto;animation-name:hubFade}/* no transform here: it would pull the fixed profile box out of its corner */.hx-main{gap:15px!important;padding:22px 20px 20px}
+ .hx-quest,#menuBoard{display:none!important}.hx-plq.lead{display:flex}.hx-plq.play{min-height:104px}.hx-plq.learn,.hx-plq.lead{min-height:74px}
+ .hx-side{position:fixed;top:14px;right:16px;z-index:3;width:276px;display:block}
  #menuPane .hx-play{width:560px;margin:0 auto}
 }
 @media (max-height:700px) and (orientation:portrait) and (max-width:599px){
@@ -624,6 +627,7 @@ body.tut-mode{--fixed:476px}
 <div class="hx-shelf"><h2>DECK BUILDER</h2>
 <a href="./standard.html?deck=1" id="hubYourDeck" class="hx-drw deck"><b>MY DECKS</b><small id="hubDeckInfo">Make and pick decks</small><span class="hx-tiers" id="hubDeckMeters"></span></a>
 <a href="./campaign.html#craft" id="menuCraft" class="hx-drw craft"><b>CRAFTING</b><small id="menuCraftSub">0 / 30 effect cards</small><span class="hx-tiers" id="hubStars" aria-label="Your stars"><span class="t1">★ <b>0</b></span><span class="t2">★ <b>0</b></span><span class="t3">★ <b>0</b></span></span></a></div>
+<button type="button" id="menuBoardBig" class="hx-plq lead"><b>LEADERBOARD</b><small>Top ranked players</small></button>
 </div>
 <a id="hubNext" class="hx-quest" href="./tutorial.html"><span>NEXT STEP</span><b id="hubNextT">LEARN THE BASICS</b><small id="hubNextS">5 short lessons</small></a>
 <div class="hx-side"><div id="accountBar" class="account-bar"></div><button type="button" id="menuBoard" class="hx-rank">RANKING</button></div>
@@ -1729,4 +1733,4 @@ function stdJackpot(w,token){return new Promise(res=>{
  refresh();if(window.BBK&&BBK.onChange)BBK.onChange(refresh);window.addEventListener('pageshow',refresh);
 }());
 </script>
-<script>if(window.BBK){BBK.mount(document.getElementById('accountBar'));}document.getElementById('menuBoard').addEventListener('click',function(){if(window.BBK)BBK.openLeaderboard()});</script><script src="./fit.js?v=20261229a"></script><script src="./ui-scale.js?v=3"></script></body></html>
+<script>if(window.BBK){BBK.mount(document.getElementById('accountBar'));}document.getElementById('menuBoard').addEventListener('click',function(){if(window.BBK)BBK.openLeaderboard()});document.getElementById('menuBoardBig').addEventListener('click',function(){if(window.BBK)BBK.openLeaderboard()});</script><script src="./fit.js?v=20261229a"></script><script src="./ui-scale.js?v=4"></script></body></html>

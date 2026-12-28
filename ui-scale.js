@@ -4,7 +4,7 @@
   const vis = (e) => e && !e.hidden && e.getClientRects().length > 0;
   function target() {
     const m = document.getElementById('menuPane'), d = document.querySelector('#overlay .dialog');
-    if (vis(m)) { const home = !document.querySelector('.hub-scr[data-screen="home"]').hidden; return { el: d, wide: home ? 1150 : 600, tall: 540, measure: true }; }
+    if (vis(m)) { const home = !document.querySelector('.hub-scr[data-screen="home"]').hidden; return { el: d, wide: home ? 620 : 600, tall: 540, measure: true }; }
     const c = document.querySelector('.cp'); if (c) return { el: c, wide: 1050, wideH: 690, tall: 590, tallH: 860 };
     const s = document.querySelector('.std-builder:not([hidden]) .std-panel'); if (s) return { el: s, wide: 900, wideH: 720, tall: 640, tallH: 900 };
     const t = document.querySelector('#app.crt-wrap'); if (t) return { el: t, wide: 1080, wideH: 720, tall: 460, tallH: 900 };
