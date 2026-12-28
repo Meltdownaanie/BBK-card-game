@@ -421,7 +421,8 @@ body{padding:8px 12px 12px}
 .hs-x{align-self:center}
 @media (prefers-reduced-motion:reduce){.hub-scr,.hs-box{animation:none}}
 .hs-go .big-btn.std{--bc:#3aa8ff;--bd:#2a74c4}
-#overlay:has(.hub-scr[data-screen="home"][hidden]) .emblems,#overlay:has(.hub-scr[data-screen="home"][hidden]) #dialogText{display:none!important}
+#overlay:has(.hub-scr[data-screen="home"][hidden]) #dialogText{display:none!important}
+@media(max-height:839px){#overlay:has(.hub-scr[data-screen="home"][hidden]) .emblems{display:none!important}}
 #overlay:has(.hub-scr[data-screen="home"][hidden]) .dialog h1{font-size:clamp(30px,9vw,44px)!important;padding:6px 18px 4px!important}
 @media (prefers-reduced-motion:reduce){.hub-bg .fc{animation:none;bottom:auto;top:calc(10% + var(--s)*50%)}#overlay:has(#menuPane:not([hidden])) .dialog h1,#overlay:has(#menuPane:not([hidden])) .emblems .mini,.hub-next .hn-go,.hub-panel{animation:none}}
 </style>
@@ -470,14 +471,60 @@ body.tut-mode{--fixed:476px}
 @media(min-width:900px){.tcoach{height:112px}.tcoach p{font-size:12px}.tc-checks li{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.ts-box{animation:none}}
 </style>
-<style>/* menu: text only, no extra art */
-#overlay:has(#menuPane:not([hidden])) .emblems{display:none!important}
-#overlay:has(#menuPane:not([hidden])) .dialog{justify-content:safe center;min-height:100dvh}
-#overlay:has(.hub-scr[data-screen="home"][hidden]) .dialog{justify-content:flex-start!important}
-#menuPane .hub-big,#menuPane .hub-big.play{grid-template-columns:minmax(0,1fr) auto;padding-left:20px}
-#menuPane .big-btn.camp{padding-left:20px}
-#menuPane .hub-ico{width:auto;height:40px;padding:0 14px;color:var(--c-ink);font:400 11px/1 var(--pf);letter-spacing:.06em}
-#menuPane .bbk-avatar{display:none}
+<style>/* ===== menu v5 ===== */
+.hx-box{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px 16px;border-radius:20px;
+ background:linear-gradient(var(--c-gold),var(--c-gold)) 9px 9px/12px 12px,linear-gradient(var(--c-gold),var(--c-gold)) calc(100% - 9px) 9px/12px 12px,linear-gradient(var(--c-gold),var(--c-gold)) 9px calc(100% - 9px)/12px 12px,linear-gradient(var(--c-gold),var(--c-gold)) calc(100% - 9px) calc(100% - 9px)/12px 12px,linear-gradient(#3d2b6e,#271a49);background-repeat:no-repeat;
+ box-shadow:0 0 0 4px var(--c-line),0 9px 0 4px var(--c-line),inset 0 0 0 4px #5a4596}
+.hx-box>*{position:relative}
+#menuPane [hidden]{display:none!important}
+#menuPane .hx-home{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.hx-main{padding:26px 22px 20px}
+.hx-plq{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:100%;min-height:84px;padding:12px;border:0;border-radius:14px;background:var(--bc);color:#1b0d22;font:inherit;text-align:center;text-decoration:none;cursor:pointer;position:relative;box-shadow:0 0 0 3px var(--c-line),0 6px 0 3px var(--c-line),inset 0 -6px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.28)}
+.hx-plq.play{--bc:var(--c-coral);min-height:112px}.hx-plq.learn{--bc:var(--c-gold)}
+.hx-plq b{font-weight:400;font-size:25px;letter-spacing:.06em;line-height:1}.hx-plq.play b{font-size:40px}.hx-plq small{font-size:11px;line-height:1.4}
+.hx-plq .mb-badge{position:absolute;top:-10px;right:12px}
+.hx-shelf{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;border-radius:14px;background:#160d2c;box-shadow:inset 0 4px 0 #0c0614,0 0 0 3px var(--c-line)}
+.hx-shelf h2{grid-column:1/-1;margin:2px 0 0;text-align:center;font:400 13px/1 var(--pf);letter-spacing:.1em;color:var(--c-gold)}
+.hx-drw{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:14px 6px 10px;border-radius:11px;background:var(--bc);color:#1b0d22;text-decoration:none;text-align:center;box-shadow:0 0 0 3px var(--c-line),0 5px 0 3px var(--c-line),inset 0 -5px 0 rgba(0,0,0,.18)}
+.hx-drw.deck{--bc:#3aa8ff}.hx-drw.craft{--bc:var(--c-lilac)}
+.hx-drw>b{font-weight:400;font-size:15px;letter-spacing:.03em;line-height:1}.hx-drw small{font-size:10px;line-height:1.3}
+.hx-drw .mb-badge{position:absolute;top:-9px;right:-3px}
+.hx-tiers{display:flex;gap:3px;width:100%}.hx-tiers span{flex:1;min-width:0;padding:6px 0;border-radius:6px;background:#160d2c;font-size:10px;line-height:1;white-space:nowrap}.hx-tiers b{font-weight:400;color:#fff7e8}
+.hx-tiers .t1{color:#6fb8ff}.hx-tiers .t2{color:#c79bff}.hx-tiers .t3{color:var(--c-gold)}
+.hx-quest{display:grid;gap:5px;padding:12px 14px;border-radius:12px;background:#f4e3bd;color:#2a1838;text-decoration:none;text-align:left;box-shadow:0 0 0 3px var(--c-line),0 5px 0 3px var(--c-line),inset 0 0 0 3px #d9b978}
+.hx-quest span{font-size:10px;letter-spacing:.1em;color:#96521a}.hx-quest b{font-weight:400;font-size:15px;line-height:1.2}.hx-quest small{font-size:10.5px;line-height:1.4}
+.hx-side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:stretch}
+.hx-side .account-bar{margin:0;min-width:0}.hx-side .bbk-avatar{display:none}
+.hx-rank{min-height:50px;width:auto!important;margin:0!important;padding:0 16px;border:0;border-radius:12px;background:#2c2152;color:var(--c-ink);font:400 12px/1 var(--pf);letter-spacing:.06em;cursor:pointer;box-shadow:0 0 0 3px var(--c-line),0 5px 0 3px var(--c-line)}
+/* play */
+.hx-play{gap:16px!important}
+.hx-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.hx-modes button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:8px 2px;border:0;border-radius:12px;background:#1d1238;color:var(--mc);font:inherit;cursor:pointer;box-shadow:0 0 0 3px var(--c-line),0 5px 0 3px var(--c-line),inset 0 6px 0 var(--mc)}
+.hx-modes [data-mode=campaign],.hx-play[data-mode=campaign]{--mc:#ff9a3d}.hx-modes [data-mode=classic],.hx-play[data-mode=classic]{--mc:#ff7a59}.hx-modes [data-mode=standard],.hx-play[data-mode=standard]{--mc:#3aa8ff}
+.hx-modes b{font-weight:400;font-size:14px;letter-spacing:.01em}.hx-modes small{font-size:9.5px;color:var(--c-mute)}
+.hx-modes [aria-selected=true]{background:var(--mc);color:#1b0d22;transform:translateY(3px);box-shadow:0 0 0 3px var(--c-line),0 0 0 6px #fff7e8}.hx-modes [aria-selected=true] small{color:#1b0d22}
+.hx-panel{display:flex;flex-direction:column;gap:12px;min-height:290px;padding:14px;border-radius:14px;background:#160d2c;box-shadow:0 0 0 3px var(--c-line)}
+.hx-h{display:flex;align-items:center;gap:10px}.hx-h p{flex:1;margin:0;font-size:12px;line-height:1.5;color:var(--c-ink);text-align:left}
+.hx-type{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#0c0614}
+.hx-type button{min-height:50px;border:0;border-radius:9px;background:transparent;color:var(--c-mute);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.hx-type b{font-weight:400;font-size:14px}.hx-type small{font-size:9.5px}
+.hx-type [aria-pressed=true]{background:var(--c-gold);color:#1b0d22}
+.hx-deck{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 12px;border-radius:10px;background:#2c2152;color:var(--c-ink);text-decoration:none;font-size:12px}.hx-deck span,.hx-deck i{font-style:normal;font-size:10px;color:var(--c-mute)}.hx-deck b{flex:1;font-weight:400;text-align:left}.hx-deck i{color:var(--c-gold)}
+.hx-panel .menu-note{margin:0;font-size:12px;line-height:1.6;color:var(--c-gold)}
+.hx-camp p{margin:0 0 12px;font-size:12px;color:var(--c-gold);text-align:left}#hxBoss{display:grid;gap:12px}
+#hxBoss div{display:grid;grid-template-columns:104px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:10.5px;text-align:left}#hxBoss b{font-weight:400;text-align:right}#hxBoss i{height:12px;border-radius:4px;background:#0c0614;overflow:hidden}#hxBoss u{display:block;height:100%;background:var(--bc)}
+#hxBoss .rock{--bc:var(--c-hammer)}#hxBoss .paper{--bc:var(--c-paper)}#hxBoss .scissors{--bc:var(--c-scissors)}
+.hx-go{display:flex;justify-content:center;margin-top:-30px;position:relative;z-index:2}
+.hx-go>*{display:flex!important;align-items:center;justify-content:center;width:auto!important;min-width:200px;min-height:72px;margin:0!important;padding:0 28px!important;border:0!important;border-radius:36px!important;background:var(--c-gold)!important;color:#1b0d22!important;font:400 27px/1 var(--pf)!important;letter-spacing:.08em;text-decoration:none;cursor:pointer;box-shadow:0 0 0 4px var(--c-line),0 8px 0 4px var(--c-line),inset 0 -7px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.4)!important}
+.hx-go #hubStdRank{background:#463a6a!important;color:#cdbfe8!important;font-size:16px!important;cursor:not-allowed}
+.hx-play .hx-box{padding:28px 18px 46px}
+.hx-plq:hover,.hx-drw:hover,.hx-quest:hover,.hx-rank:hover,.hx-go>:not(:disabled):hover{filter:brightness(1.08)}
+.hx-plq:active,.hx-drw:active,.hx-quest:active,.hx-rank:active,.hx-go>:not(:disabled):active{transform:translateY(4px)}
+#menuPane :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(min-width:1000px){
+ #overlay:has(#menuPane:not([hidden])) .dialog{width:min(1120px,100%)!important}
+ #menuPane .hx-home{grid-template-columns:minmax(0,1fr) 500px minmax(0,1fr);gap:34px;align-items:end}.hx-main{grid-column:2;grid-row:1}.hx-quest{grid-column:1;grid-row:1}.hx-side{grid-column:3;grid-row:1;grid-template-columns:1fr}
+ #menuPane .hx-play{width:560px;margin:0 auto}
+}
 .hp-float{font-family:var(--pf)!important;font-weight:400!important}
 </style>
 </head><body>
@@ -539,37 +586,32 @@ body.tut-mode{--fixed:476px}
 <div class="pile-overlay" id="pileOverlay" hidden><section class="pile-dialog" role="dialog" aria-modal="true" aria-labelledby="pileTitle"><div class="pile-header"><button type="button" class="secondary" id="closeDiscard">← BACK</button><h3 id="pileTitle">🗑 YOUR DISCARD PILE</h3></div><p>These are your permanently discarded cards. The discard pile is never reshuffled. Once all playable cards are gone, the player with more HP wins.</p><div class="pile-cards" id="discardCards"></div></section></div>
 <div class="overlay" id="overlay"><div class="dialog"><button type="button" id="dialogBack" class="secondary top-back">← MAIN MENU</button><h1 id="dialogTitle"><span class="h">1</span><span class="p">8</span><span class="s">4</span></h1><div class="emblems" aria-hidden="true"><span class="mini hammer"><img class="px suit-img" src="./icons/hammer.png?v=20261105e" width="28" height="28" alt="" draggable="false"><b>1</b></span><span class="mini paper"><img class="px suit-img" src="./icons/paper.png?v=20261105e" width="28" height="28" alt="" draggable="false"><b>8</b></span><span class="mini scissors"><img class="px suit-img" src="./icons/scissors.png?v=20261105e" width="28" height="28" alt="" draggable="false"><b>4</b></span></div><p id="dialogText">CARD DUEL</p>
 <div id="menuPane" class="pane hub">
-<button type="button" id="menuBoard" class="hub-ico">RANKING</button>
-<section class="hub-scr" data-screen="home" aria-label="Main menu">
-<a id="hubNext" class="hub-next" href="./tutorial.html"><span class="hn-k">NEXT STEP</span><b id="hubNextT">LEARN THE BASICS</b><small id="hubNextS">5 short lessons · about 5 minutes</small><span class="hn-go" aria-hidden="true">▶</span></a>
-<button type="button" class="hub-big play" data-go="play"><span class="hb-t"><b>PLAY</b><small>Campaign · Classic · Standard</small></span><span class="hb-arr" aria-hidden="true">▸</span></button>
-<a href="./tutorial.html" id="menuTutorial" class="hub-big learn"><span class="hb-t"><b>TUTORIAL</b><small id="menuTutorialSub">0 / 5 lessons</small></span><span id="menuTutorialBadge" class="mb-badge" hidden>START HERE</span><span class="hb-arr" aria-hidden="true">▸</span></a>
-<button type="button" class="hub-big deck" data-go="deck"><span class="hb-t"><b>DECK BUILDER</b><small id="hubDeckSub">Your deck · Crafting</small></span><i class="tb-dot" id="hubCraftDot" hidden></i><span class="hb-arr" aria-hidden="true">▸</span></button>
-<div id="accountBar" class="account-bar"></div>
+<section class="hub-scr hx-home" data-screen="home" aria-label="Main menu">
+<div class="hx-box hx-main">
+<button type="button" class="hx-plq play" data-go="play"><b>PLAY</b><small>Campaign · Classic · Standard</small></button>
+<a href="./tutorial.html" id="menuTutorial" class="hx-plq learn"><b>TUTORIAL</b><small id="menuTutorialSub">0 / 5 lessons</small><span id="menuTutorialBadge" class="mb-badge" hidden>START HERE</span></a>
+<div class="hx-shelf"><h2>DECK BUILDER</h2>
+<a href="./standard.html?deck=1" id="hubYourDeck" class="hx-drw deck"><b>YOUR DECK</b><small id="hubDeckInfo">Choose your effect cards</small><span class="hx-tiers" id="hubDeckMeters"></span></a>
+<a href="./campaign.html#craft" id="menuCraft" class="hx-drw craft"><b>CRAFTING</b><small id="menuCraftSub">0 / 30 effect cards</small><span class="hx-tiers" id="hubStars" aria-label="Your stars"><span class="t1">★ <b>0</b></span><span class="t2">★ <b>0</b></span><span class="t3">★ <b>0</b></span></span></a></div>
+</div>
+<a id="hubNext" class="hx-quest" href="./tutorial.html"><span>NEXT STEP</span><b id="hubNextT">LEARN THE BASICS</b><small id="hubNextS">5 short lessons</small></a>
+<div class="hx-side"><div id="accountBar" class="account-bar"></div><button type="button" id="menuBoard" class="hx-rank">RANKING</button></div>
 </section>
-<section class="hub-scr" data-screen="play" aria-label="Play" hidden>
+<section class="hub-scr hx-play" data-screen="play" aria-label="Play" hidden>
 <div class="hub-top"><button type="button" class="hub-back" data-go="home">◂ MENU</button><h2>PLAY</h2></div>
-<a href="./campaign.html" id="menuCampaign" class="big-btn camp"><span>CAMPAIGN</span><small id="menuCampaignSub">3 bosses · win stars · craft effect cards</small><span class="mb-badge">NEW</span></a>
-<div class="hub-mode classic"><div class="hm-h"><b>CLASSIC</b><small>Plain cards · 100 HP</small><a class="hm-q" href="./tutorial.html#classic" aria-label="Classic rules">?</a></div>
-<div class="hm-btns"><a href="./online.html" id="menuOnline" class="hm-b rank"><b>RANK</b><small id="hubClassicRankS">Online · ranked</small></a><button type="button" class="hm-b normal" data-normal="classic"><b>NORMAL</b><small>VS AI</small></button></div>
-<p id="menuLockNote" class="menu-note" hidden>Finish the 5 Classic lessons to unlock ranked matches.</p></div>
-<div class="hub-mode standard"><div class="hm-h"><b>STANDARD</b><small>Effect cards · 150 HP</small><a class="hm-q" href="./tutorial.html#standard" aria-label="Standard rules">?</a></div>
-<div class="hm-btns"><button type="button" class="hm-b rank soon" id="hubStdRank"><b>RANK</b><small>Coming soon</small></button><button type="button" class="hm-b normal" data-normal="standard"><b>NORMAL</b><small>VS AI</small></button></div>
-<p id="hubStdRankNote" class="menu-note" hidden>Standard ranked matches are coming soon. Play NORMAL against the AI for now.</p></div>
+<div class="hx-box">
+<div class="hx-modes" role="tablist" aria-label="Game mode"><button type="button" role="tab" data-mode="campaign"><b>CAMPAIGN</b><small>3 bosses</small></button><button type="button" role="tab" data-mode="classic"><b>CLASSIC</b><small>Plain cards</small></button><button type="button" role="tab" data-mode="standard"><b>STANDARD</b><small>Effect cards</small></button></div>
+<div class="hx-panel" role="tabpanel">
+<div class="hx-h"><p id="hxDesc"></p><a id="hxQ" class="hm-q" href="./tutorial.html#classic" aria-label="Rules">?</a></div>
+<div class="hx-camp" id="hxCamp"><p id="menuCampaignSub">0 / 30 matches</p><div id="hxBoss"></div></div>
+<div class="hx-type" id="hxType" role="group" aria-label="Match type"><button type="button" data-type="rank"><b>RANK</b><small>Online</small></button><button type="button" data-type="normal"><b>NORMAL</b><small>VS AI</small></button></div>
+<div id="hxLevel"><div class="difficulty-options" role="group" aria-label="AI difficulty"><button type="button" class="difficulty-option selected" data-difficulty="easy" aria-pressed="true"><b>EASY</b><span class="dmeter" aria-hidden="true"><i class="on"></i><i></i><i></i></span><small>Plays at random</small></button><button type="button" class="difficulty-option" data-difficulty="medium" aria-pressed="false"><b>MEDIUM</b><span class="dmeter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><small>Picks strong cards</small></button><button type="button" class="difficulty-option" data-difficulty="hard" aria-pressed="false"><b>SUXVAT</b><span class="dmeter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Calculates odds, reads habits</small></button></div><select id="aiDifficulty" class="screen-only" aria-label="Difficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Suxvat</option></select></div>
+<a id="hxDeck" class="hx-deck" href="./standard.html?deck=1"><span>DECK</span><b id="hxDeckName"></b><i>CHANGE</i></a>
+<div id="hxLock"><p id="menuLockNote" class="menu-note" hidden>Finish the 5 Classic lessons to unlock ranked matches.</p></div>
+<p id="hubStdRankNote" class="menu-note" hidden>Standard ranked matches are coming soon. Play NORMAL for now.</p>
+</div></div>
+<div class="hx-go"><a href="./campaign.html" id="menuCampaign">PLAY</a><a href="./online.html" id="menuOnline">PLAY</a><button type="button" id="menuAI">PLAY</button><a href="./standard.html" id="menuStandard">PLAY</a><button type="button" id="hubStdRank" disabled>COMING SOON</button></div>
 </section>
-<section class="hub-scr" data-screen="deck" aria-label="Deck builder" hidden>
-<div class="hub-top"><button type="button" class="hub-back" data-go="home">◂ MENU</button><h2>DECK BUILDER</h2></div>
-<a href="./standard.html?deck=1" id="hubYourDeck" class="hub-big yourdeck"><span class="hb-t"><b>YOUR DECK</b><small id="hubDeckInfo">Choose which cards have their effect on</small></span><span class="hb-arr" aria-hidden="true">▸</span>
-<span class="hub-meters" id="hubDeckMeters" aria-hidden="true"></span></a>
-<a href="./campaign.html#craft" id="menuCraft" class="hub-big craft"><span class="hb-t"><b>CRAFTING</b><small id="menuCraftSub">0 / 30 effect cards</small></span><span class="hb-arr" aria-hidden="true">▸</span>
-<span class="hub-stars" id="hubStars" aria-label="Your stars"><span class="b"><i>★</i><b>0</b></span><span class="p"><i>★</i><b>0</b></span><span class="g"><i>★</i><b>0</b></span></span></a>
-<p class="hub-note">YOUR DECK is used in Standard. Crafted cards can have their effect on in Campaign. Win Campaign matches to earn stars.</p>
-</section>
-<div class="hub-sheet" id="hubLevel" hidden><div class="hs-back" data-close></div><div class="hs-box" role="dialog" aria-modal="true" aria-labelledby="hubLevelT">
-<p class="mn-h" id="hubLevelT">CLASSIC · VS AI · PICK A LEVEL</p>
-<div class="difficulty-options" role="group" aria-label="AI difficulty"><button type="button" class="difficulty-option selected" data-difficulty="easy" aria-pressed="true"><b>EASY</b><span class="dmeter" aria-hidden="true"><i class="on"></i><i></i><i></i></span><small>Plays at random</small></button><button type="button" class="difficulty-option" data-difficulty="medium" aria-pressed="false"><b>MEDIUM</b><span class="dmeter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><small>Picks strong cards</small></button><button type="button" class="difficulty-option" data-difficulty="hard" aria-pressed="false"><b>SUXVAT</b><span class="dmeter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><small>Calculates odds, reads habits</small></button></div><select id="aiDifficulty" class="screen-only" aria-label="Difficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Suxvat</option></select>
-<div class="hs-go"><button type="button" id="menuAI" class="big-btn coral"><span>PLAY CLASSIC</span><small>No effects · 100 HP</small></button><a href="./standard.html" id="menuStandard" class="big-btn std"><span>PLAY STANDARD</span><small>Pick your deck, then play</small></a></div>
-<button type="button" class="hub-back hs-x" data-close>CANCEL</button></div></div>
 </div>
 <div id="aiPane" class="pane" hidden>
 <a href="./online.html" id="practiceDone" class="primary" hidden>▶ GO TO MULTIPLAYER</a>
@@ -1590,7 +1632,7 @@ function stdJackpot(w,token){return new Promise(res=>{
 </script>
 <script>/* menu: Standard opens with the level chosen here; campaign / craft show saved progress */
 (function(){const lv={easy:'easy',medium:'normal',hard:'expert'},std=document.getElementById('menuStandard');
- function setLv(){const b=document.querySelector('.difficulty-option.selected');if(std&&b)std.href='./standard.html?lv='+(lv[b.dataset.difficulty]||'expert')}
+ function setLv(){const b=document.querySelector('.difficulty-option.selected');if(std&&b)std.href='./standard.html?go=1&lv='+(lv[b.dataset.difficulty]||'expert')}
  document.querySelectorAll('.difficulty-option').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('184.menu.lv',b.dataset.difficulty)}catch(e){}setTimeout(setLv,0)}));
  {let v=null;try{v=localStorage.getItem('184.menu.lv')}catch(e){}const ob=v&&document.querySelector('.difficulty-option[data-difficulty="'+v+'"]');if(ob&&!ob.classList.contains('selected')&&!/[?&](practice|lesson)=/.test(location.search))ob.click()}
  setLv();
@@ -1601,27 +1643,34 @@ function stdJackpot(w,token){return new Promise(res=>{
   const cb=document.getElementById('menuCraft');if(cb&&(st[0]>=20||st[1]>=10||st[2]>=6)&&owned<30){const bd=document.createElement('span');bd.className='mb-badge';bd.textContent='READY';bd.title='You have enough stars to craft';cb.append(bd)}}
 }());
 </script><script src="./std-core.js?v=20261129r"></script>
-<script>/* menu v4 (owner's map): HOME = PLAY · TUTORIAL · DECK BUILDER; PLAY = Campaign + Classic/Standard (RANK · NORMAL); DECK BUILDER = Your deck + Crafting */
+<script>/* menu v5: HOME = one box (PLAY · TUTORIAL · DECK BUILDER shelf) + quest line + account / ranking;
+   PLAY = pick a mode, pick RANK / NORMAL, one big PLAY button */
 (function(){
- const $=id=>document.getElementById(id),scr=[...document.querySelectorAll('.hub-scr')],SCR=['home','play','deck'];
- function show(n,focus){if(!SCR.includes(n))n='home';scr.forEach(x=>x.hidden=x.dataset.screen!==n);closeLv();
-  const o=$('overlay');if(o)o.scrollTop=0;
-  if(focus){const f=document.querySelector('.hub-scr[data-screen="'+n+'"] '+(n==='home'?'.hub-big':'.hub-back'));if(f)f.focus({preventScroll:true})}}
- function go(n){const h=n==='home'?'':'#'+n;if(location.hash!==h){if(h)location.hash=n;else history.pushState(null,'',location.pathname+location.search)}show(n,true)}
- window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'home',true));
- document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.go;if(n==='home'&&location.hash){history.back();return}go(n)}));
- show(location.hash.slice(1)||'home');
- /* level sheet for NORMAL (vs AI) */
- let lastBtn=null;
- function openLv(mode,btn){lastBtn=btn;const sh=$('hubLevel');sh.dataset.mode=mode;$('hubLevelT').textContent=(mode==='classic'?'CLASSIC':'STANDARD')+' · VS AI · PICK A LEVEL';
-  $('menuAI').hidden=mode!=='classic';$('menuStandard').hidden=mode!=='standard';sh.hidden=false;
-  const sel=sh.querySelector('.difficulty-option.selected')||sh.querySelector('.difficulty-option');if(sel)sel.focus()}
- function closeLv(){const sh=$('hubLevel');if(!sh||sh.hidden)return;sh.hidden=true;if(lastBtn)lastBtn.focus({preventScroll:true})}
- document.querySelectorAll('[data-normal]').forEach(b=>b.addEventListener('click',()=>openLv(b.dataset.normal,b)));
- document.querySelectorAll('#hubLevel [data-close]').forEach(b=>b.addEventListener('click',closeLv));
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('hubLevel').hidden){e.preventDefault();closeLv()}});
- $('menuAI').addEventListener('click',()=>{$('hubLevel').hidden=true});
- $('hubStdRank').addEventListener('click',()=>{const n=$('hubStdRankNote');n.hidden=!n.hidden});
+ const $=id=>document.getElementById(id),scr=[...document.querySelectorAll('.hub-scr')];
+ const at=()=>location.hash==='#play'?'play':'home';
+ function show(focus){const n=at();scr.forEach(x=>x.hidden=x.dataset.screen!==n);const o=$('overlay');if(o)o.scrollTop=0;
+  if(focus){const f=document.querySelector(n==='home'?'.hx-plq.play':'.hx-modes [aria-selected="true"]');if(f)f.focus({preventScroll:true})}}
+ let pushed=false;
+ window.addEventListener('hashchange',()=>show(true));
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.go==='play'){pushed=true;location.hash='play'}else if(pushed){pushed=false;history.back()}else{history.replaceState(null,'',location.pathname+location.search);show(true)}}));
+ show();
+ /* play screen: the last mode and match type are remembered */
+ const INFO={campaign:'Beat 3 bosses. Win stars to craft effect cards.',classic:'Plain cards. 100 HP. Pure tactics.',standard:'Cards with stars have effects. 150 HP.'};
+ const sel={mode:'classic',type:'normal'};try{const v=JSON.parse(localStorage.getItem('184.menu.mode')||'{}');if(INFO[v.mode])sel.mode=v.mode;if(v.type==='rank')sel.type='rank'}catch(e){}
+ const lessons=()=>{try{return window.BBK?BBK.tutorial.get():0}catch(e){return 0}};
+ function pick(){const m=sel.mode,t=m==='campaign'?'':sel.type,locked=lessons()<5;
+  document.querySelectorAll('.hx-modes [data-mode]').forEach(b=>{const on=b.dataset.mode===m;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  document.querySelectorAll('.hx-type [data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===sel.type));
+  document.querySelector('.hx-play').dataset.mode=m;$('hxDesc').textContent=INFO[m];$('hxQ').href='./tutorial.html#'+m;
+  $('hxCamp').hidden=m!=='campaign';$('hxType').hidden=m==='campaign';$('hxLevel').hidden=t!=='normal';$('hxDeck').hidden=!(m==='standard'&&t==='normal');
+  $('hxLock').hidden=!(m==='classic'&&t==='rank');$('hubStdRankNote').hidden=!(m==='standard'&&t==='rank');
+  const go=m==='campaign'?'menuCampaign':t==='rank'?(m==='classic'?'menuOnline':'hubStdRank'):m==='classic'?'menuAI':'menuStandard';
+  document.querySelectorAll('.hx-go>*').forEach(b=>b.hidden=b.id!==go);
+  const on=$('menuOnline');on.textContent=locked?'GO TO LESSONS':'PLAY';on.href=locked?'./tutorial.html':'./online.html'}
+ const save=()=>{try{localStorage.setItem('184.menu.mode',JSON.stringify(sel))}catch(e){}pick()};
+ const tabs=[...document.querySelectorAll('.hx-modes [data-mode]')];
+ tabs.forEach((b,i)=>{b.addEventListener('click',()=>{sel.mode=b.dataset.mode;save()});b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const n=tabs[(i+d+3)%3];sel.mode=n.dataset.mode;save();n.focus()})});
+ document.querySelectorAll('.hx-type [data-type]').forEach(b=>b.addEventListener('click',()=>{sel.type=b.dataset.type;save()}));
  /* progress: NEXT STEP, deck info, stars */
  const BOSS={rock:'HAMMER BOSS',paper:'PAPER BOSS',scissors:'SCISSORS BOSS'},NM=[4,3,3];
  const camp=()=>{let c=null;try{c=JSON.parse(localStorage.getItem('184.campaign.v1')||'null')}catch(e){}return c||{stars:[0,0,0],owned:{},cleared:{}}};
@@ -1632,8 +1681,8 @@ function stdJackpot(w,token){return new Promise(res=>{
   if(!X)return;let name=null;if(!Array.isArray(l)||!X.validDeck(l)){const n0=Object.keys(X.PRESETS)[0];l=X.PRESETS[n0].map(X.parse);name=n0}
   else{const key=l.slice().sort((a,b)=>a-b).join(',');for(const n of Object.keys(X.PRESETS)){if(X.PRESETS[n].map(X.parse).sort((a,b)=>a-b).join(',')===key)name=n}}
   const lim=X.limits(l),cnt=[0,0,0];for(const c of l)cnt[X.tier(c)]++;
-  $('hubDeckInfo').textContent=(name?name.toUpperCase()+' · ':'CUSTOM · ')+l.length+' effect card'+(l.length===1?'':'s')+' on';
-  $('hubDeckMeters').innerHTML=[0,1,2].map(t=>'<span class="m t'+(t+1)+'"><b>'+'★'.repeat(t+1)+' '+cnt[t]+'/'+lim[t]+'</b><span>'+Array.from({length:lim[t]},(_,i)=>'<i'+(i<cnt[t]?' class="f"':'')+'></i>').join('')+'</span></span>').join('')}
+  $('hubDeckInfo').textContent=$('hxDeckName').textContent=name?name.toUpperCase():'CUSTOM DECK';
+  $('hubDeckMeters').innerHTML=[0,1,2].map(t=>'<span class="t'+(t+1)+'">★ <b>'+cnt[t]+'/'+lim[t]+'</b></span>').join('')}
  function refresh(){
   const c=camp(),st=c.stars||[0,0,0],owned=Object.keys(c.owned||{}).filter(k=>c.owned[k]>0).length,cleared=Object.keys(c.cleared||{}).length;
   const ready=(st[0]>=20||st[1]>=10||st[2]>=6)&&owned<30;
@@ -1641,8 +1690,7 @@ function stdJackpot(w,token){return new Promise(res=>{
   let sd=[];try{sd=JSON.parse(localStorage.getItem('184.tutorial.std')||'[]');if(!Array.isArray(sd))sd=[]}catch(e){}
   const sn=Math.min(9,sd.length);
   $('hubStars').querySelectorAll('b').forEach((b,i)=>b.textContent=st[i]||0);
-  $('hubCraftDot').hidden=!ready;$('hubDeckSub').textContent=ready?'Your deck · Crafting · you can craft!':'Your deck · Crafting · '+owned+' / 30 crafted';
-  $('menuOnline').classList.toggle('locked',n<5);$('hubClassicRankS').textContent=n<5?'Locked · finish lessons':'Online · ranked';
+  $('hxBoss').innerHTML=['rock','paper','scissors'].map(b=>{const k=Object.keys(c.cleared||{}).filter(x=>x.startsWith(b+'-')).length;return '<div class="'+b+'"><span>'+BOSS[b]+'</span><i><u style="width:'+k*10+'%"></u></i><b>'+k+' / 10</b></div>'}).join('');pick();
   deckInfo();
   let T,S,H;
   if(n<5){T=n===0?'LEARN THE BASICS':'CLASSIC LESSON '+(n+1)+' / 5';S=n===0?'5 short lessons · then ranked opens':'Finish the basics to unlock ranked';H=n===4?'./index.html?practice=1':'./index.html?lesson='+(n+1)}

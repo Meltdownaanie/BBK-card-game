@@ -508,13 +508,13 @@ function stdInit(){
   else if(STD_LEARN===9||new URLSearchParams(location.search).get('deck')==='1'){let learned=null;/* YOUR DECK (from the menu's DECK BUILDER): edit and save only */
     document.body.classList.add('std-deckonly');$('stdTitle').textContent='YOUR DECK';
     const intro=document.querySelector('.std-intro');if(intro)intro.innerHTML='This is the deck you play in <b>Standard</b>. All 30 cards are always in it: choose which ones have their effect on (up to 9 Tier 1, 6 Tier 2, 3 Tier 3).';
-    $('stdStepN').textContent='2';$('stdBack').textContent='◂ MENU';$('stdBack').href='./index.html#deck';
+    $('stdStepN').textContent='2';$('stdBack').textContent='◂ MENU';$('stdBack').href='./index.html';
     $('stdStart').textContent='✓ SAVE DECK';
     $('stdStart').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();const list=[...stdSel];if(!C.validDeck(list))return;
-      try{localStorage.setItem(STD_KEY,JSON.stringify(list))}catch(err){}if(learned)learned();else location.href='./index.html#deck'},true);
+      try{localStorage.setItem(STD_KEY,JSON.stringify(list))}catch(err){}if(learned)learned();else location.href='./index.html'},true);
     if(STD_LEARN)stdLearnSetup();if(STD_LEARN===9)learned=stdLearnDeck()}
   else{const lv=new URLSearchParams(location.search).get('lv');if(lv&&/^(easy|normal|expert)$/.test(lv))$('stdLevel').value=lv}
-  stdTipInit();stdLogInit();if(STD_LEARN&&STD_LEARN<9){stdLearnSetup();TUT.start(STD_LEARN)}else stdOpenBuilder()}
+  stdTipInit();stdLogInit();if(STD_LEARN&&STD_LEARN<9){stdLearnSetup();TUT.start(STD_LEARN)}else{stdOpenBuilder();if(!STD_CP&&/[?&]go=1(&|$)/.test(location.search))stdStartMatch()}}   // go=1: straight from the menu with the saved deck
 //@@NEWGAME
 async function newGame(){
  S.token++;clearInterval(S.timer);C.setSeed((Date.now()^Math.floor(Math.random()*1e9))|0);
