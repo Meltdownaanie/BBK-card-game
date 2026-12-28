@@ -420,6 +420,78 @@ function stdFillHelp(){
   const intro=document.querySelector('#tutorialOverlay .tutorial-intro');if(intro)intro.textContent='Cards with stars have their effect on: 1 blue star = Tier 1, 2 purple stars = Tier 2, 3 gold stars = Tier 3. Hold a card (or hover) to read its effect. Effects trigger right after their slot is decided (a direct hit on an empty slot counts as a win), in order slot 1 → 2 → 3, winner before loser. Damage is totalled after slot 3.';
   const guide=document.querySelector('#tutorialOverlay .tutorial-guide');if(!guide)return;
   guide.innerHTML='<h3 class="std-help-h">YOUR EFFECT CARDS</h3>'+mk(0)+'<h3 class="std-help-h">AI EFFECT CARDS ('+esc(STD.theirName)+')</h3>'+mk(1)+'<h3 class="std-help-h">KEYWORDS</h3><dl class="std-kw">'+C.KEYWORDS.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+(STD.lastLog.length?'<h3 class="std-help-h">LAST ROUND EFFECTS</h3>'+STD.lastLog.map(e=>'<p class="std-help-log">'+stdLine(e).html+'</p>').join(''):'')}
+/* ---------- Standard lessons (standard.html?learn=1..9): one scripted round each on the real Standard board, inside the tutorial frame of index.html (TUT) ---------- */
+const STD_LEARN=(()=>{const m=location.search.match(/[?&]learn=([1-9])(&|$)/);return m?+m[1]:0})();
+function stdLearnSetup(){
+ const P=C.parse,id=c=>ORDER[C.S(c)]+'-'+C.N(c),sid=n=>'0-'+id(P(n)),fired=(log,p,n)=>log.some(e=>e.p===p&&e.c===P(n)&&!/effect lost/.test(e.t||''));
+ const box=n=>{const c=P(n);return '<div class="t-fx t'+(C.tier(c)+1)+'">'+tutCard(objOf(0,c))+'<div><small>'+esc(C.FX[c][0]).toUpperCase()+'</small>'+stdGrpHTML(c)+stdFxText(C.FX[c][1])+'</div></div>'};
+ const L=(o)=>Object.assign({faceUp:true},o,{sol:o.sol&&o.sol.map(sid)});
+ TUT.total=9;TUT.mode='STANDARD';TUT.home='./tutorial.html#lessons';TUT.read=new Set();
+ TUT.label=function(){return 'LESSON '+this.k+' / 9'};
+ TUT.dots=function(){return Array.from({length:9},(_,i)=>'<i class="'+(i+1<this.k?'d':i+1===this.k?'c':'')+'"></i>').join('')};
+ TUT.allow=function(){return this.state==='play'&&this.k!==1};
+ TUT.L={
+  1:L({name:'EFFECT CARDS',fx:['H0','P5','H9'],hand:['H0','H9','P4','P5','S2'],bfx:[],opp:['S4','H6','P2'],bhand:['H5','P7'],
+    brief:()=>'<p>Standard is Classic with <b>effect cards</b>. You start with <b>150 HP</b>.</p><div class="t-line">'+['H0','P5','H9','P4'].map(n=>'<span>'+tutCard(objOf(0,P(n)))+'<small>'+(n==='P4'?'PLAIN':'TIER '+(C.tier(P(n))+1))+'</small></span>').join('')+'</div><p><b>Stars</b> mean the card has an effect. More stars, stronger effect. No stars: a plain card.</p>',goal:'Read the 3 star cards in your hand.',
+    checks:()=>[['Read Hammer 0 (1 star)',TUT.read.has(P('H0'))],['Read Paper 5 (2 stars)',TUT.read.has(P('P5'))],['Read Hammer 9 (3 stars)',TUT.read.has(P('H9'))]],text:()=>matchMedia('(hover:none)').matches?'Hold your finger on a star card.':'Move the mouse over a star card.'}),
+  2:L({name:'WIN SLOT',fx:['H4'],hand:['H4','P9','S8','H1','P0'],hp:110,bfx:[],opp:['S2','H3','P1'],bhand:['H6','P4'],sol:['H4','P9','S8'],
+    brief:()=>box('H4')+'<p>A <b>WIN SLOT</b> effect fires right after that card wins its slot.</p>',goal:'Win a slot with Hammer 4 to heal.',
+    checks:pv=>[['Hammer 4 wins its slot',pv.win('hammer-4')]],text:()=>'You have 110 HP. Hammer beats Scissors.',
+    ok:(c,g,log)=>fired(log,0,'H4'),good:(c)=>'You dealt '+c.dmg[1]+' damage, so Hammer 4 healed '+c.heal[0]+' HP.',bad:()=>'Hammer 4 did not win its slot, so its effect did not fire.',learn:['WIN SLOT: the card must win its slot','Healing stops at 150 HP']}),
+  3:L({name:'LOSE SLOT',fx:['H3'],hand:['H3','H0','P1','S2','P0'],bfx:[],opp:['P9','S8','H7'],bhand:['H5','P4'],sol:['H3','H0','P1'],
+    brief:()=>box('H3')+'<p>A <b>LOSE SLOT</b> effect fires when that card loses its slot. Let it lose on purpose.</p>',goal:'Take 0 damage this round.',
+    checks:pv=>{const t=Math.max(0,pv.take-(pv.lose('hammer-3')?9:0));return [['Hammer 3 loses its slot',pv.lose('hammer-3')],['Take 0 damage ('+(pv.n<3?'–':t)+')',pv.n===3&&t===0]]},text:()=>'Win 2 slots. Hammer 3 soaks up the third.',
+    ok:(c,g,log)=>fired(log,0,'H3')&&c.dmg[0]===0,good:()=>'Hammer 3 lost its slot and stopped the damage.',bad:(c,log)=>fired(log,0,'H3')?'Hammer 3 fired, but you still took '+c.dmg[0]+' damage. Win the other 2 slots.':'Hammer 3 did not lose its slot, so its effect did not fire. Paper beats Hammer.',learn:['LOSE SLOT: the card must lose its slot','Use it where you would lose anyway']}),
+  4:L({name:'DRAW & SEARCH',fx:['P3','H1'],hand:['P3','H1','S5','H6','P8'],bfx:[],opp:['H2','S0','P4'],bhand:['H5','S9'],sol:['P3','H1','S5'],
+    brief:()=>box('P3')+box('H1')+'<p><b>Draw</b> takes random cards. <b>Search</b> takes the card you want.</p>',goal:'Fire both effects in one round.',
+    checks:pv=>[['Paper 3 wins its slot',pv.win('paper-3')],['Hammer 1 wins its slot',pv.win('hammer-1')]],text:()=>'Both are WIN SLOT effects.',
+    ok:(c,g,log)=>fired(log,0,'P3')&&fired(log,0,'H1'),good:()=>'2 new cards went to your hand. One of them is Hammer 7.',bad:(c,log)=>(fired(log,0,'P3')?'Only Paper 3 fired.':fired(log,0,'H1')?'Only Hammer 1 fired.':'No effect fired.')+' Both cards must win their slots.',learn:['Draw: random cards from your deck','Search: a chosen card from your deck','Call: like Search, but also in your discard pile']}),
+  5:L({name:'SLOT ORDER',fx:['P5'],hand:['P5','P9','S4','S1','P0'],bfx:['S6'],opp:['H2','S6','P3'],bhand:['H7','P6'],sol:['P5','S1','S4'],
+    brief:()=>box('P5')+'<p>Effects fire in order: <b>slot 1, then 2, then 3</b>. In each slot the winner goes first.</p><p>The enemy has a star card in slot 2. Its effect makes you discard.</p>',goal:'Block the enemy effect before it fires.',
+    checks:pv=>{const i=pv.at('paper-5');return [['Paper 5 wins its slot',pv.win('paper-5')],['Paper 5 is before slot 2',i===0]]},text:()=>'Which slot fires before slot 2?',
+    ok:(c,g,log)=>!fired(log,1,'S6'),good:()=>'Paper 5 fired first in slot 1, so Scissors 6 was blocked.',bad:(c,log)=>fired(log,0,'P5')?'Paper 5 fired too late. Scissors 6 in slot 2 went first.':'Paper 5 did not win its slot, so nothing was blocked. Paper beats Hammer.',learn:['Slot 1 fires first, slot 3 last','An early effect can change the later slots']}),
+  6:L({name:'DISCARD COUNTER',fx:['S9','S3'],hand:['S9','S3','P6','H0','H2'],bfx:[],opp:['P2','P5','H1'],bhand:['H5','S4'],sol:['S9','S3','P6'],
+    brief:()=>box('S9')+box('S3')+'<p>Your <b>discard counter</b> goes up when your effects discard cards. Some cards turn it into damage.</p>',goal:'Give Scissors 3 a bonus of +3 damage.',
+    checks:pv=>{const a=pv.at('scissors-9'),b=pv.at('scissors-3');return [['Scissors 9 wins its slot',pv.win('scissors-9')],['Scissors 3 wins a later slot',pv.win('scissors-3')&&a>=0&&b>a]]},text:()=>'Fill the counter first, then use it.',
+    ok:(c,g,log)=>{const a=log.findIndex(e=>e.p===0&&e.c===P('S9')),b=log.findIndex(e=>e.p===0&&e.c===P('S3'));return a>=0&&b>a},good:()=>'Scissors 9 raised your counter to 3. Scissors 3 then added +3 damage.',bad:(c,log)=>fired(log,0,'S3')?'Scissors 3 fired while your counter was still 0. Scissors 9 must win an earlier slot.':'Scissors 3 did not win its slot. Scissors beats Paper.',learn:['Your own effects raise the counter','Build it first, spend it after']}),
+  7:L({name:'DAMAGE × 2',fx:['S5'],hand:['S5','P8','H9','S0','P0'],bfx:[],opp:['P1','H2','S3'],bhand:['H5','P4'],bhp:40,sol:['S5','P8','H9'],
+    brief:()=>box('S5')+'<p>It doubles the <b>whole round</b>, not only its own slot. The +5 for winning all 3 slots is doubled too.</p>',goal:'The enemy has 40 HP. Finish it this round.',
+    checks:pv=>{const d=pv.deal*(pv.win('scissors-5')?2:1);return [['Scissors 5 wins its slot',pv.win('scissors-5')],['Deal 40 damage ('+d+' / 40)',d>=40]]},text:()=>'Win all 3 slots with big gaps.',
+    ok:(c,g)=>g.hp[1]<=0,good:c=>c.dmg[1]+' damage. The enemy is out.',bad:(c,log)=>fired(log,0,'S5')?'Doubled, but only '+c.dmg[1]+' damage. Win all 3 slots with your biggest gaps.':'Scissors 5 did not win its slot, so nothing was doubled. Scissors beats Paper.',learn:['× 2 counts for every slot of the round','Save it for a round you win big']}),
+  8:L({name:'YOUR CHOICE',fx:['S7'],hand:['S7','H4','P6','S1','H0'],bfx:['H9'],opp:['P3','S2','H5'],bhand:['P1','S6'],sol:['S7','H4','P6'],
+    brief:()=>box('S7')+'<p>Some effects let <b>you choose a card</b>. A window opens during the round.</p><p>The enemy still has <b>Hammer 9</b> (3 stars) in its deck.</p>',goal:'Discard the enemy Hammer 9.',
+    checks:pv=>[['Scissors 7 wins its slot',pv.win('scissors-7')],['Choose Hammer 9',false]],soft:1,text:()=>'Win with Scissors 7, then pick Hammer 9 in the window.',
+    ok:(c,g)=>g.disc[1].includes(P('H9')),good:()=>'You looked at the enemy deck and removed its best card.',bad:(c,log)=>fired(log,0,'S7')?'You discarded another card. Pick Hammer 9 in the window.':'Scissors 7 did not win its slot, so no window opened. Scissors beats Paper.',learn:['Tap a card in the window, then confirm','HIDE lets you look at the board first']})
+ };
+ TUT.start=function(k,again){
+  if(k===9){location.href='./standard.html?learn=9';return}
+  const Z=this.L[k];this.enter(k);this.read.clear();S.token++;clearInterval(S.timer);S.timer=null;stdTipHide();document.querySelectorAll('.std-fxlog,.std-flytag,.fx-trig').forEach(e=>e.remove());$('stdModal').hidden=true;$('stdBuilder').hidden=true;$('overlay').hidden=true;closeDiscardPile();
+  const mine=Z.hand.map(P),row=Z.opp.map(P),bh=Z.bhand.map(P),all=[...Array(30).keys()];
+  OBJ[0]={};OBJ[1]={};STD.fxNew.clear();STD.h9show=[false,false];STD.anim++;STD.mine=C.mask(Z.fx.map(P));STD.theirs=C.mask(Z.bfx.map(P));STD.theirName='Training bot';STD.level='easy';STD.lastLog=[];STD.hist=[];STD.ctx=null;STD.rows=null;STD.lossPick=null;C.setSeed(184+k);
+  const g=STD.g=C.newGame(STD.mine,STD.theirs);g.hand=[mine.slice(),row.concat(bh)];g.deck=[all.filter(c=>!mine.includes(c)),all.filter(c=>!row.includes(c)&&!bh.includes(c))];g.disc=[[],[]];g.hp=[Z.hp||C.MAXHP,Z.bhp||C.MAXHP];
+  Object.assign(S,{messUp:[false,false],phase:'dealing',round:1,target:null,result:null,canPick:false,pickIdx:[null,null],history:[],playerObservations:[],difficulty:'easy',dragId:null,nextDraws:[1,1],roundHpStart:g.hp.slice(),kiantsBonus:null,slots:[[null,null,null],[null,null,null]]});S.animateHand.clear();resetStats();S.stats.fx=[0,0];S.stats.drawn=[0,0];
+  $('difficultyStatus').textContent='STANDARD · TRAINING';$('comboCelebration').hidden=true;stdSync();S.slots[1]=row.map(c=>objOf(1,c));S.hand[1]=S.hand[1].filter(o=>!S.slots[1].includes(o));S.duration=roundTime();S.phase='plan';
+  renderHistory();renderPreviousRound();render();if(again)this.play();else this.brief()};
+ TUT.save=function(){try{let b=JSON.parse(localStorage.getItem('184.tutorial.std')||'[]');if(!Array.isArray(b))b=[];if(!b.includes(this.k)){b.push(this.k);localStorage.setItem('184.tutorial.std',JSON.stringify(b))}}catch(e){}};
+ TUT.nextAct=function(){return ['NEXT LESSON ▶',()=>this.start(this.k+1),'primary']};
+ TUT.stdDone=function(ctx,log){const Z=this.L[this.k],g=STD.g,ok=!!Z.ok(ctx,g,log);this.finish(ok,ok?Z.good(ctx,log):Z.bad(ctx,log),ok?Z.learn:[])};
+ /* lesson 1: reading a star card (hold, or mouse over) ticks its goal */
+ const show0=stdTipShow;stdTipShow=function(card){const r=show0.apply(this,arguments);if(TUT.on&&TUT.k===1&&TUT.state==='play'&&card&&card.closest&&card.closest('#hand')&&card.classList.contains('fx')){const m=String(card.dataset.id).split('-');TUT.read.add(ORDER.indexOf(m[1])*10+ +m[2]);TUT.after();
+   if(TUT.L[1].checks().every(c=>c[1])&&!TUT.wait1){TUT.wait1=true;const tok=S.token,t=setInterval(()=>{if(tok!==S.token){clearInterval(t);TUT.wait1=false;return}if(!stdTip.card){clearInterval(t);TUT.wait1=false;TUT.finish(true,'You can read any star card this way, during any match.',['The first line says WHEN the effect fires','The text says WHAT it does','You can read the enemy star cards too'])}},250);setTimeout(()=>{if(tok===S.token&&TUT.wait1){stdTipHide()}},3500)}}return r};
+ $('tutBack').hidden=false;$('tutBack').addEventListener('click',()=>{location.href=TUT.home});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();location.href=TUT.home}},true);
+}
+/* lesson 9: the real deck builder with a 3-step guide on top */
+function stdLearnDeck(){
+ TUT.k=9;$('stdTitle').textContent='LESSON 9 / 9';$('stdBack').textContent='◂ LESSONS';$('stdBack').href='./tutorial.html#lessons';
+ const intro=document.querySelector('.std-intro');if(intro)intro.innerHTML='Your deck always has all 30 cards. Here you choose which ones have their effect on.';
+ const G=document.createElement('div');G.className='std-guide';document.querySelector('.std-step').before(G);const done=[false,false,false];
+ const draw=()=>{G.innerHTML='<b>YOUR DECK</b><ul class="tc-checks">'+['Tap a ready-made deck','Turn one effect off, then turn one on','Press SAVE DECK'].map((t,i)=>'<li class="'+(done[i]?'ok':'')+'"><i></i><span>'+t+'</span></li>').join('')+'</ul>';
+  document.querySelectorAll('.tut-pulse').forEach(e=>e.classList.remove('tut-pulse'));if(done[0]&&done[1])$('stdStart').classList.add('tut-pulse')};
+ let off=false;draw();
+ $('stdPresets').addEventListener('click',e=>{if(e.target.closest('.std-pt')){done[0]=true;off=false;draw()}},true);
+ $('stdRows').addEventListener('click',e=>{const b=e.target.closest('.std-row');if(!b||b.disabled)return;const on=b.classList.contains('on');if(on)off=true;else if(off&&!b.classList.contains('std-full'))done[1]=true;draw()},true);
+ return ()=>{done[2]=true;draw();TUT.save();TUT.sheet('result ok','ALL LESSONS COMPLETE','<p>Your deck is saved. It is used in every Standard match.</p><h3>YOU LEARNED</h3><ul class="ts-list"><li>Up to 9 Tier 1, 6 Tier 2 and 3 Tier 3 effects</li><li>All other cards play as plain cards</li></ul>',[['PLAY STANDARD ▶',()=>{location.href='./standard.html?lv=easy'},'primary'],['CAMPAIGN',()=>{location.href='./campaign.html'}],['LESSON LIST',()=>{location.href=TUT.home}]])}}
 function stdInit(){
   $('overlay').hidden=true;window.__STD={STD,S,render,C,objOf,sync:stdSync,ask:stdAsk,over:stdGameOver};   // test hook (test build only)
   $('showTutorialGame').textContent='★ EFFECTS';$('dialogBack').textContent='← DECK BUILDER';$('backToMenu').textContent='☰ CHANGE DECK / LEVEL';
@@ -433,15 +505,16 @@ function stdInit(){
     const toCp=e=>{e.preventDefault();e.stopImmediatePropagation();location.href='./campaign.html'};
     for(const id of ['dialogBack','startButton'])$(id).addEventListener('click',toCp,true);
     $('dialogBack').textContent='← CAMPAIGN';$('startButton').textContent='★ BACK TO CAMPAIGN';$('backToMenu').textContent='☰ CHANGE DECK'}
-  else if(new URLSearchParams(location.search).get('deck')==='1'){/* YOUR DECK (from the menu's DECK BUILDER): edit and save only */
+  else if(STD_LEARN===9||new URLSearchParams(location.search).get('deck')==='1'){let learned=null;/* YOUR DECK (from the menu's DECK BUILDER): edit and save only */
     document.body.classList.add('std-deckonly');$('stdTitle').textContent='YOUR DECK';
     const intro=document.querySelector('.std-intro');if(intro)intro.innerHTML='This is the deck you play in <b>Standard</b>. All 30 cards are always in it: choose which ones have their effect on (up to 9 Tier 1, 6 Tier 2, 3 Tier 3).';
     $('stdStepN').textContent='2';$('stdBack').textContent='◂ MENU';$('stdBack').href='./index.html#deck';
     $('stdStart').textContent='✓ SAVE DECK';
     $('stdStart').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();const list=[...stdSel];if(!C.validDeck(list))return;
-      try{localStorage.setItem(STD_KEY,JSON.stringify(list))}catch(err){}location.href='./index.html#deck'},true)}
+      try{localStorage.setItem(STD_KEY,JSON.stringify(list))}catch(err){}if(learned)learned();else location.href='./index.html#deck'},true);
+    if(STD_LEARN)stdLearnSetup();if(STD_LEARN===9)learned=stdLearnDeck()}
   else{const lv=new URLSearchParams(location.search).get('lv');if(lv&&/^(easy|normal|expert)$/.test(lv))$('stdLevel').value=lv}
-  stdTipInit();stdLogInit();stdOpenBuilder()}
+  stdTipInit();stdLogInit();if(STD_LEARN&&STD_LEARN<9){stdLearnSetup();TUT.start(STD_LEARN)}else stdOpenBuilder()}
 //@@NEWGAME
 async function newGame(){
  S.token++;clearInterval(S.timer);C.setSeed((Date.now()^Math.floor(Math.random()*1e9))|0);
@@ -538,6 +611,7 @@ async function reveal(timeout=false){
  S.history.push({round:S.round,cards:S.slots[1].map(c=>c?{suit:c.suit,n:c.n}:null),playerCards:S.slots[0].map(c=>c?{suit:c.suit,n:c.n}:null),oppWins:ctx.wins[0],myWins:ctx.wins[1],oppDealt:ctx.dmg[1],myDealt:ctx.dmg[0]});
  renderHistory();renderPreviousRound();
  await sleep(reducedMotion()?150:700);if(tok!==S.token)return;
+ if(TUT.on){TUT.stdDone(ctx,log);return}
  if(ctx.combo.pack>=0){const desc=ctx.combo.pack===0?'You won the round with three sevens — instant victory!':'AI won the round with three sevens — instant victory!';if(!await stdJackpot(ctx.combo.pack,S.token))return;stdGameOver();return}
  if(t.over){stdGameOver();return}
  if(ctx.combo.zero>=0){const w=ctx.combo.zero;S.pendingZero={w,t:1-w,s:t.nextBlocked[1-w]}}

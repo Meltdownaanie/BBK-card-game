@@ -386,3 +386,9 @@ body.std-cp .std-opp{display:none}
 .std-bar{z-index:4}
 .std-learn{display:inline-block;margin-top:6px;color:#4fd1c5;text-decoration:underline;text-underline-offset:3px}
 body.std-deckonly .std-opp{display:none}
+/* Standard lessons: effect box in the brief, deck guide */
+.t-fx{display:flex;gap:12px;align-items:center;margin:0 0 10px;padding:10px;border-radius:12px;background:#1a1332;box-shadow:inset 0 0 0 2px #6fb8ff;font-size:12px;line-height:1.5}
+.t-fx.t2{box-shadow:inset 0 0 0 2px #c79bff}.t-fx.t3{box-shadow:inset 0 0 0 2px #ffcf33}.t-fx>div:last-child{flex:1;min-width:0}.t-fx small{display:block;margin-bottom:4px;font-size:10px;letter-spacing:.06em;color:#ffcf33}
+.ts-body .t-line>span{display:flex;flex-direction:column;align-items:center;gap:9px}.ts-body .t-line small{font-size:9px;color:var(--c-mute)}
+.std-guide{position:sticky;top:-14px;z-index:5;margin:8px 0;padding:10px 12px;border-radius:12px;background:#241a42;box-shadow:0 0 0 3px #0c0614,inset 0 0 0 2px #ffcf33}.std-guide>b{display:block;margin-bottom:6px;font:400 11px/1.2 var(--pf);letter-spacing:.06em;color:#ffcf33}
+.std-guide~.std-step .std-meters{position:static}

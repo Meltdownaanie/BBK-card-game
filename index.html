@@ -314,11 +314,6 @@ body{padding:8px 12px 12px}
 @keyframes hubBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
 #overlay:has(#menuPane:not([hidden])) #dialogText{margin:0;letter-spacing:.3em;color:var(--c-gold)}
 .hub{gap:12px!important;text-align:left}
-.hub-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.hub-bg .fc{position:absolute;left:var(--x);bottom:-120px;width:56px;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:8px;background:#f4ead6;box-shadow:0 0 0 3px #0c0614,0 6px 0 3px #0c0614;opacity:.22;scale:var(--s);rotate:var(--r);animation:hubFloat var(--d) linear infinite;animation-delay:var(--delay,0s)}
-.hub-bg .fc.h{border-top:8px solid var(--c-hammer)}.hub-bg .fc.p{border-top:8px solid var(--c-paper)}.hub-bg .fc.s{border-top:8px solid var(--c-scissors)}
-.hub-bg .fc img{width:26px;height:26px;image-rendering:pixelated}.hub-bg .fc b{font:700 15px/1 var(--pt,monospace);color:#1b0d22}
-@keyframes hubFloat{from{transform:translateY(0)}to{transform:translateY(calc(-100vh - 260px)) rotate(40deg)}}
 .hub-next{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:12px 14px;border-radius:14px;text-decoration:none;color:var(--c-ink);
  background:linear-gradient(90deg,#3b2366,#2a1a4c);box-shadow:0 0 0 3px var(--c-line),0 0 0 6px var(--c-gold),0 6px 0 6px var(--c-line)}
 .hub-next .hn-k{grid-column:1;font-size:9px;letter-spacing:.14em;color:var(--c-gold)}
@@ -410,7 +405,7 @@ body{padding:8px 12px 12px}
 .hm-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px;padding:10px 6px;border:0;border-radius:12px;font:inherit;color:#1b0d22;text-decoration:none;cursor:pointer;box-shadow:0 0 0 3px var(--c-line),0 5px 0 3px var(--c-line)}
 .hm-b b{font-size:17px;letter-spacing:.06em}.hm-b small{font-size:9px;opacity:.85}
 .hm-b.rank{background:var(--c-teal)}.hm-b.normal{background:var(--c-gold)}
-.hm-b.rank.locked{background:#5b6b80;color:#e8eef6}.hm-b.rank.locked b::before{content:"🔒 ";font-size:12px}
+.hm-b.rank.locked{background:#5b6b80;color:#e8eef6}.hm-b.rank.locked b::before{content:none}
 .hm-b.rank.soon{background:#463a6a;color:#cdbfe8}
 .hm-b:hover{filter:brightness(1.08)}.hm-b:active{transform:translateY(3px);box-shadow:0 0 0 3px var(--c-line),0 2px 0 3px var(--c-line)}
 .hm-b:focus-visible,.hm-q:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -429,6 +424,61 @@ body{padding:8px 12px 12px}
 #overlay:has(.hub-scr[data-screen="home"][hidden]) .emblems,#overlay:has(.hub-scr[data-screen="home"][hidden]) #dialogText{display:none!important}
 #overlay:has(.hub-scr[data-screen="home"][hidden]) .dialog h1{font-size:clamp(30px,9vw,44px)!important;padding:6px 18px 4px!important}
 @media (prefers-reduced-motion:reduce){.hub-bg .fc{animation:none;bottom:auto;top:calc(10% + var(--s)*50%)}#overlay:has(#menuPane:not([hidden])) .dialog h1,#overlay:has(#menuPane:not([hidden])) .emblems .mini,.hub-next .hn-go,.hub-panel{animation:none}}
+</style>
+<style>/* ===== tutorial v3: goal strip + brief / recap sheets, on the real board ===== */
+.tcoach{box-sizing:border-box;height:108px;margin:4px 0;padding:8px 12px;border-radius:14px;background:var(--c-panel);box-shadow:0 0 0 3px var(--c-line),inset 0 0 0 2px var(--c-gold);font-family:var(--pf);display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.tcoach[hidden]{display:none}
+.tc-top{display:flex;align-items:center;gap:10px;min-height:24px}
+.tc-lv{flex:1;min-width:0;font-size:10px;letter-spacing:.05em;color:var(--c-gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-dots{display:flex;gap:3px}.t-dots i{width:8px;height:8px;border-radius:2px;background:#3a2f5e}.t-dots i.d{background:#6fd3a0}.t-dots i.c{background:var(--c-gold)}
+.tc-hint{min-height:24px!important;width:auto!important;margin:0!important;padding:3px 10px!important;border:0!important;border-radius:7px!important;background:#3a2f5e!important;color:var(--c-ink)!important;font:400 10px/1 var(--pf)!important;letter-spacing:.05em;cursor:pointer;box-shadow:0 0 0 2px var(--c-line)!important}
+.tc-hint[hidden]{display:none}
+.tc-checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.tc-checks li{display:flex;align-items:center;gap:7px;font-size:11px;line-height:1.25;color:var(--c-ink)}
+.tc-checks i{flex:none;position:relative;width:13px;height:13px;border-radius:3px;background:#1a1332;box-shadow:inset 0 0 0 2px #7a6e96}
+.tc-checks li.ok{color:#6fd3a0}.tc-checks li.ok i{background:#6fd3a0;box-shadow:none}
+.tc-checks li.ok i::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:7px;border:solid #0c0614;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tcoach p{margin:0;font-size:10.5px;line-height:1.4;color:var(--c-mute)}
+.t-ico{width:17px;height:17px;vertical-align:-4px;object-fit:contain}
+body.tut-mode{--fixed:476px}
+.tut-sheet{position:fixed;inset:0;z-index:1500;display:flex;justify-content:center;padding:14px;font-family:var(--pf);color:var(--c-ink)}
+.tut-sheet[hidden]{display:none}
+.tut-sheet.brief{align-items:center;background:rgba(7,4,15,.78)}
+.tut-sheet.result{align-items:flex-end;background:linear-gradient(transparent 45%,rgba(7,4,15,.85) 75%);pointer-events:none}.tut-sheet.result .ts-box{pointer-events:auto}
+.ts-box{box-sizing:border-box;width:min(440px,100%);max-height:calc(100dvh - 28px);overflow:auto;padding:16px;border-radius:16px;background:var(--c-panel);box-shadow:0 0 0 4px var(--c-line),inset 0 0 0 3px var(--c-gold);margin-bottom:env(safe-area-inset-bottom);animation:tsIn .22s steps(4)}
+.result.ok .ts-box{box-shadow:0 0 0 4px var(--c-line),inset 0 0 0 3px #6fd3a0}.result.bad .ts-box{box-shadow:0 0 0 4px var(--c-line),inset 0 0 0 3px #ff7a59}
+@keyframes tsIn{from{transform:translateY(26px);opacity:0}}
+.ts-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px;letter-spacing:.06em;color:var(--c-mute)}
+.ts-box h2{margin:8px 0 10px;font:400 21px/1.15 var(--pf);letter-spacing:.03em;color:var(--c-gold)}
+.result.ok h2{color:#6fd3a0}.result.bad h2{color:#ff8f7a}
+.ts-box h3{margin:10px 0 0;font:400 11px/1.2 var(--pf);letter-spacing:.06em;color:var(--c-gold)}
+.ts-body p{margin:0 0 9px;font-size:13px;line-height:1.55}.ts-body p b{color:var(--c-gold);font-weight:400}
+.ts-goal{padding:9px 11px;border-radius:10px;background:#1a1332;display:flex;gap:10px;align-items:baseline}.ts-goal b{font-size:11px;letter-spacing:.06em}
+.ts-list{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.45}
+.ts-list li{padding-left:16px;position:relative}.ts-list li::before{content:"";position:absolute;left:2px;top:.45em;width:7px;height:7px;border-radius:2px;background:#6fd3a0}
+.ts-list li.ai::before{background:#ff7a59}.ts-list li b{font-weight:400;color:var(--c-mute);margin-right:8px}
+.ts-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ts-act button{flex:1 1 30%;width:auto!important;margin:0!important;min-height:46px;padding:8px 10px!important;border:0!important;border-radius:10px!important;font:400 12px/1.2 var(--pf)!important;letter-spacing:.04em;cursor:pointer;background:#3a2f5e!important;color:var(--c-ink)!important;box-shadow:0 0 0 3px var(--c-line),0 4px 0 3px var(--c-line)!important}
+.ts-act button.primary{flex:1 0 100%;min-height:52px;background:var(--c-gold)!important;color:var(--c-dark)!important;font-size:15px!important}
+.ts-act button:focus-visible,.tc-hint:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.t-circle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.t-circle span{display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 2px;border-radius:10px;background:#1a1332;font-size:9px;color:var(--c-mute)}.t-circle i{font-style:normal}.t-circle .t-ico{width:32px;height:32px}
+.ts-body .card{--cw:58px;width:58px!important;height:81px!important;flex:none;gap:6px;pointer-events:none;position:relative;transform:none!important}
+.ts-body .card .symbol img.suit-img{width:32px}.ts-body .card .number{font-size:20px!important}
+.t-line{display:flex;justify-content:center;gap:12px;margin:2px 0 14px}
+.t-vs{display:flex;align-items:center;gap:12px;margin:0 0 12px}.t-vs>b{font-weight:400;font-size:10px;color:var(--c-mute)}.t-vs>span{flex:1;font-size:12px;line-height:1.5}.t-vs span b{color:var(--c-gold);font-weight:400}
+@media(min-width:900px){.tcoach{height:112px}.tcoach p{font-size:12px}.tc-checks li{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ts-box{animation:none}}
+</style>
+<style>/* menu: text only, no extra art */
+#overlay:has(#menuPane:not([hidden])) .emblems{display:none!important}
+#overlay:has(#menuPane:not([hidden])) .dialog{justify-content:safe center;min-height:100dvh}
+#overlay:has(.hub-scr[data-screen="home"][hidden]) .dialog{justify-content:flex-start!important}
+#menuPane .hub-big,#menuPane .hub-big.play{grid-template-columns:minmax(0,1fr) auto;padding-left:20px}
+#menuPane .big-btn.camp{padding-left:20px}
+#menuPane .hub-ico{width:auto;height:40px;padding:0 14px;color:var(--c-ink);font:400 11px/1 var(--pf);letter-spacing:.06em}
+#menuPane .bbk-avatar{display:none}
+.hp-float{font-family:var(--pf)!important;font-weight:400!important}
 </style>
 </head><body>
 <script src="./fx2.js?v=20261124a"></script>
@@ -451,7 +501,7 @@ body{padding:8px 12px 12px}
  <div class="hud-row bottom-hud solo me-mid">
   <section class="hud player-hud" aria-label="Player status"><div class="who"><div class="who-id"><span>PLAYER</span></div><strong id="hp0">100 <small>HP</small></strong><div class="healthbar" id="bar0"><i></i></div></div><div class="resource-info"><div class="deck-counter"><span class="deck-num" id="deck0">25</span><div class="deck-stack" aria-hidden="true"><span></span><span></span><span></span></div><span class="deck-label">DECK</span></div><button type="button" id="openDiscard" class="discard-counter discard-open" aria-haspopup="dialog" title="View your discarded cards"><b class="deck-num" id="discard0">0</b><span class="pile" aria-hidden="true"><i></i><i></i><i></i></span><span class="deck-label">DISCARD</span></button></div></section>
 </div>
- <section class="coach" id="coach" hidden aria-live="polite"><div class="coach-face" aria-hidden="true">🙂</div><div class="coach-body"><div class="coach-lv" id="coachLv"></div><p id="coachText"></p><ul id="coachList"></ul><div class="coach-actions" id="coachActions"></div></div></section>
+ <section class="tcoach" id="coach" hidden aria-live="polite"><div class="tc-top"><span class="tc-lv" id="coachLv"></span><span class="t-dots" id="coachDots" aria-hidden="true"></span><button type="button" class="tc-hint" id="coachHint">HINT</button></div><ul class="tc-checks" id="coachChecks"></ul><p id="coachText"></p></section>
  <p class="message" id="message" aria-live="polite"></p>
 <section class="hand-zone" aria-label="Your hand and deck"><div class="hand-heading">YOUR HAND <span id="handCount">5 cards</span></div><div class="hand-swipe-hint" aria-hidden="true"><span class="arr" id="swL">◀</span><span>SWIPE · <b id="swN">0</b> CARDS</span><span class="arr" id="swR">▶</span></div><div class="hand" id="hand" aria-label="Cards in your hand"></div></section>
 <div class="lockrow"><button id="mainButton" class="primary" disabled>Waiting to start</button></div>
@@ -489,18 +539,17 @@ body{padding:8px 12px 12px}
 <div class="pile-overlay" id="pileOverlay" hidden><section class="pile-dialog" role="dialog" aria-modal="true" aria-labelledby="pileTitle"><div class="pile-header"><button type="button" class="secondary" id="closeDiscard">← BACK</button><h3 id="pileTitle">🗑 YOUR DISCARD PILE</h3></div><p>These are your permanently discarded cards. The discard pile is never reshuffled. Once all playable cards are gone, the player with more HP wins.</p><div class="pile-cards" id="discardCards"></div></section></div>
 <div class="overlay" id="overlay"><div class="dialog"><button type="button" id="dialogBack" class="secondary top-back">← MAIN MENU</button><h1 id="dialogTitle"><span class="h">1</span><span class="p">8</span><span class="s">4</span></h1><div class="emblems" aria-hidden="true"><span class="mini hammer"><img class="px suit-img" src="./icons/hammer.png?v=20261105e" width="28" height="28" alt="" draggable="false"><b>1</b></span><span class="mini paper"><img class="px suit-img" src="./icons/paper.png?v=20261105e" width="28" height="28" alt="" draggable="false"><b>8</b></span><span class="mini scissors"><img class="px suit-img" src="./icons/scissors.png?v=20261105e" width="28" height="28" alt="" draggable="false"><b>4</b></span></div><p id="dialogText">CARD DUEL</p>
 <div id="menuPane" class="pane hub">
-<div class="hub-bg" aria-hidden="true"><i class="fc h" style="--x:6%;--d:19s;--r:-14deg;--s:.9"><img src="./icons/hammer.png?v=20261105e" alt=""><b>7</b></i><i class="fc p" style="--x:86%;--d:23s;--r:12deg;--s:1;--delay:-6s"><img src="./icons/paper.png?v=20261105e" alt=""><b>0</b></i><i class="fc s" style="--x:14%;--d:27s;--r:9deg;--s:.75;--delay:-14s"><img src="./icons/scissors.png?v=20261105e" alt=""><b>4</b></i><i class="fc h" style="--x:78%;--d:21s;--r:-8deg;--s:.7;--delay:-11s"><img src="./icons/hammer.png?v=20261105e" alt=""><b>1</b></i><i class="fc p" style="--x:30%;--d:31s;--r:-18deg;--s:.6;--delay:-20s"><img src="./icons/paper.png?v=20261105e" alt=""><b>8</b></i><i class="fc s" style="--x:64%;--d:25s;--r:16deg;--s:.85;--delay:-3s"><img src="./icons/scissors.png?v=20261105e" alt=""><b>9</b></i></div>
-<button type="button" id="menuBoard" class="hub-ico" aria-label="Leaderboard"><svg class="px" width="22" height="22" viewBox="0 0 8 8" aria-hidden="true"><use href="#px-trophy"/></svg></button>
+<button type="button" id="menuBoard" class="hub-ico">RANKING</button>
 <section class="hub-scr" data-screen="home" aria-label="Main menu">
 <a id="hubNext" class="hub-next" href="./tutorial.html"><span class="hn-k">NEXT STEP</span><b id="hubNextT">LEARN THE BASICS</b><small id="hubNextS">5 short lessons · about 5 minutes</small><span class="hn-go" aria-hidden="true">▶</span></a>
-<button type="button" class="hub-big play" data-go="play"><span class="hb-ic" aria-hidden="true"><svg class="px" width="30" height="30" viewBox="0 0 8 8"><use href="#px-play"/></svg></span><span class="hb-t"><b>PLAY</b><small>Campaign · Classic · Standard</small></span><span class="hb-arr" aria-hidden="true">▸</span></button>
-<a href="./tutorial.html" id="menuTutorial" class="hub-big learn"><span class="hb-ic" aria-hidden="true"><svg class="px" width="30" height="30" viewBox="0 0 8 8"><use href="#px-book"/></svg></span><span class="hb-t"><b>TUTORIAL</b><small id="menuTutorialSub">0 / 5 lessons</small></span><span id="menuTutorialBadge" class="mb-badge" hidden>START HERE</span><span class="hb-arr" aria-hidden="true">▸</span></a>
-<button type="button" class="hub-big deck" data-go="deck"><span class="hb-ic" aria-hidden="true"><svg class="px" width="30" height="30" viewBox="0 0 8 8"><use href="#px-hammer"/></svg></span><span class="hb-t"><b>DECK BUILDER</b><small id="hubDeckSub">Your deck · Crafting</small></span><i class="tb-dot" id="hubCraftDot" hidden></i><span class="hb-arr" aria-hidden="true">▸</span></button>
+<button type="button" class="hub-big play" data-go="play"><span class="hb-t"><b>PLAY</b><small>Campaign · Classic · Standard</small></span><span class="hb-arr" aria-hidden="true">▸</span></button>
+<a href="./tutorial.html" id="menuTutorial" class="hub-big learn"><span class="hb-t"><b>TUTORIAL</b><small id="menuTutorialSub">0 / 5 lessons</small></span><span id="menuTutorialBadge" class="mb-badge" hidden>START HERE</span><span class="hb-arr" aria-hidden="true">▸</span></a>
+<button type="button" class="hub-big deck" data-go="deck"><span class="hb-t"><b>DECK BUILDER</b><small id="hubDeckSub">Your deck · Crafting</small></span><i class="tb-dot" id="hubCraftDot" hidden></i><span class="hb-arr" aria-hidden="true">▸</span></button>
 <div id="accountBar" class="account-bar"></div>
 </section>
 <section class="hub-scr" data-screen="play" aria-label="Play" hidden>
 <div class="hub-top"><button type="button" class="hub-back" data-go="home">◂ MENU</button><h2>PLAY</h2></div>
-<a href="./campaign.html" id="menuCampaign" class="big-btn camp"><span class="cb-art" aria-hidden="true"><img src="./icons/hammer.png?v=20261105e" alt=""><img src="./icons/paper.png?v=20261105e" alt=""><img src="./icons/scissors.png?v=20261105e" alt=""></span><span>CAMPAIGN</span><small id="menuCampaignSub">3 bosses · win stars · craft effect cards</small><span class="mb-badge">NEW</span></a>
+<a href="./campaign.html" id="menuCampaign" class="big-btn camp"><span>CAMPAIGN</span><small id="menuCampaignSub">3 bosses · win stars · craft effect cards</small><span class="mb-badge">NEW</span></a>
 <div class="hub-mode classic"><div class="hm-h"><b>CLASSIC</b><small>Plain cards · 100 HP</small><a class="hm-q" href="./tutorial.html#classic" aria-label="Classic rules">?</a></div>
 <div class="hm-btns"><a href="./online.html" id="menuOnline" class="hm-b rank"><b>RANK</b><small id="hubClassicRankS">Online · ranked</small></a><button type="button" class="hm-b normal" data-normal="classic"><b>NORMAL</b><small>VS AI</small></button></div>
 <p id="menuLockNote" class="menu-note" hidden>Finish the 5 Classic lessons to unlock ranked matches.</p></div>
@@ -1229,89 +1278,120 @@ function menuTutorialStatus(){
 }
 menuTutorialStatus();if(window.BBK)BBK.onChange(menuTutorialStatus);
 
-/* ---------- in-game tutorial: scripted hands/opponent on the real board ---------- */
-Object.assign(TUT,{k:0,state:'play',
+/* ---------- in-game tutorial v3: every lesson is one scripted round on the REAL board ----------
+   3 beats per lesson: BRIEF (what the rule is) -> PLAY (goals tick themselves while you place cards, each slot shows its result) -> RECAP.
+   Classic lessons live here; Standard lessons reuse this frame (tools/standard-patch.js overrides the lesson table and start()). */
+const tutIco=s=>'<img class="t-ico" src="./icons/'+s+'.png?v=20261105e" alt="'+SUITS[s].name+'">';
+const tutCircle='<div class="t-circle">'+['hammer','scissors','paper'].map((s,i,a)=>{const b=a[(i+1)%3];return '<span>'+tutIco(s)+'<i>beats</i>'+tutIco(b)+'</span>'}).join('')+'</div>';
+const tutCard=c=>cardHTML(c).replace('<button type="button"','<div').replace('</button>','</div>');
+const tutMk=(suit,n,p=0)=>({id:`${p}-${suit}-${n}`,suit,n,origin:'hand'});
+const tutVs=(a,b,txt)=>'<div class="t-vs">'+tutCard(tutMk(...a))+'<b>VS</b>'+tutCard(tutMk(...b,1))+'<span>'+txt+'</span></div>';
+Object.assign(TUT,{k:0,state:'play',total:5,mode:'CLASSIC',home:'./tutorial.html',
  L:{
-  1:{name:'PLACE & REVEAL',hand:[['hammer',7],['paper',5],['scissors',9],['hammer',3],['paper',0]],opp:[['scissors',4],['hammer',6],['paper',2]],faceUp:false,first:'0-hammer-7'},
-  2:{name:'THE CIRCLE',hand:[['hammer',3],['paper',8],['scissors',6],['hammer',9],['paper',1]],opp:[['scissors',5],['hammer',5],['paper',5]],faceUp:true},
-  3:{name:'BIG DAMAGE',hand:[['paper',9],['scissors',7],['hammer',8],['hammer',5],['scissors',2]],opp:[['hammer',3],['paper',2],['scissors',4]],faceUp:true},
-  4:{name:'DISCARD & DRAW',hand:[['hammer',7],['paper',6],['scissors',8],['hammer',2],['paper',4]],opp:[['scissors',2],['hammer',3],['paper',1]],faceUp:true},
-  6:{name:'CHARGE',hand:[['hammer',3],['paper',4],['scissors',5],['hammer',8],['paper',1]],opp:[['scissors',2],['hammer',6],['paper',3]],faceUp:true,combos:true},
-  7:{name:'MESS UP',hand:[['hammer',6],['hammer',5],['hammer',4],['paper',2],['scissors',8]],opp:[['scissors',2],['hammer',6],['paper',3]],faceUp:true,combos:true},
-  8:{name:'HAND LIMIT',hand:[['hammer',3],['paper',4],['scissors',5],['hammer',7],['paper',8],['scissors',9],['hammer',0],['paper',1],['scissors',2],['hammer',6]],opp:[['scissors',2],['hammer',6],['paper',3]],faceUp:true,combos:true,draws:true}
+  1:{name:'PLACE & REVEAL',hand:[['hammer',7],['paper',5],['scissors',9],['hammer',3],['paper',0]],opp:[['scissors',4],['hammer',6],['paper',2]],faceUp:false,first:'0-hammer-7',sol:['0-hammer-7','0-paper-5','0-scissors-9'],
+     brief:()=>'<p>You and the enemy each put <b>1 card in each of 3 slots</b>. Then all cards flip at the same time.</p><p>Your slot 1 fights their slot 1, slot 2 fights slot 2, slot 3 fights slot 3.</p>',goal:'Fill your 3 slots, then reveal.',
+     checks:pv=>[['Fill your 3 slots ('+pv.n+' / 3)',pv.n===3]],
+     text:pv=>pv.n===0?'Tap the glowing Hammer 7. It goes to slot 1.':pv.n<3?'Good. Now fill the other slots. You can tap or drag.':'All set. Press REVEAL CARDS.'},
+  2:{name:'THE CIRCLE',hand:[['hammer',3],['paper',8],['scissors',6],['hammer',9],['paper',1]],opp:[['scissors',5],['hammer',5],['paper',5]],faceUp:true,sol:['0-hammer-9','0-paper-8','0-scissors-6'],
+     brief:()=>tutCircle+'<p>Different suits: the circle decides who wins the slot. Same suit: the <b>higher number</b> wins.</p>',goal:'Win all 3 slots.',
+     checks:pv=>[['Win all 3 slots ('+pv.wins+' / 3)',pv.wins===3]],text:()=>tutIco('hammer')+' beats '+tutIco('scissors')+' beats '+tutIco('paper')+' beats '+tutIco('hammer')},
+  3:{name:'BIG DAMAGE',hand:[['paper',9],['scissors',7],['hammer',8],['hammer',5],['scissors',2]],opp:[['hammer',3],['paper',2],['scissors',4]],faceUp:true,sol:['0-paper-9','0-scissors-7','0-hammer-8'],
+     brief:()=>'<p>The slot winner deals <b>the gap between the two numbers</b>.</p>'+tutVs(['hammer',7],['scissors',3],'7 − 3 = <b>4 damage</b>')+tutVs(['paper',5],['hammer',5],'Same number: 5 × 2 = <b>10 damage</b>')+'<p>Win all 3 slots: <b>+5 damage</b>.</p>',goal:'Deal 18 or more damage in one round.',
+     checks:pv=>[['Deal 18 damage ('+pv.deal+' / 18)',pv.deal>=18],['Win all 3 slots for +5',pv.wins===3]],text:()=>'Put big numbers where they win by a lot.'},
+  4:{name:'DISCARD & DRAW',hand:[['hammer',7],['paper',6],['scissors',8],['hammer',2],['paper',4]],opp:[['scissors',2],['hammer',3],['paper',1]],faceUp:true,sol:['0-hammer-7','0-paper-6','0-scissors-8'],
+     brief:()=>'<p>Win more slots than the enemy and you <b>win the round</b>.</p><p>The round winner <b>chooses 1 played card to discard</b>. The loser discards one at random. The other cards go back to the hand, then both draw 1 card.</p>',goal:'Win the round, then discard a card.',
+     checks:pv=>[['Win the round ('+pv.wins+' – '+pv.losses+')',pv.wins>pv.losses],['Discard 1 played card',false]],text:()=>'Win at least 2 slots.'},
+  6:{name:'CHARGE',hand:[['hammer',3],['paper',4],['scissors',5],['hammer',8],['paper',1]],opp:[['scissors',2],['hammer',6],['paper',3]],faceUp:true,combos:true,sol:['0-hammer-3','0-paper-4','0-scissors-5'],
+     brief:()=>'<div class="t-line">'+[['hammer',3],['paper',4],['scissors',5]].map(c=>tutCard(tutMk(...c))).join('')+'</div><p>Numbers that <b>rise by 1</b> from slot 1 to slot 3, any suits, make a CHARGE.</p><p>You draw <b>2 cards</b> next round, even if you lose the round.</p>',goal:'Make a rising line: 3, 4, 5.',
+     checks:()=>[['Slots 1 · 2 · 3 rise by 1',isChargeLine(0)]],text:()=>'Slot 1 lowest, slot 3 highest.'},
+  7:{name:'MESS UP',hand:[['hammer',6],['hammer',5],['hammer',4],['paper',2],['scissors',8]],opp:[['scissors',2],['hammer',6],['paper',3]],faceUp:true,combos:true,sol:['0-hammer-6','0-hammer-5','0-hammer-4'],
+     brief:()=>'<div class="t-line">'+[['hammer',6],['hammer',5],['hammer',4]].map(c=>tutCard(tutMk(...c))).join('')+'</div><p>3 cards of the <b>same suit</b> that <b>fall by 1</b> from slot 1 to slot 3 make a MESS UP.</p><p>The enemy shuffles a random hand card back into its deck.</p>',goal:'Make a falling line: 6, 5, 4 of one suit.',
+     checks:()=>[['Same suit, slots fall by 1',isMessUpLine(0)]],text:()=>'Slot 1 highest, slot 3 lowest.'},
+  8:{name:'HAND LIMIT',hand:[['hammer',3],['paper',4],['scissors',5],['hammer',7],['paper',8],['scissors',9],['hammer',0],['paper',1],['scissors',2],['hammer',6]],opp:[['scissors',2],['hammer',6],['paper',3]],faceUp:true,combos:true,draws:true,sol:['0-hammer-3','0-paper-4','0-scissors-5'],
+     brief:()=>'<p>Your hand holds <b>10 cards at most</b>.</p><p>When you draw past 10, a <b>random card from your hand is discarded</b>.</p><p>You have 10 cards now. Make a CHARGE and watch what the 2 extra cards do.</p>',goal:'Make a CHARGE: 3, 4, 5.',
+     checks:()=>[['Slots 1 · 2 · 3 rise by 1',isChargeLine(0)]],text:()=>'Hammer 3, Paper 4, Scissors 5.'}
  },
+ label(){return this.k>5?'COMBO '+(this.k-5)+' / 3':'LESSON '+this.k+' / '+this.total},
+ dots(){const c=this.k>5?this.k-5:this.k,t=this.k>5?3:this.total;return Array.from({length:t},(_,i)=>'<i class="'+(i+1<c?'d':i+1===c?'c':'')+'"></i>').join('')},
  allow(id){const L=this.L[this.k];if(this.state!=='play')return false;if(L.first&&playedCards(0)===0)return id===L.first;return true},
  setOpp(){const L=this.L[this.k];S.slots[1]=L.opp.map(([suit,n])=>({id:`1-${suit}-${n}`,suit,n}))},
- start(k){
-  const L=this.L[k];this.on=true;this.k=k;this.state='play';document.body.classList.add('tut-mode');
-  S.token++;clearInterval(S.timer);S.timer=null;
-  const mk=(p,l)=>l.map(([suit,n])=>({id:`${p}-${suit}-${n}`,suit,n,origin:'hand'}));
+ /* what the round would do with the cards placed so far (Classic clash rules, no effects) */
+ pv(){const r=[0,1,2].map(i=>{const m=S.slots[0][i],o=S.slots[1][i];return m&&o?battle(m,o):null}),pv={r,n:playedCards(0),wins:0,losses:0,deal:0,take:0};
+  for(const x of r)if(x){if(x.w===0){pv.wins++;pv.deal+=x.dmg}else if(x.w===1){pv.losses++;pv.take+=x.dmg}}
+  if(pv.wins===3)pv.deal+=5;if(pv.losses===3)pv.take+=5;
+  pv.at=id=>S.slots[0].findIndex(c=>c&&c.id==='0-'+id);pv.win=id=>{const i=pv.at(id);return i>=0&&!!r[i]&&r[i].w===0};pv.lose=id=>{const i=pv.at(id);return i>=0&&!!r[i]&&r[i].w===1};return pv},
+ enter(k){this.on=true;this.k=k;this.state='brief';this.hinted=null;document.body.classList.add('tut-mode');$('coach').hidden=false;$('forfeitButton').hidden=true},
+ start(k,again){
+  const L=this.L[k];this.enter(k);S.token++;clearInterval(S.timer);S.timer=null;
+  const mk=(p,l)=>l.map(([suit,n])=>tutMk(suit,n,p));
   const mine=mk(0,L.hand),opp=mk(1,L.opp),used=new Set([...mine,...opp].map(c=>c.id));
   S.hp=[100,100];S.deck=[makeDeck(0).filter(c=>!used.has(c.id)),makeDeck(1).filter(c=>!used.has(c.id))];S.discard=[[],[]];S.hand=[mine,[]];S.slots=[[null,null,null],[null,null,null]];
   S.messUp=[false,false];S.phase='dealing';S.round=0;S.target=null;S.result=null;S.canPick=false;S.pickIdx=[null,null];S.history=[];S.playerObservations=[];S.difficulty='easy';$('difficultyStatus').textContent='TRAINING';S.dragId=null;S.animateHand.clear();S.blocked=[null,null];S.nextBlocked=[null,null];S.pendingZero=null;S.endgameBlocked=[];S.nextDraws=[1,1];S.roundHpStart=[100,100];S.kiantsBonus=null;
-  $('comboCelebration').hidden=true;closeDiscardPile();renderHistory();renderPreviousRound();$('overlay').hidden=true;$('forfeitButton').hidden=true;
-  $('coach').hidden=false;$('coach').className='coach';
-  startRound(true);
+  $('comboCelebration').hidden=true;closeDiscardPile();renderHistory();renderPreviousRound();$('overlay').hidden=true;
+  startRound(true);if(again)this.play();else this.brief();
  },
- say(lv,text,list,actions,cls){
-  $('coach').className='coach'+(cls?' '+cls:'');$('coachLv').textContent=lv;$('coachText').textContent=text;
-  $('coachList').replaceChildren(...(list||[]).map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
-  $('coachActions').replaceChildren(...(actions||[]).map(([label,fn,cls2])=>{const b=document.createElement('button');b.type='button';b.className=cls2||'secondary';b.textContent=label;b.addEventListener('click',fn);return b}));
- },
+ sheet(kind,title,body,acts){
+  let el=$('tutSheet');if(!el){el=document.createElement('div');el.id='tutSheet';document.body.appendChild(el)}
+  el.className='tut-sheet '+kind;el.innerHTML='<section class="ts-box" role="dialog" aria-modal="'+(kind==='brief')+'" aria-labelledby="tsTitle"><div class="ts-top"><span>'+this.mode+' · '+this.label()+'</span><span class="t-dots" aria-hidden="true">'+this.dots()+'</span></div><h2 id="tsTitle">'+title+'</h2><div class="ts-body">'+body+'</div><div class="ts-act"></div></section>';
+  el.querySelector('.ts-act').append(...acts.map(([label,fn,cls])=>{const b=document.createElement('button');b.type='button';b.className=cls||'secondary';b.textContent=label;b.addEventListener('click',fn);return b}));
+  el.hidden=false;const f=el.querySelector('.ts-act button');if(f)f.focus({preventScroll:true})},
+ closeSheet(){const el=$('tutSheet');if(el)el.hidden=true},
+ brief(){const L=this.L[this.k];this.state='brief';this.after();this.sheet('brief',L.name,L.brief()+'<p class="ts-goal"><b>GOAL</b>'+L.goal+'</p>',[['PLAY ▶',()=>this.play(),'primary'],['LESSON LIST',()=>{location.href=this.home}]])},
+ play(){this.closeSheet();this.state='play';render()},
  pulse(sel){document.querySelectorAll(sel).forEach(e=>e.classList.add('tut-pulse'))},
+ hint(){const sol=this.L[this.k].sol;if(this.state!=='play'||S.phase!=='plan'||!sol)return;
+  const bad=sol.findIndex((id,i)=>S.slots[0][i]&&S.slots[0][i].id!==id);if(bad>=0){this.hinted={slot:bad,text:'Tap the glowing card in slot '+(bad+1)+' to take it back.'};render();return}
+  const i=sol.findIndex((id,j)=>!S.slots[0][j]);if(i<0){this.hinted=null;render();return}
+  const c=S.hand[0].find(x=>x.id===sol[i]);if(!c)return;S.target=i;this.hinted={card:sol[i],text:'Tap '+cardName(c)+'. It goes to slot '+(i+1)+'.'};render()},
  after(){
   const L=this.L[this.k];if(!L)return;
   document.querySelectorAll('.tut-pulse').forEach(e=>e.classList.remove('tut-pulse'));
   if(S.phase==='plan'||S.phase==='idle'){$('time').textContent='--';$('limit').textContent='no timer';$('timerFill').style.width='100%';$('clock').classList.remove('urgent')}
   if(S.phase==='plan'&&L.faceUp)for(let i=0;i<3;i++)if(S.slots[1][i])$('slot1'+i).innerHTML=cardHTML(S.slots[1][i]);
-  if(this.state!=='play')return;
-  const lv=this.k>5?`BONUS ${this.k-5} / 3 · ${L.name}`:`LESSON ${this.k} / 5 · ${L.name}`,n=playedCards(0),ready=n===requiredCards(0)&&n>0;
-  if(S.phase==='plan'){
-   if(this.k===1){
-    if(n===0){this.say(lv,'This is a real match board. The enemy placed 3 face-down cards. Tap the glowing Hammer 7 in your hand to put it into a slot.',[]);this.pulse('#hand [data-id="'+L.first+'"]')}
-    else if(!ready)this.say(lv,'Nice! You can also drag cards into slots. Fill all 3 slots, each slot fights the enemy slot above it.',[]);
-    else{this.say(lv,'All slots are filled. Press REVEAL CARDS to flip everything at once.',[]);this.pulse('#mainButton')}
-   }else{
-    const lines=[];for(let i=0;i<3;i++){const m=S.slots[0][i],o=S.slots[1][i];if(m&&o){const r=battle(m,o);lines.push(`Slot ${i+1}: ${r.w===0?'you win '+r.dmg:r.w===1?'you lose '+r.dmg:'tie'}`)}}
-    const base={2:'The enemy cards are face up. Circle: Hammer beats Scissors, Scissors beats Paper, Paper beats Hammer. Beat all three slots.',3:'Damage = gap between the numbers (same number across suits = double, a 0 counts as 10 so 0 vs 0 deals 20). Win all 3 slots for +5 sweep bonus and deal 18+ damage.',4:'Win at least 2 slots to win the round. Then you get to discard one played card.',6:'CHARGE!!! Put numbers that rise by exactly 1 from slot 1 to slot 3, any suits: Hammer 3, Paper 4, Scissors 5. You draw 2 cards next round, even if you lose the round.',7:'MESS UP!!! Put 3 cards of the SAME suit that fall by 1 from slot 1 to slot 3: Hammer 6, Hammer 5, Hammer 4. The enemy puts a random hand card back into its deck and the deck is reshuffled.',8:'Your hand is full: 10 cards, the maximum. Make a CHARGE line (Hammer 3, Paper 4, Scissors 5 in slots 1-3), then see what happens when you draw 2 more.'}[this.k];
-    this.say(lv,ready?'Happy with it? Press REVEAL CARDS.':base,lines);if(ready)this.pulse('#mainButton')
-   }
-  }else if(S.phase==='discard'&&S.canPick&&(this.k===4||this.k===8)){
-   this.say(lv,'You won the round! The winner chooses one played card to discard for good. Tap one of your cards in the slots.',['The other cards return to your hand','You draw a new card next round']);this.pulse('#slot00 .card,#slot01 .card,#slot02 .card');
-  }
+  const pv=this.pv();
+  if(S.phase==='plan'&&L.faceUp)for(let i=0;i<3;i++){const x=pv.r[i],v=$('vs'+i);if(!v)continue;v.className='versus'+(x?' tut-pv '+(x.w===0?'me':x.w===1?'ai':'tie'):'');v.innerHTML='<span class="pill">'+(!x?(i+1)+' VS '+(i+1):x.w<0?'TIE':x.w===0?'WIN '+x.dmg:'LOSE '+x.dmg)+'</span>'}
+  if(this.state==='result')return;
+  const checks=L.checks(pv),ok=checks.filter((c,i)=>!(this.mode==='CLASSIC'&&this.k===4&&i===1)).every(c=>c[1]);let text=L.text(pv);
+  if(S.phase==='plan'&&this.state==='play'){
+   const full=pv.n===requiredCards(0)&&pv.n>0;
+   if(this.hinted&&(this.hinted.card?S.hand[0].some(c=>c.id===this.hinted.card):S.slots[0][this.hinted.slot])){text=this.hinted.text;this.pulse(this.hinted.card?'#hand [data-id="'+this.hinted.card+'"]':'#slot0'+this.hinted.slot+' .card')}
+   else{this.hinted=null;
+    if(L.first&&pv.n===0)this.pulse('#hand [data-id="'+L.first+'"]');
+    if(full&&ok){text='Looks right. Press REVEAL CARDS.';this.pulse('#mainButton')}
+    else if(full)text='Not yet. Tap a card in a slot to take it back, or press HINT.'}
+  }else if(S.phase==='reveal')text='Watch each slot, from 1 to 3.';
+  else if(S.phase==='discard'&&S.canPick&&(this.k===4||this.k===8)){checks.forEach((c,i)=>{if(i===0)c[1]=true});text='You won the round. Tap one of your played cards to discard it.';this.pulse('#slot00 .card,#slot01 .card,#slot02 .card')}
+  $('coachLv').textContent=this.label()+' · '+L.name;$('coachDots').innerHTML=this.dots();$('coachText').innerHTML=text;
+  $('coachChecks').innerHTML=checks.map(([t,d])=>'<li class="'+(d?'ok':'')+'"><i aria-hidden="true"></i><span>'+t+'</span></li>').join('');
+  $('coachHint').hidden=!L.sol||S.phase!=='plan';
  },
+ why(){return [0,1,2].map(i=>{const m=S.slots[0][i],o=S.slots[1][i];if(!m||!o)return '';const r=battle(m,o),a=r.w===1?o:m,b=r.w===1?m:o;
+  return '<li class="'+(r.w===0?'me':r.w===1?'ai':'')+'"><b>SLOT '+(i+1)+'</b>'+(r.w<0?'Same card: a tie.':cardName(a)+' beats '+cardName(b)+': '+r.dmg+' damage'+(r.w===1?' to you.':'.'))+'</li>'}).join('')},
+ save(){const k=this.k;if(k<=4&&window.BBK&&BBK.tutorial.get()<k)BBK.tutorial.set(k);
+  if(k>=6)try{const b=JSON.parse(localStorage.getItem('bbk.tutorial.bonus')||'[]');if(!b.includes(k)){b.push(k);localStorage.setItem('bbk.tutorial.bonus',JSON.stringify(b))}}catch(e){}},
+ nextAct(){const k=this.k;if(k===4)return ['PRACTICE MATCH ▶',()=>{location.href='./index.html?practice=1'},'primary'];if(k<8)return ['NEXT LESSON ▶',()=>this.start(k+1),'primary'];return null},
  finish(ok,text,list){
   this.state='result';S.phase='over';clearInterval(S.timer);updateButton();
-  const k=this.k,acts=[];
-  if(ok){
-   if(k<=4&&window.BBK&&BBK.tutorial.get()<k)BBK.tutorial.set(k);
-   if(k>=6)try{const b=JSON.parse(localStorage.getItem('bbk.tutorial.bonus')||'[]');if(!b.includes(k)){b.push(k);localStorage.setItem('bbk.tutorial.bonus',JSON.stringify(b))}}catch(e){}
-   if(k<=4)acts.push([k<4?'NEXT LESSON ▶':'PRACTICE MATCH ▶',()=>{if(k<4)this.start(k+1);else location.href='./index.html?practice=1'},'primary']);
-   else if(k<8)acts.push(['NEXT LESSON ▶',()=>this.start(k+1),'primary']);
-  }else acts.push(['TRY AGAIN',()=>this.start(k),'primary']);
-  acts.push(['LESSON LIST',()=>{location.href='./tutorial.html'}]);
-  this.say(k>5?`BONUS ${k-5} / 3 · ${this.L[k].name}`:`LESSON ${k} / 5 · ${this.L[k].name}`,text,list,acts,ok?'ok':'bad');
+  const acts=[];if(ok){this.save();const n=this.nextAct();if(n)acts.push(n);acts.push(['REPLAY',()=>this.start(this.k,true)])}else acts.push(['TRY AGAIN',()=>this.start(this.k,true),'primary']);
+  acts.push(['LESSON LIST',()=>{location.href=this.home}]);
+  $('coachText').innerHTML=ok?'Lesson complete.':'Not this time. Try again.';
+  this.sheet('result '+(ok?'ok':'bad'),ok?'LESSON COMPLETE':'NOT YET','<p>'+text+'</p>'+(list&&list.length?(ok?'<h3>YOU LEARNED</h3>':'')+'<ul class="ts-list">'+list.map(t=>/^<li/.test(t)?t:'<li>'+t+'</li>').join('')+'</ul>':''),acts);
  },
  judge(wins,winner){
   const k=this.k;
-  if(k===1){this.finish(true,'Round complete! Each slot fought the one across from it.',['Same suit: the higher number wins','Different suits: Hammer > Scissors > Paper > Hammer','Winning 2 of 3 slots wins the round']);return true}
-  if(k===2){if(wins[0]===3){this.finish(true,'Perfect: you beat all three slots by following the circle!',['Pick the suit that beats the enemy suit','Win all 3 slots for a sweep']);return true}
-   this.finish(false,`You won ${wins[0]} of 3 slots. Match each enemy card with the suit that beats it: Scissors → Hammer, Hammer → Paper, Paper → Scissors.`);return true}
-  if(k===3){const dmg=100-S.hp[1];if(dmg>=18){this.finish(true,`${dmg} damage in one round!`,['Big number beating small number = big damage','Winning all 3 slots adds +5 bonus damage']);return true}
-   this.finish(false,`Only ${dmg} damage. Win all 3 slots (sweep +5) and use big numbers on slots you are sure to win. Aim for 18+.`);return true}
-  if(k===4){if(winner===0){this.state='play';return false}
-   this.finish(false,'You need to win at least 2 of 3 slots to win the round and choose a discard.');return true}
-  if(k===6){if(isChargeLine(0)){this.finish(true,'CHARGE!!! Your cards rose 3 → 4 → 5, so you draw 2 cards next round.',['Rising by exactly 1 from slot 1 to slot 3, any suits','Works even if you lose the round','Charge draws 2 cards instead of 1']);return true}
-   this.finish(false,'No charge yet. Put Hammer 3 in slot 1, Paper 4 in slot 2 and Scissors 5 in slot 3: the numbers must rise by 1 from left to right.');return true}
-  if(k===7){if(isMessUpLine(0)){animateMessUp(1,null,S.token);this.finish(true,'MESS UP!!! Three Hammers falling 6 → 5 → 4: the enemy shoves a random card from its hand back into its deck and reshuffles.',['Same suit, falling by exactly 1 from slot 1 to slot 3','Works even if you lose the round','The enemy loses a card from its hand, not from the board']);return true}
-   this.finish(false,'No mess up yet. Put Hammer 6 in slot 1, Hammer 5 in slot 2 and Hammer 4 in slot 3: same suit, falling by 1.');return true}
-  if(k===8){if(isChargeLine(0)){this.state='play';return false}
-   this.finish(false,'Make the CHARGE line first: Hammer 3, Paper 4, Scissors 5 in slots 1, 2, 3. The 2 extra cards are what push you over the limit.');return true}
+  if(k===1){this.finish(true,'Each slot was its own fight:',[this.why()]);return true}
+  if(k===2){if(wins[0]===3)this.finish(true,'You beat all three slots.',['Hammer beats Scissors, Scissors beats Paper, Paper beats Hammer','Same suit: the higher number wins']);else this.finish(false,'You won '+wins[0]+' of 3 slots.',[this.why()]);return true}
+  if(k===3){const dmg=100-S.hp[1];if(dmg>=18)this.finish(true,dmg+' damage in one round.',['Damage is the gap between the numbers','Same number, different suits: the number × 2','Win all 3 slots: +5 damage']);else this.finish(false,'You dealt '+dmg+' damage and need 18. Match your big numbers with their small ones.');return true}
+  if(k===4){if(winner===0)return false;this.finish(false,'You need to win more slots than the enemy.',[this.why()]);return true}
+  if(k===6){if(isChargeLine(0))this.finish(true,'CHARGE!!! You draw 2 cards next round.',['Numbers rise by 1 from slot 1 to slot 3','Any suits, even if you lose the round']);else this.finish(false,'No charge. Put Hammer 3, Paper 4 and Scissors 5 in slots 1, 2 and 3.');return true}
+  if(k===7){if(isMessUpLine(0)){animateMessUp(1,null,S.token);this.finish(true,'MESS UP!!! The enemy shuffles a hand card back into its deck.',['Same suit, falling by 1 from slot 1 to slot 3','Works even if you lose the round'])}else this.finish(false,'No mess up. Put Hammer 6, 5 and 4 in slots 1, 2 and 3.');return true}
+  if(k===8){if(isChargeLine(0))return false;this.finish(false,'Make the CHARGE first: Hammer 3, Paper 4, Scissors 5 in slots 1, 2 and 3.');return true}
   return false
  },
- roundDone(){if(this.k===8){this.finish(true,'HAND LIMIT! CHARGE gave you 2 cards, so you went past 10 and a random card from your hand was discarded.',['Maximum hand: 10 cards','A card drawn over 10 discards a random card from your hand','Spend your cards before you stack charges']);return}
-  this.finish(true,'Discarded! Played cards you keep go back to your hand, and you draw a card each round.',['The round winner picks the discard','Everyone else discards at random','Next: a full practice match vs the training bot'])}
+ roundDone(){if(this.k===8){this.finish(true,'You drew past 10 cards, so a random card was discarded.',['A hand holds 10 cards at most','Spend cards before you draw more']);return}
+  this.finish(true,'Card discarded. The others went back to your hand.',['Win more slots than the enemy to win the round','The round winner chooses 1 played card to discard','Discarded cards leave the game'])}
 });
+$('coachHint').addEventListener('click',()=>TUT.hint());
 const tutMatch=location.search.match(/[?&]lesson=([1-4]|[6-8])(&|$)/);
 if(tutMatch){
  const k=+tutMatch[1];
@@ -1566,7 +1646,7 @@ function stdJackpot(w,token){return new Promise(res=>{
   deckInfo();
   let T,S,H;
   if(n<5){T=n===0?'LEARN THE BASICS':'CLASSIC LESSON '+(n+1)+' / 5';S=n===0?'5 short lessons · then ranked opens':'Finish the basics to unlock ranked';H=n===4?'./index.html?practice=1':'./index.html?lesson='+(n+1)}
-  else if(sn<9){let k=1;while(sd.includes(k)&&k<9)k++;T=sn===0?'LEARN STANDARD':'STANDARD LESSON '+k+' / 9';S='Effect cards, learned by playing';H='./tutorial.html#s'+k}
+  else if(sn<9){let k=1;while(sd.includes(k)&&k<9)k++;T=sn===0?'LEARN STANDARD':'STANDARD LESSON '+k+' / 9';S='Effect cards, learned by playing';H='./standard.html?learn='+k}
   else if(ready){T='CRAFT A CARD';S='You have ★ '+st[0]+' · '+st[1]+' · '+st[2];H='./campaign.html#craft'}
   else{const m=nextMatch(c);if(m){T=(cleared?'CONTINUE: ':'START: ')+BOSS[m.b];S='Campaign · Tier '+m.t+' · Match '+m.m;H='./campaign.html'}else{T='PLAY RANKED';S='Climb from C-troop to SSS';H='./online.html'}}
   $('hubNextT').textContent=T;$('hubNextS').textContent=S;$('hubNext').href=H;
