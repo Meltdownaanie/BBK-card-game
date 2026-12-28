@@ -370,14 +370,14 @@ function dbList(){const sel=dbPick(),all=DK.all();
  return '<button type="button" class="db-new" data-a="new"'+(all.length>=DK.MAX?' disabled':'')+'><b>+ NEW DECK</b><small>'+(all.length>=DK.MAX?'You have '+DK.MAX+' decks. Delete one first.':'Pick a play style. Done in 2 taps.')+'</small></button><div class="db-list">'+
   (STD_CP?tile('best','BEST OF MY CARDS',dbBest(),STD_CP.owned.size+' / 30 crafted'):'')+
   all.map(k=>{const u=STD_CP?DK.fit(k.cards.filter(dbOwned)):k.cards;return tile(k.id,k.name,u,STD_CP?k.cards.filter(dbOwned).length+' of '+k.cards.length+' cards crafted':dbTags(k.cards))}).join('')+'</div>'}
-function dbNew(){return '<div class="db-list">'+DK.STYLES.map((s,i)=>'<div class="db-deck"><button type="button" class="db-sel" data-a="style" data-i="'+i+'"><b>'+s.name+'</b><small>'+esc(s.info)+'</small>'+dbGold(s.cards)+'</button></div>').join('')+'<div class="db-deck empty"><button type="button" class="db-sel" data-a="empty"><b>PICK MY OWN CARDS</b><small>3 short steps. We can fill the rest for you.</small></button></div></div>'}
+function dbNew(){return '<div class="db-list">'+DK.STYLES.map((s,i)=>'<div class="db-deck"><button type="button" class="db-sel" data-a="style" data-i="'+i+'"><b>'+s.name+'</b><small>'+esc(s.info)+'</small>'+dbGold(s.cards)+'</button></div>').join('')+'<div class="db-deck empty"><button type="button" class="db-sel" data-a="empty"><b>PICK MY OWN CARDS</b><small>Pick Tier 1, 2, then 3. We can fill the rest for you.</small></button></div></div>'}
 function dbEdit(){const k=DK.get(DB.id),l=k.cards,n=dbCnt(l),m=C.limits(l),t=DB.t;let rows='';
  for(let c=0;c<30;c++){if(C.tier(c)!==t)continue;const on=l.includes(c),lock=!on&&!dbOwned(c),f=C.FX[c];
   rows+='<button type="button" class="std-row'+(on?' on':'')+(lock?' std-locked':'')+'" data-a="card" data-c="'+c+'" aria-pressed="'+on+'"'+(lock?' disabled':'')+'>'+dbChip(c)+'<span class="txt"><small><span class="std-trg">'+esc(f[0])+'</span> '+esc(C.VI(c))+(dbOwned(c)?'':' · NOT CRAFTED')+'</small>'+stdGrpHTML(c)+stdFxText(f[1])+'</span><span class="db-tick" aria-hidden="true"></span></button>'}
  return '<label class="db-name"><span>DECK NAME</span><input id="dbName" maxlength="'+DK.LEN+'" value="'+esc(k.name)+'" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>'+
-  '<div class="db-steps" role="tablist">'+[2,1,0].map((x,i)=>'<button type="button" role="tab" data-a="tier" data-t="'+x+'" class="t'+(x+1)+(n[x]>=m[x]?' full':'')+'" aria-selected="'+(x===t)+'"><small>STEP '+(i+1)+'</small><b>'+'★'.repeat(x+1)+' '+n[x]+' / '+m[x]+'</b></button>').join('')+'</div>'+
-  '<p class="db-tip">'+(n[t]>=m[t]?'Step done. Tap another card to swap it in.':'Pick '+(m[t]-n[t])+' more '+DB_COL[t].toLowerCase()+' card'+(m[t]-n[t]>1?'s':'')+'.')+'</p>'+rows}
-function dbNext(){const l=DK.get(DB.id).cards,n=dbCnt(l),m=C.limits(l),free=t=>n[t]<m[t]&&[...Array(30).keys()].some(c=>C.tier(c)===t&&!l.includes(c)&&dbOwned(c));return [2,1,0].filter(t=>t!==DB.t).find(free)??(free(DB.t)?DB.t:-1)}
+  '<div class="db-steps" role="tablist">'+[0,1,2].map(x=>'<button type="button" role="tab" data-a="tier" data-t="'+x+'" class="t'+(x+1)+(n[x]>=m[x]?' full':'')+'" aria-selected="'+(x===t)+'"><small>TIER '+(x+1)+'</small><b>'+'★'.repeat(x+1)+' '+n[x]+' / '+m[x]+'</b></button>').join('')+'</div>'+
+  '<p class="db-tip">'+(n[t]>=m[t]?'Tier '+(t+1)+' is full. Tap another card to swap it in.':'Pick '+(m[t]-n[t])+' more '+DB_COL[t].toLowerCase()+' card'+(m[t]-n[t]>1?'s':'')+'.')+'</p>'+rows}
+function dbNext(){const l=DK.get(DB.id).cards,n=dbCnt(l),m=C.limits(l),free=t=>n[t]<m[t]&&[...Array(30).keys()].some(c=>C.tier(c)===t&&!l.includes(c)&&dbOwned(c));return [0,1,2].filter(t=>t!==DB.t).find(free)??(free(DB.t)?DB.t:-1)}
 function dbRender(){const v=DB.view,P=$('stdBuilder');P.dataset.view=v;
  $('dbBody').innerHTML=v==='list'?dbList():v==='new'?dbNew():dbEdit();
  const T={list:STD_CP?'CHOOSE A DECK':'MY DECKS',new:'NEW DECK',edit:'EDIT DECK'};$('stdTitle').textContent=T[v];
@@ -400,8 +400,8 @@ function stdBuilderWire(){
   if(a==='use'){dbUse(id);const y=$('stdBuilder').scrollTop;dbRender();$('stdBuilder').scrollTop=y}
   else if(a==='new'){dbGo('new');DB.on('new')}
   else if(a==='style'){const s=DK.STYLES[+b.dataset.i],k=DK.add(s.name,s.cards);if(k){dbUse(k.id);dbGo('list');dbToast('Deck saved: '+k.name);DB.on('style')}}
-  else if(a==='empty'){const k=DK.add('MY DECK',[]);if(k){dbUse(k.id);DB.t=2;dbGo('edit',k.id);DB.on('style')}}
-  else if(a==='edit'){DB.t=2;dbGo('edit',id);DB.on('edit')}
+  else if(a==='empty'){const k=DK.add('MY DECK',[]);if(k){dbUse(k.id);DB.t=0;dbGo('edit',k.id);DB.on('style')}}
+  else if(a==='edit'){DB.t=0;dbGo('edit',id);DB.on('edit')}
   else if(a==='copy'){const o=DK.get(id),k=DK.add(o.name,o.cards);if(k){dbUse(k.id);dbGo('list');dbToast('Copied: '+k.name)}else dbToast('You have '+DK.MAX+' decks. Delete one first.')}
   else if(a==='del'){const r=DK.remove(id);if(r){dbUse(DK.activeId());dbRender();dbToast('Deleted: '+r.deck.name,()=>{DK.restore(r);dbUse(r.deck.id);dbRender()})}}
   else if(a==='undo'){const u=DB.undo;$('dbToast').hidden=true;DB.undo=null;if(u)u()}
