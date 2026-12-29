@@ -103,6 +103,18 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
 .rfx{font-size:11px;line-height:1.6;color:var(--c-ink);text-align:left;background:var(--c-line);border-radius:8px;padding:8px 10px;margin:0 0 4px}
 .rfx small{display:block;color:var(--c-gold);margin-bottom:3px}
 .tag{display:inline-block;font-size:11px;padding:4px 8px;border-radius:6px;background:var(--c-teal);color:var(--c-dark);margin-bottom:8px}
+.cfx{position:fixed;inset:0;z-index:60;overflow:hidden;--p:0;--fx:#4da6ff;background:rgba(7,4,15,.86);animation:cfxIn .18s;touch-action:none}.cfx.t2{--fx:#b57bff}.cfx.t3{--fx:#ffd34d}.cfx.un{background:none;pointer-events:none}
+.cfx.out{background:transparent;transition:background .26s}.cfx canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.cfx.un .cfx-rays{display:none}
+.cfx-rays{position:absolute;left:50%;top:45%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(var(--fx) 0 9deg,transparent 9deg 24deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 42%);mask:radial-gradient(circle,#000 0,transparent 42%);opacity:calc(var(--p) * .42);animation:cfxSpin 14s linear infinite}
+.cfx.out .cfx-rays{opacity:0;transition:opacity .2s}
+.cfx-card{position:absolute;width:96px;height:120px;z-index:1;perspective:700px;filter:drop-shadow(0 0 calc(4px + var(--p) * 14px) var(--fx))}.cfx-in{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.cfx-back,.cfx-front{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.cfx-back{border-radius:10px;box-sizing:border-box}.cfx-front{transform:rotateY(180deg)}.cfx-front .rcard{margin:0;width:100%;height:100%;box-sizing:border-box}
+.cfx-flash{position:absolute;inset:0;background:#fff7e8;opacity:0;animation:cfxFlash .32s steps(5);z-index:3;pointer-events:none}
+.cfx-tag{position:absolute;left:50%;z-index:4;padding:9px 14px;border-radius:9px;background:var(--c-teal);color:var(--c-dark);font:400 20px/1 var(--pf);white-space:nowrap;box-shadow:0 0 0 4px var(--c-line);transform:translate(-50%,-100%) scale(0)}.cfx-tag.dup{background:var(--c-coral)}.cfx-tag.same{background:var(--c-gold)}
+.cfx-tag.on{transform:translate(-50%,-100%) scale(1) rotate(-3deg);animation:cfxStamp .24s steps(5)}
+.cfx-ghost{position:absolute;box-sizing:border-box}.rcard{box-sizing:border-box;height:120px;justify-content:center;gap:8px}.rcard img{width:46px;height:46px}.rcard b{font-size:27px;line-height:1}.sheet-box .tag{display:table;margin:0 auto 9px}
+@keyframes cfxIn{from{opacity:0}}@keyframes cfxSpin{to{transform:rotate(360deg)}}@keyframes cfxFlash{0%{opacity:.85}}@keyframes cfxStamp{from{transform:translate(-50%,-100%) scale(2.4) rotate(9deg);opacity:0}}
+.wallet .star.pop{animation:cfxPop .16s}@keyframes cfxPop{50%{scale:1.18}}
 .tag.dup{background:var(--c-coral)}.tag.same{background:var(--c-gold)}
 .stars-won{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
 .stars-won i{font-style:normal;font-size:26px;animation:starPop .35s both}
@@ -145,6 +157,7 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
 <script src="./std-core.js?v=20261228a"></script>
 <script src="./stages.js?v=1"></script>
 <script src="./decks.js?v=1"></script>
+<script src="./craft-fx.js?v=1"></script>
 <script>
 (function(){
 const C=window.Std184,KEY='184.campaign.v1',RES='184.campaign.result';
@@ -238,17 +251,24 @@ function applyResult(){let r=null;try{r=JSON.parse(localStorage.getItem(RES)||'n
  sheet('<h3>VICTORY!</h3><p>'+B.name+' · Match '+(START[t]+m+1)+' · '+nm+'</p><div class="stars-won">'+got.map((c,i)=>'<i class="'+COL[c]+'" style="animation-delay:'+(0.1*i)+'s">★</i>').join('')+'</div><p>+'+got.length+' stars ('+[0,1,2].map(c=>got.filter(x=>x===c).length?got.filter(x=>x===c).length+' '+COLN[c]:'').filter(Boolean).join(', ')+')</p>'+bonus+open+'<div class="sheet-row"><button class="btn-sec" id="shCraft">CRAFT</button><button class="btn-go" id="shOk">'+(first&&more?'NEXT MATCH ▶':'CONTINUE')+'</button></div>',
   {shOk:closeSheet,shCraft:()=>{closeSheet();tab('craft')}})}
 /* ---- craft ---- */
-function craft(t){if(st.stars[t]<COST[t])return;st.stars[t]-=COST[t];
- const pool=tierCards(t),c=pool[Math.floor(Math.random()*pool.length)],same=st.lastCraft[t]===c,dup=(st.owned[c]||0)>0;
- st.lastCraft[t]=c;
- if(!dup){st.owned[c]=1;save();render();sheet('<span class="tag">NEW CARD!</span>'+cardHTML(c)+'<p>Its effect is now available in your campaign deck.</p><div class="sheet-row"><button class="btn-go" id="shOk">OK</button></div>',{shOk:closeSheet});return}
- save();wallet();
- const back=same?COST[t]:COST[t]/2;
- sheet('<span class="tag '+(same?'same':'dup')+'">'+(same?'SAME AS YOUR LAST CRAFT':'DUPLICATE')+'</span>'+cardHTML(c)+'<p>You already own this card ('+st.owned[c]+'). '+(same?'Uncraft it to get all '+back+' stars back.':'Uncraft it for half the stars ('+back+').')+'</p><div class="sheet-row"><button class="btn-sec" id="shKeep">KEEP</button><button class="btn-go" id="shUn">UNCRAFT +'+back+' ★</button></div>',
-  {shKeep:()=>{st.owned[c]++;save();render();closeSheet()},shUn:()=>{st.stars[t]+=back;save();render();closeSheet()}})}
+const WAL=['wB','wP','wG'];let craftBusy=false;
+/* the stars and the card are saved before the animation starts: closing the page or the box never loses anything */
+const starStep=(t,from,dir)=>{let n=from;const e=$(WAL[t]);e.textContent=n;return ()=>{n+=dir;e.textContent=n;const w=e.closest('.star');if(w){w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop')}}};
+async function craft(t,want){if(craftBusy||st.stars[t]<COST[t])return;craftBusy=true;const before=st.stars[t];st.stars[t]-=COST[t];
+ const pool=tierCards(t),c=want!=null?want:pool[Math.floor(Math.random()*pool.length)],same=st.lastCraft[t]===c,dup=(st.owned[c]||0)>0,had=st.owned[c]||0,back=same?COST[t]:COST[t]/2;
+ st.lastCraft[t]=c;st.owned[c]=had+1;save();
+ const show=()=>{render();
+  if(!dup)sheet('<span class="tag">NEW CARD!</span>'+cardHTML(c)+'<p>Its effect is now available in your campaign deck.</p><div class="sheet-row"><button class="btn-go" id="shOk">OK</button></div>',{shOk:closeSheet});
+  else sheet('<span class="tag '+(same?'same':'dup')+'">'+(same?'SAME AS YOUR LAST CRAFT':'DUPLICATE')+'</span>'+cardHTML(c)+'<p>You already own this card ('+had+'). '+(same?'Uncraft it to get all '+back+' stars back.':'Uncraft it for half the stars ('+back+').')+'</p><div class="sheet-row"><button class="btn-sec" id="shKeep">KEEP</button><button class="btn-go" id="shUn">UNCRAFT +'+back+' ★</button></div>',{shKeep:closeSheet,shUn:()=>uncraft(c,t,back)});
+  return $('sheetBox').querySelector('.rcard')};
+ let shown=false;const land=()=>{shown=true;return show()};
+ try{if(window.CraftFX)await CraftFX.craft({tier:t,front:cardHTML(c).split('<div class="rfx">')[0],from:$(WAL[t]),stars:COST[t],kind:!dup?'new':same?'same':'dup',onStar:starStep(t,before,-1),land})}catch(e){}
+ if(!shown)show();craftBusy=false;const ok=$('sheetBox').querySelector('.btn-go');if(ok)ok.focus({preventScroll:true})}
+async function uncraft(c,t,back){if(craftBusy||!(st.owned[c]>0))return;craftBusy=true;const before=st.stars[t];st.owned[c]--;if(!st.owned[c])delete st.owned[c];st.stars[t]+=back;save();
+ const el=$('sheetBox').querySelector('.rcard');const p=window.CraftFX?CraftFX.uncraft({tier:t,from:el,to:$(WAL[t]),stars:back,onStar:starStep(t,before,1)}):null;closeSheet();try{await p}catch(e){}render();craftBusy=false}
 function cardSheet(c){const t=C.tier(c),n=st.owned[c]||0,back=COST[t]/2;
  sheet(cardHTML(c)+'<p>Owned: '+n+'.'+(n===1?' Uncrafting your only copy turns this card back into a plain card.':'')+'</p><div class="sheet-row"><button class="btn-sec" id="shOk">CLOSE</button><button class="'+(n===1?'btn-warn':'btn-go')+'" id="shUn">UNCRAFT +'+back+' ★</button></div>',
-  {shOk:closeSheet,shUn:()=>{st.owned[c]=n-1;if(!st.owned[c])delete st.owned[c];st.stars[t]+=back;save();render();closeSheet()}})}
+  {shOk:closeSheet,shUn:()=>uncraft(c,t,back)})}
 /* ---- tabs ---- */
 function tab(which){const cr=which==='craft';$('viewCraft').hidden=!cr;$('viewCampaign').hidden=cr;$('tabCraft').setAttribute('aria-selected',cr);$('tabCampaign').setAttribute('aria-selected',!cr);$('cpTitle').textContent=cr?'CRAFT':'CAMPAIGN';document.body.classList.toggle('on-map',!cr);
  try{history.replaceState(null,'',cr?'#craft':'#campaign')}catch(e){}}
