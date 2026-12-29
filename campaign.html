@@ -115,6 +115,8 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
 .cfx-ghost{position:absolute;box-sizing:border-box}.rcard .fx-stars{position:absolute;left:5px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--tc);font:400 15px/1 var(--pf),system-ui,'Segoe UI Symbol',sans-serif;font-style:normal;-webkit-text-stroke:3px #1a1332;paint-order:stroke fill;pointer-events:none}.rcard .fx-stars u{display:block;text-decoration:none}
 .rt1{--tc:#3aa8ff}.rt2{--tc:#b277ff}.rt3{--tc:#ffc21a}
 .cfx .cfx-front .fx-stars u{opacity:0}.cfx.open .cfx-front .fx-stars u{opacity:1;animation:cfxStar .26s steps(6) both}.cfx.open .fx-stars u:nth-child(1){animation-delay:.38s}.cfx.open .fx-stars u:nth-child(2){animation-delay:.52s}.cfx.open .fx-stars u:nth-child(3){animation-delay:.66s}
+.sheet-box{max-height:calc(100dvh - 20px);overflow:auto;box-sizing:border-box}
+@media (orientation:landscape) and (max-height:519px) and (min-width:560px){.sheet{padding:8px}.sheet-box:has(.rcard){max-width:620px;margin:0;padding:14px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 14px;align-items:center}.sheet-box:has(.rcard)>.rcard{grid-column:1;grid-row:1/9;margin:0 auto}.sheet-box:has(.rcard)>:not(.rcard){grid-column:2;margin-left:0;margin-right:0}.sheet-box:has(.rcard)>p{margin:0;text-align:left}.sheet-box:has(.rcard)>.tag{margin:0}}
 @keyframes cfxStar{from{opacity:0;transform:scale(3.2) rotate(-50deg)}}
 .rcard{position:relative;box-sizing:border-box;height:120px;justify-content:center;gap:8px}.rcard img{width:46px;height:46px}.rcard b{font-size:27px;line-height:1}.sheet-box .tag{display:table;margin:0 auto 9px}
 @keyframes cfxIn{from{opacity:0}}@keyframes cfxSpin{to{transform:rotate(360deg)}}@keyframes cfxFlash{0%{opacity:.85}}@keyframes cfxStamp{from{transform:translate(-50%,-100%) scale(2.4) rotate(9deg);opacity:0}}
@@ -281,6 +283,6 @@ render();tab(location.hash==='#craft'?'craft':'campaign');applyResult();
 window.__CP={get st(){return st},render,craft,applyResult};   // test hook
 })();
 </script>
-<script src="./ui-scale.js?v=3"></script>
+<script src="./ui-scale.js?v=4"></script>
 </body>
 </html>
