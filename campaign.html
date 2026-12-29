@@ -112,7 +112,11 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
 .cfx-flash{position:absolute;inset:0;background:#fff7e8;opacity:0;animation:cfxFlash .32s steps(5);z-index:3;pointer-events:none}
 .cfx-tag{position:absolute;left:50%;z-index:4;padding:9px 14px;border-radius:9px;background:var(--c-teal);color:var(--c-dark);font:400 20px/1 var(--pf);white-space:nowrap;box-shadow:0 0 0 4px var(--c-line);transform:translate(-50%,-100%) scale(0)}.cfx-tag.dup{background:var(--c-coral)}.cfx-tag.same{background:var(--c-gold)}
 .cfx-tag.on{transform:translate(-50%,-100%) scale(1) rotate(-3deg);animation:cfxStamp .24s steps(5)}
-.cfx-ghost{position:absolute;box-sizing:border-box}.rcard{box-sizing:border-box;height:120px;justify-content:center;gap:8px}.rcard img{width:46px;height:46px}.rcard b{font-size:27px;line-height:1}.sheet-box .tag{display:table;margin:0 auto 9px}
+.cfx-ghost{position:absolute;box-sizing:border-box}.rcard .fx-stars{position:absolute;left:5px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--tc);font:400 15px/1 var(--pf),system-ui,'Segoe UI Symbol',sans-serif;font-style:normal;-webkit-text-stroke:3px #1a1332;paint-order:stroke fill;pointer-events:none}.rcard .fx-stars u{display:block;text-decoration:none}
+.rt1{--tc:#3aa8ff}.rt2{--tc:#b277ff}.rt3{--tc:#ffc21a}
+.cfx .cfx-front .fx-stars u{opacity:0}.cfx.open .cfx-front .fx-stars u{opacity:1;animation:cfxStar .26s steps(6) both}.cfx.open .fx-stars u:nth-child(1){animation-delay:.38s}.cfx.open .fx-stars u:nth-child(2){animation-delay:.52s}.cfx.open .fx-stars u:nth-child(3){animation-delay:.66s}
+@keyframes cfxStar{from{opacity:0;transform:scale(3.2) rotate(-50deg)}}
+.rcard{position:relative;box-sizing:border-box;height:120px;justify-content:center;gap:8px}.rcard img{width:46px;height:46px}.rcard b{font-size:27px;line-height:1}.sheet-box .tag{display:table;margin:0 auto 9px}
 @keyframes cfxIn{from{opacity:0}}@keyframes cfxSpin{to{transform:rotate(360deg)}}@keyframes cfxFlash{0%{opacity:.85}}@keyframes cfxStamp{from{transform:translate(-50%,-100%) scale(2.4) rotate(9deg);opacity:0}}
 .wallet .star.pop{animation:cfxPop .16s}@keyframes cfxPop{50%{scale:1.18}}
 .tag.dup{background:var(--c-coral)}.tag.same{background:var(--c-gold)}
@@ -232,7 +236,7 @@ function render(){wallet();renderCampaign();renderCraft()}
 function sheet(html,binds){$('sheetBox').innerHTML=html;$('sheet').hidden=false;for(const id in binds){const e=$(id);if(e)e.addEventListener('click',binds[id])}}
 function closeSheet(){$('sheet').hidden=true}
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
-function cardHTML(c){const s=SUITN[C.S(c)],f=C.FX[c];return '<div class="rcard '+s+'">'+icon(s,38)+'<b>'+C.N(c)+'</b></div><div class="rfx"><small>'+esc(C.VI(c))+' · TIER '+(C.tier(c)+1)+' · '+esc(f[0])+'</small>'+esc(f[1])+'</div>'}
+function cardHTML(c){const s=SUITN[C.S(c)],f=C.FX[c];return '<div class="rcard '+s+' rt'+(C.tier(c)+1)+'"><i class="fx-stars" aria-hidden="true">'+'<u>★</u>'.repeat(C.tier(c)+1)+'</i>'+icon(s,38)+'<b>'+C.N(c)+'</b></div><div class="rfx"><small>'+esc(C.VI(c))+' · TIER '+(C.tier(c)+1)+' · '+esc(f[0])+'</small>'+esc(f[1])+'</div>'}
 /* ---- matches ---- */
 function parseKey(k){const [b,t,m]=k.split('-');return {b,t:+t-1,m:+m-1,B:BOSSES.find(x=>x.id===b)}}
 function rollStars(t,n){const got=[];for(let i=0;i<n;i++){const r=Math.random(),d=DROP[t];got.push(r<d[0]?0:r<d[0]+d[1]?1:2)}return got}
