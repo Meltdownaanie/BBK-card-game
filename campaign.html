@@ -117,6 +117,14 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
 .cfx .cfx-front .fx-stars u{opacity:0}.cfx.open .cfx-front .fx-stars u{opacity:1;animation:cfxStar .26s steps(6) both}.cfx.open .fx-stars u:nth-child(1){animation-delay:.38s}.cfx.open .fx-stars u:nth-child(2){animation-delay:.52s}.cfx.open .fx-stars u:nth-child(3){animation-delay:.66s}
 .sheet-box{max-height:calc(100dvh - 20px);overflow:auto;box-sizing:border-box}
 @media (orientation:landscape) and (max-height:519px) and (min-width:560px){.sheet{padding:8px}.sheet-box:has(.rcard){max-width:620px;margin:0;padding:14px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 14px;align-items:center}.sheet-box:has(.rcard)>.rcard{grid-column:1;grid-row:1/9;margin:0 auto}.sheet-box:has(.rcard)>:not(.rcard){grid-column:2;margin-left:0;margin-right:0}.sheet-box:has(.rcard)>p{margin:0;text-align:left}.sheet-box:has(.rcard)>.tag{margin:0}}
+.cfx-melt{position:absolute;left:0;top:0;width:96px;z-index:1}.cfx-melt .rcard{margin:0;width:96px}.cfx-tag.pick{background:var(--c-teal)}
+.trade-btn{grid-column:1/-1;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;margin-top:5px;padding:0 13px;border:0;border-radius:9px;background:#160d2c;color:var(--c-ink);font:400 12px/1.2 var(--pf);text-align:left;cursor:pointer;box-shadow:0 0 0 3px var(--c-line)}
+.trade-btn>*{position:relative;font-weight:400!important;font-size:12px!important}.trade-btn::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--tb);opacity:.38}.trade-btn.t1{--tb:var(--c-blue)}.trade-btn.t2{--tb:var(--c-purple)}.trade-btn.t3{--tb:var(--c-goldstar)}
+.trade-btn:disabled{color:#a79bc4;cursor:not-allowed}.trade-btn:not(:disabled){box-shadow:0 0 0 3px var(--c-line),0 0 0 5px var(--tb)}
+.tr-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 7px;margin:4px 0 11px}.tr-grid .cc{font-size:15px;min-height:62px}.tr-grid .cc img{width:26px;height:26px;max-width:60%;object-fit:contain}.tr-grid .cc .n{font-size:10px;padding:3px 4px;right:-3px;top:-5px}
+.tr-grid .sel,.tr-grid .melt{outline:3px solid var(--c-gold);outline-offset:1px}.tr-grid .melt{outline-color:var(--c-coral)}
+.tr-info{min-height:104px}.tr-sum{font-size:20px;color:var(--c-coral);margin:0 0 7px}.tr-sum.ok{color:var(--c-teal)}.tr-warn{color:#ff9c86!important}.sheet-row button:disabled{opacity:.45;cursor:not-allowed}
+@media (orientation:landscape) and (max-height:519px) and (min-width:560px){.sheet-box:has(.tr-grid){max-width:760px;margin:0;padding:11px 14px}.tr-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.tr-info{min-height:62px}.sheet-box:has(.tr-grid) p{margin:0 0 6px}.sheet-row{margin-top:8px}}
 @keyframes cfxStar{from{opacity:0;transform:scale(3.2) rotate(-50deg)}}
 .rcard{position:relative;box-sizing:border-box;height:120px;justify-content:center;gap:8px}.rcard img{width:46px;height:46px}.rcard b{font-size:27px;line-height:1}.sheet-box .tag{display:table;margin:0 auto 9px}
 @keyframes cfxIn{from{opacity:0}}@keyframes cfxSpin{to{transform:rotate(360deg)}}@keyframes cfxFlash{0%{opacity:.85}}@keyframes cfxStamp{from{transform:translate(-50%,-100%) scale(2.4) rotate(9deg);opacity:0}}
@@ -150,7 +158,7 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
   </section>
 
   <section id="viewCraft" hidden>
-    <p class="hint">Crafting always works and gives a random effect card of that tier (all suits). Same card as your last craft of that tier: keep it or uncraft for all your stars back. Another duplicate: keep it or uncraft for half.</p>
+    <p class="hint">Crafting always works and gives a random effect card of that tier (all suits). Same card as your last craft of that tier: keep it or uncraft for all your stars back. Another duplicate: keep it or uncraft for half. With 7 cards of one tier (copies count) you can melt them and choose any card of that tier.</p>
     <div class="panel" id="craftTiers"></div>
     <div class="panel"><div class="coll-h"><b>COLLECTION</b><span id="collCount">0 / 30</span></div><div class="coll" id="coll"></div>
       <p class="hint" style="margin:10px 0 0">Tap a card you own to read it or uncraft a copy (half the stars back).</p></div>
@@ -163,7 +171,7 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
 <script src="./std-core.js?v=20261228a"></script>
 <script src="./stages.js?v=1"></script>
 <script src="./decks.js?v=1"></script>
-<script src="./craft-fx.js?v=1"></script>
+<script src="./craft-fx.js?v=2"></script>
 <script>
 (function(){
 const C=window.Std184,KEY='184.campaign.v1',RES='184.campaign.result';
@@ -174,6 +182,7 @@ const BOSSES=[{id:'rock',suit:'hammer',S:'H',name:'HAMMER BOSS'},{id:'paper',sui
 const TIERS=[{n:4,nums:[0,1,2,3],stars:2,bonus:[5,0,0],level:'EASY'},{n:3,nums:[4,5,6],stars:3,bonus:[0,3,0],level:'NORMAL'},{n:3,nums:[7,8,9],stars:4,bonus:[0,0,1],level:'EXPERT'}];
 const DROP=[[.97,.02,.01],[.87,.09,.04],[.70,.20,.10]];         // blue / purple / gold per star, by stage tier
 const COST=[20,10,6];                                              // craft cost per tier, paid in that tier's colour
+const TRADE=7;                                                     // copies of one tier that can be melted into 1 card of your choice (same tier)
 const COL=['b','p','g'],COLN=['blue','purple','gold'];
 const tierCards=t=>{const l=[];for(let c=0;c<30;c++)if(C.tier(c)===t)l.push(c);return l};
 /* ---- state ---- */
@@ -225,9 +234,12 @@ function renderDetail(){const k=sel.k,{b,t,m,B}=parseKey(k),T=TIERS[t],S=G.get(k
  $('detail').querySelectorAll('.mc').forEach(e=>e.addEventListener('click',()=>sheet(cardHTML(+e.dataset.c)+'<div class="sheet-row"><button class="btn-go" id="shOk">OK</button></div>',{shOk:closeSheet})));
  $('detail').querySelectorAll('[data-step]').forEach(e=>e.addEventListener('click',()=>{const n=P.list.length;try{localStorage.setItem(PICK,P.list[(P.i+ +e.dataset.step+n)%n].id)}catch(err){}renderDetail()}))}
 function play(k){if(!isOpen(k))return;st.playing=k;save();location.href='./standard.html?campaign='+encodeURIComponent(k)+'&go=1'}
+const copies=t=>tierCards(t).reduce((n,c)=>n+(st.owned[c]||0),0);
+const tradeBtn=t=>{const n=copies(t);return '<button type="button" class="trade-btn t'+(t+1)+'" data-tr="'+t+'" style="--w:'+Math.min(100,n*100/TRADE)+'%"'+(n<TRADE?' disabled':'')+'><span>MELT '+TRADE+' CARDS, CHOOSE 1</span><b>'+Math.min(n,TRADE)+' / '+TRADE+'</b></button>'};
 function renderCraft(){
  $('craftTiers').innerHTML=[0,1,2].map(t=>{const own=tierCards(t).filter(c=>st.owned[c]>0).length,tot=tierCards(t).length;
-  return '<div class="craft-tier"><b>TIER '+(t+1)+'</b><button type="button" class="craft-btn t'+(t+1)+'" data-t="'+t+'" '+(st.stars[t]<COST[t]?'disabled':'')+'>CRAFT · '+COST[t]+' ★</button><small>'+own+' / '+tot+' cards · costs '+COST[t]+' '+COLN[t]+' stars (you have '+st.stars[t]+')</small></div>'}).join('');
+  return '<div class="craft-tier"><b>TIER '+(t+1)+'</b><button type="button" class="craft-btn t'+(t+1)+'" data-t="'+t+'" '+(st.stars[t]<COST[t]?'disabled':'')+'>CRAFT · '+COST[t]+' ★</button><small>'+own+' / '+tot+' cards · costs '+COST[t]+' '+COLN[t]+' stars (you have '+st.stars[t]+')</small>'+tradeBtn(t)+'</div>'}).join('');
+ $('craftTiers').querySelectorAll('.trade-btn').forEach(b=>b.addEventListener('click',()=>tradePick(+b.dataset.tr)));
  $('craftTiers').querySelectorAll('.craft-btn').forEach(b=>b.addEventListener('click',()=>craft(+b.dataset.t)));
  let html='';for(let t=0;t<3;t++){html+='<div class="coll-row-h">TIER '+(t+1)+'</div>';
   for(const s of [0,1,2])for(const c of tierCards(t))if(C.S(c)===s){const n=st.owned[c]||0;html+='<button type="button" class="cc '+SUITN[s]+(n?' own':'')+'" data-c="'+c+'" aria-label="'+esc(C.VI(c))+(n?' owned x'+n:' not owned')+'">'+icon(SUITN[s],20)+C.N(c)+(n>1?'<span class="n">x'+n+'</span>':'')+'</button>'}}
@@ -272,6 +284,30 @@ async function craft(t,want){if(craftBusy||st.stars[t]<COST[t])return;craftBusy=
  if(!shown)show();craftBusy=false;const ok=$('sheetBox').querySelector('.btn-go');if(ok)ok.focus({preventScroll:true})}
 async function uncraft(c,t,back){if(craftBusy||!(st.owned[c]>0))return;craftBusy=true;const before=st.stars[t];st.owned[c]--;if(!st.owned[c])delete st.owned[c];st.stars[t]+=back;save();
  const el=$('sheetBox').querySelector('.rcard');const p=window.CraftFX?CraftFX.uncraft({tier:t,from:el,to:$(WAL[t]),stars:back,onStar:starStep(t,before,1)}):null;closeSheet();try{await p}catch(e){}render();craftBusy=false}
+/* ---- melt 7 cards of one tier, choose 1 ---- */
+function autoMelt(t,want){const own=tierCards(t).filter(c=>st.owned[c]>0),use={};let left=TRADE;
+ while(left){const spare=own.filter(c=>st.owned[c]-(use[c]||0)>1).sort((a,b)=>st.owned[b]-(use[b]||0)-st.owned[a]+(use[a]||0));if(!spare.length)break;use[spare[0]]=(use[spare[0]]||0)+1;left--}
+ for(const c of own.sort((a,b)=>(a===want)-(b===want)||C.N(a)-C.N(b)))if(left&&st.owned[c]-(use[c]||0)>0){use[c]=(use[c]||0)+1;left--}
+ return use}
+const trCell=(c,cls,badge,lab)=>'<button type="button" class="cc '+SUITN[C.S(c)]+' '+cls+'" data-c="'+c+'" aria-label="'+esc(C.VI(c))+lab+'">'+icon(SUITN[C.S(c)],26)+C.N(c)+(badge?'<span class="n">'+badge+'</span>':'')+'</button>';
+function tradePick(t,want){if(craftBusy||copies(t)<TRADE)return;const f=want!=null?C.FX[want]:null;
+ sheet('<h3>CHOOSE A TIER '+(t+1)+' CARD</h3><div class="tr-grid">'+tierCards(t).map(c=>{const n=st.owned[c]||0;return trCell(c,'own'+(c===want?' sel':''),n?'x'+n:'NEW',n?', owned '+n:', new')}).join('')+'</div>'+
+  '<div class="rfx tr-info">'+(f?'<small>'+esc(C.VI(want))+' · '+esc(f[0])+'</small>'+esc(f[1]):'<small>TAP A CARD TO READ IT</small>You get exactly the card you choose.')+'</div><div class="sheet-row"><button class="btn-sec" id="shOk">CANCEL</button><button class="btn-go" id="trNext"'+(f?'':' disabled')+'>NEXT</button></div>',
+  {shOk:closeSheet,trNext:()=>tradeMelt(t,want,autoMelt(t,want))});
+ $('sheetBox').querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>tradePick(t,+b.dataset.c)))}
+function tradeMelt(t,want,use){const own=tierCards(t).filter(c=>st.owned[c]>0),sum=Object.values(use).reduce((a,b)=>a+b,0),lost=own.filter(c=>c!==want&&use[c]===st.owned[c]);
+ sheet('<h3>MELT '+TRADE+' CARDS</h3><p>You get '+esc(C.VI(want))+'. Tap a card to change how many copies you melt.</p><div class="tr-grid">'+own.map(c=>trCell(c,'own'+(use[c]?' melt':''),(use[c]||0)+'/'+st.owned[c],', melt '+(use[c]||0)+' of '+st.owned[c])).join('')+'</div>'+
+  '<div class="tr-sum'+(sum===TRADE?' ok':'')+'">'+sum+' / '+TRADE+'</div>'+(lost.length?'<p class="tr-warn">You lose these effects (last copy): '+lost.map(c=>esc(C.VI(c))).join(', ')+'</p>':'<p>You keep at least 1 copy of every card.</p>')+
+  '<div class="sheet-row"><button class="btn-sec" id="trBack">BACK</button><button class="btn-go" id="trGo"'+(sum===TRADE?'':' disabled')+'>MELT</button></div>',
+  {trBack:()=>tradePick(t,want),trGo:()=>trade(t,want,use)});
+ $('sheetBox').querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>{const c=+b.dataset.c,u=use[c]||0;tradeMelt(t,want,{...use,[c]:u<st.owned[c]&&sum<TRADE?u+1:0})}))}
+async function trade(t,want,use){const list=[];for(const c in use)for(let i=0;i<use[c];i++)list.push(+c);
+ if(craftBusy||list.length!==TRADE||C.tier(want)!==t||list.some(c=>C.tier(c)!==t||use[c]>(st.owned[c]||0)))return;craftBusy=true;
+ const isNew=!st.owned[want];for(const c of list){st.owned[c]--;if(!st.owned[c])delete st.owned[c]}st.owned[want]=(st.owned[want]||0)+1;save();closeSheet();
+ const face=c=>cardHTML(c).split('<div class="rfx">')[0];
+ const show=()=>{render();sheet('<span class="tag">'+(isNew?'NEW CARD!':'YOUR PICK!')+'</span>'+cardHTML(want)+'<p>'+TRADE+' Tier '+(t+1)+' cards melted into this one.</p><div class="sheet-row"><button class="btn-go" id="shOk">OK</button></div>',{shOk:closeSheet});return $('sheetBox').querySelector('.rcard')};
+ let shown=false;try{if(window.CraftFX)await CraftFX.craft({tier:t,front:face(want),cards:list.map(face),from:$(WAL[t]),stars:0,kind:isNew?'new':'pick',land:()=>{shown=true;return show()}})}catch(e){}
+ if(!shown)show();craftBusy=false;const ok=$('shOk');if(ok)ok.focus({preventScroll:true})}
 function cardSheet(c){const t=C.tier(c),n=st.owned[c]||0,back=COST[t]/2;
  sheet(cardHTML(c)+'<p>Owned: '+n+'.'+(n===1?' Uncrafting your only copy turns this card back into a plain card.':'')+'</p><div class="sheet-row"><button class="btn-sec" id="shOk">CLOSE</button><button class="'+(n===1?'btn-warn':'btn-go')+'" id="shUn">UNCRAFT +'+back+' ★</button></div>',
   {shOk:closeSheet,shUn:()=>uncraft(c,t,back)})}
@@ -280,7 +316,7 @@ function tab(which){const cr=which==='craft';$('viewCraft').hidden=!cr;$('viewCa
  try{history.replaceState(null,'',cr?'#craft':'#campaign')}catch(e){}}
 $('tabCampaign').addEventListener('click',()=>tab('campaign'));$('tabCraft').addEventListener('click',()=>tab('craft'));
 render();tab(location.hash==='#craft'?'craft':'campaign');applyResult();
-window.__CP={get st(){return st},render,craft,applyResult};   // test hook
+window.__CP={get st(){return st},render,craft,autoMelt,applyResult};   // test hook
 })();
 </script>
 <script src="./ui-scale.js?v=4"></script>
