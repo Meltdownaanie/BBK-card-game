@@ -123,7 +123,8 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
 .trade-btn:disabled{color:#a79bc4;cursor:not-allowed}.trade-btn:not(:disabled){box-shadow:0 0 0 3px var(--c-line),0 0 0 5px var(--tb)}
 .tr-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 7px;margin:4px 0 11px}.tr-grid .cc{font-size:15px;min-height:62px}.tr-grid .cc img{width:26px;height:26px;max-width:60%;object-fit:contain}.tr-grid .cc .n{font-size:10px;padding:3px 4px;right:-3px;top:-5px}
 .tr-grid .sel,.tr-grid .melt{outline:3px solid var(--c-gold);outline-offset:1px}.tr-grid .melt{outline-color:var(--c-coral)}
-.tr-info{min-height:104px}.tr-sum{font-size:20px;color:var(--c-coral);margin:0 0 7px}.tr-sum.ok{color:var(--c-teal)}.tr-warn{color:#ff9c86!important}.sheet-row button:disabled{opacity:.45;cursor:not-allowed}
+.tr-info{min-height:104px;margin-bottom:0!important}.tr-use{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin:9px 0 4px;font-size:10px;color:var(--c-mute);text-align:left}.tr-use div{display:flex;gap:3px}.tr-use i{flex:0 1 25px;min-width:0;height:33px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-style:normal;font-size:11px;line-height:1;border-radius:4px;background:var(--c-ink);color:var(--c-dark)}.tr-use i img{width:14px;height:14px}.tr-use button{min-height:44px;padding:0 9px;border:0;border-radius:8px;background:#3a2d63;color:var(--c-ink);font:400 10px/1 var(--pf);cursor:pointer}
+.sheet-box p.tr-note{margin:0;font-size:10px;line-height:1.5;color:var(--c-teal)}.tr-sum{font-size:20px;color:var(--c-coral);margin:0 0 7px}.tr-sum.ok{color:var(--c-teal)}.tr-warn{color:#ff9c86!important}.sheet-row button:disabled{opacity:.45;cursor:not-allowed}
 @media (orientation:landscape) and (max-height:519px) and (min-width:560px){.sheet-box:has(.tr-grid){max-width:760px;margin:0;padding:11px 14px}.tr-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.tr-info{min-height:62px}.sheet-box:has(.tr-grid) p{margin:0 0 6px}.sheet-row{margin-top:8px}}
 @keyframes cfxStar{from{opacity:0;transform:scale(3.2) rotate(-50deg)}}
 .rcard{position:relative;box-sizing:border-box;height:120px;justify-content:center;gap:8px}.rcard img{width:46px;height:46px}.rcard b{font-size:27px;line-height:1}.sheet-box .tag{display:table;margin:0 auto 9px}
@@ -161,7 +162,7 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
     <p class="hint">Crafting always works and gives a random effect card of that tier (all suits). Same card as your last craft of that tier: keep it or uncraft for all your stars back. Another duplicate: keep it or uncraft for half. With 7 cards of one tier (copies count) you can melt them and choose any card of that tier.</p>
     <div class="panel" id="craftTiers"></div>
     <div class="panel"><div class="coll-h"><b>COLLECTION</b><span id="collCount">0 / 30</span></div><div class="coll" id="coll"></div>
-      <p class="hint" style="margin:10px 0 0">Tap a card you own to read it or uncraft a copy (half the stars back).</p></div>
+      <p class="hint" style="margin:10px 0 0">Tap a card to read it. A card you own: uncraft a copy (half the stars back). A missing card: melt 7 cards to get it.</p></div>
   </section>
 
 </main>
@@ -244,7 +245,7 @@ function renderCraft(){
  let html='';for(let t=0;t<3;t++){html+='<div class="coll-row-h">TIER '+(t+1)+'</div>';
   for(const s of [0,1,2])for(const c of tierCards(t))if(C.S(c)===s){const n=st.owned[c]||0;html+='<button type="button" class="cc '+SUITN[s]+(n?' own':'')+'" data-c="'+c+'" aria-label="'+esc(C.VI(c))+(n?' owned x'+n:' not owned')+'">'+icon(SUITN[s],20)+C.N(c)+(n>1?'<span class="n">x'+n+'</span>':'')+'</button>'}}
  $('coll').innerHTML=html;$('collCount').textContent=ownedCount()+' / 30';
- $('coll').querySelectorAll('.cc.own').forEach(b=>b.addEventListener('click',()=>cardSheet(+b.dataset.c)))}
+ $('coll').querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>st.owned[+b.dataset.c]>0?cardSheet(+b.dataset.c):missingSheet(+b.dataset.c)))}
 function render(){wallet();renderCampaign();renderCraft()}
 /* ---- sheet ---- */
 function sheet(html,binds){$('sheetBox').innerHTML=html;$('sheet').hidden=false;for(const id in binds){const e=$(id);if(e)e.addEventListener('click',binds[id])}}
@@ -290,17 +291,24 @@ function autoMelt(t,want){const own=tierCards(t).filter(c=>st.owned[c]>0),use={}
  for(const c of own.sort((a,b)=>(a===want)-(b===want)||C.N(a)-C.N(b)))if(left&&st.owned[c]-(use[c]||0)>0){use[c]=(use[c]||0)+1;left--}
  return use}
 const trCell=(c,cls,badge,lab)=>'<button type="button" class="cc '+SUITN[C.S(c)]+' '+cls+'" data-c="'+c+'" aria-label="'+esc(C.VI(c))+lab+'">'+icon(SUITN[C.S(c)],26)+C.N(c)+(badge?'<span class="n">'+badge+'</span>':'')+'</button>';
-function tradePick(t,want){if(craftBusy||copies(t)<TRADE)return;const f=want!=null?C.FX[want]:null;
- sheet('<h3>CHOOSE A TIER '+(t+1)+' CARD</h3><div class="tr-grid">'+tierCards(t).map(c=>{const n=st.owned[c]||0;return trCell(c,'own'+(c===want?' sel':''),n?'x'+n:'NEW',n?', owned '+n:', new')}).join('')+'</div>'+
-  '<div class="rfx tr-info">'+(f?'<small>'+esc(C.VI(want))+' · '+esc(f[0])+'</small>'+esc(f[1]):'<small>TAP A CARD TO READ IT</small>You get exactly the card you choose.')+'</div><div class="sheet-row"><button class="btn-sec" id="shOk">CANCEL</button><button class="btn-go" id="trNext"'+(f?'':' disabled')+'>NEXT</button></div>',
-  {shOk:closeSheet,trNext:()=>tradeMelt(t,want,autoMelt(t,want))});
- $('sheetBox').querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>tradePick(t,+b.dataset.c)))}
-function tradeMelt(t,want,use){const own=tierCards(t).filter(c=>st.owned[c]>0),sum=Object.values(use).reduce((a,b)=>a+b,0),lost=own.filter(c=>c!==want&&use[c]===st.owned[c]);
- sheet('<h3>MELT '+TRADE+' CARDS</h3><p>You get '+esc(C.VI(want))+'. Tap a card to change how many copies you melt.</p><div class="tr-grid">'+own.map(c=>trCell(c,'own'+(use[c]?' melt':''),(use[c]||0)+'/'+st.owned[c],', melt '+(use[c]||0)+' of '+st.owned[c])).join('')+'</div>'+
-  '<div class="tr-sum'+(sum===TRADE?' ok':'')+'">'+sum+' / '+TRADE+'</div>'+(lost.length?'<p class="tr-warn">You lose these effects (last copy): '+lost.map(c=>esc(C.VI(c))).join(', ')+'</p>':'<p>You keep at least 1 copy of every card.</p>')+
-  '<div class="sheet-row"><button class="btn-sec" id="trBack">BACK</button><button class="btn-go" id="trGo"'+(sum===TRADE?'':' disabled')+'>MELT</button></div>',
-  {trBack:()=>tradePick(t,want),trGo:()=>trade(t,want,use)});
- $('sheetBox').querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>{const c=+b.dataset.c,u=use[c]||0;tradeMelt(t,want,{...use,[c]:u<st.owned[c]&&sum<TRADE?u+1:0})}))}
+/* one screen: tap the card you want, press MELT. The 7 cards are chosen for you (spare copies first); CHANGE is optional */
+function tradePick(t,want,mine){if(craftBusy||copies(t)<TRADE)return;const f=want!=null?C.FX[want]:null,use=mine||autoMelt(t,want),list=[];for(const c in use)for(let i=0;i<use[c];i++)list.push(+c);
+ const lost=Object.keys(use).map(Number).filter(c=>c!==want&&use[c]===st.owned[c]);
+ sheet('<h3>TAP THE CARD YOU WANT</h3><div class="tr-grid">'+tierCards(t).map(c=>{const n=st.owned[c]||0;return trCell(c,'own'+(c===want?' sel':''),n?'x'+n:'NEW',n?', owned '+n:', new')}).join('')+'</div>'+
+  '<div class="rfx tr-info">'+(f?'<small>'+esc(C.VI(want))+' · '+esc(f[0])+'</small>'+esc(f[1]):'<small>TIER '+(t+1)+'</small>Tap a card above to read it.')+'</div>'+
+  '<div class="tr-use"><span>YOU MELT</span><div>'+list.map(c=>'<i class="'+SUITN[C.S(c)]+'">'+icon(SUITN[C.S(c)],14)+C.N(c)+'</i>').join('')+'</div><button type="button" id="trChange">CHANGE</button></div>'+
+  '<p class="tr-note'+(lost.length?' tr-warn':'')+'">'+(lost.length?'Last copy, effect lost: '+lost.map(c=>esc(C.VI(c))).join(', '):'Only spare copies. You lose no effect.')+'</p>'+
+  '<div class="sheet-row"><button class="btn-sec" id="shOk">CANCEL</button><button class="btn-go" id="trGo"'+(f?'':' disabled')+'>'+(f?'MELT '+TRADE+' ▶ GET IT':'CHOOSE A CARD')+'</button></div>',
+  {shOk:closeSheet,trGo:()=>trade(t,want,use),trChange:()=>tradeMelt(t,want,use)});
+ $('sheetBox').querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>tradePick(t,+b.dataset.c,mine)))}
+function tradeMelt(t,want,use){const own=tierCards(t).filter(c=>st.owned[c]>0),sum=Object.values(use).reduce((a,b)=>a+b,0);
+ sheet('<h3>CHANGE THE '+TRADE+' CARDS</h3><p>Tap a card to melt more or fewer copies.</p><div class="tr-grid">'+own.map(c=>trCell(c,'own'+(use[c]?' melt':''),(use[c]||0)+'/'+st.owned[c],', melt '+(use[c]||0)+' of '+st.owned[c])).join('')+'</div>'+
+  '<div class="tr-sum'+(sum===TRADE?' ok':'')+'">'+sum+' / '+TRADE+'</div><div class="sheet-row"><button class="btn-sec" id="trAuto">AUTO</button><button class="btn-go" id="trDone"'+(sum===TRADE?'':' disabled')+'>DONE</button></div>',
+  {trAuto:()=>tradePick(t,want),trDone:()=>tradePick(t,want,use)});
+ $('sheetBox').querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>{const c=+b.dataset.c,u=use[c]||0,n={...use,[c]:u<st.owned[c]&&sum<TRADE?u+1:0};if(!n[c])delete n[c];tradeMelt(t,want,n)}))}
+/* a card you do not own yet: read it, and get it right here when you have 7 cards of its tier */
+function missingSheet(c){const t=C.tier(c),n=copies(t),ok=n>=TRADE;
+ sheet(cardHTML(c)+'<p>'+(ok?'You have '+n+' Tier '+(t+1)+' cards. Melt '+TRADE+' of them to get this one.':'Not owned yet. Craft it, or melt '+TRADE+' Tier '+(t+1)+' cards to choose it (you have '+n+').')+'</p><div class="sheet-row"><button class="btn-sec" id="shOk">CLOSE</button>'+(ok?'<button class="btn-go" id="shMelt">GET THIS CARD</button>':'')+'</div>',{shOk:closeSheet,...(ok?{shMelt:()=>tradePick(t,c)}:{})})}
 async function trade(t,want,use){const list=[];for(const c in use)for(let i=0;i<use[c];i++)list.push(+c);
  if(craftBusy||list.length!==TRADE||C.tier(want)!==t||list.some(c=>C.tier(c)!==t||use[c]>(st.owned[c]||0)))return;craftBusy=true;
  const isNew=!st.owned[want];for(const c of list){st.owned[c]--;if(!st.owned[c])delete st.owned[c]}st.owned[want]=(st.owned[want]||0)+1;save();closeSheet();
