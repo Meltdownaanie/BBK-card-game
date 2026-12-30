@@ -131,6 +131,8 @@ body{background:#1a0d33!important}body::before{animation:none!important;backgrou
 .ch-row span{display:grid;gap:6px}.ch-row span b{font-weight:400;font-size:12px;color:var(--c-ink)}.ch-row small{font-size:10px;line-height:1.35;color:var(--c-mute)}.ch-row small.warn{color:#ffa593}
 .step{display:grid;grid-template-columns:44px 26px 44px;align-items:center;text-align:center}.step b{font:400 18px/1 var(--pf);color:var(--c-ink)}.step button{height:44px;border:0;border-radius:9px;background:var(--c-gold);color:var(--c-dark);font:400 21px/1 var(--pf);cursor:pointer}.step button:disabled{background:#2a2148;color:#6d6390;cursor:not-allowed}
 .ch-bar{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:6;grid-column:1/-1}.ch-bar button{width:100%;min-height:56px;padding:6px 10px;border:0;border-radius:13px;background:var(--c-gold);color:var(--c-dark);font:400 17px/1.3 var(--pf);cursor:pointer;box-shadow:0 0 0 4px var(--c-line),0 6px 0 4px var(--c-line)}.ch-bar button:disabled{background:#3a2d63;color:#c6bae0;font-size:12px;cursor:not-allowed}
+.cc .fx-stars,.chc .fx-stars{position:absolute;left:2px;top:54%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--tc);font:400 7px/1 var(--pf),system-ui,'Segoe UI Symbol',sans-serif;font-style:normal;-webkit-text-stroke:1.5px #1a1332;paint-order:stroke fill;pointer-events:none}.cc .fx-stars u,.chc .fx-stars u{display:block;text-decoration:none}
+.tr-grid .cc .fx-stars{left:3px;font-size:11px;-webkit-text-stroke-width:2.5px}.tr-grid .cc img{margin-left:7px}.tr-grid .cc{padding-left:0}.chc{position:relative}.chc img{margin-left:5px}.chc .fx-stars{font-size:8px;-webkit-text-stroke-width:2px}.ch-row{grid-template-columns:38px minmax(0,1fr) auto}
 @keyframes cfxStar{from{opacity:0;transform:scale(3.2) rotate(-50deg)}}
 .rcard{position:relative;box-sizing:border-box;height:120px;justify-content:center;gap:8px}.rcard img{width:46px;height:46px}.rcard b{font-size:27px;line-height:1}.sheet-box .tag{display:table;margin:0 auto 9px}
 @keyframes cfxIn{from{opacity:0}}@keyframes cfxSpin{to{transform:rotate(360deg)}}@keyframes cfxFlash{0%{opacity:.85}}@keyframes cfxStamp{from{transform:translate(-50%,-100%) scale(2.4) rotate(9deg);opacity:0}}
@@ -250,7 +252,7 @@ function renderCraft(){
   return '<div class="craft-tier"><b>TIER '+(t+1)+'</b><button type="button" class="craft-btn t'+(t+1)+'" data-t="'+t+'" '+(st.stars[t]<COST[t]?'disabled':'')+'>CRAFT · '+COST[t]+' ★</button><small>'+own+' / '+tot+' cards · costs '+COST[t]+' '+COLN[t]+' stars (you have '+st.stars[t]+')</small>'+'</div>'}).join('');
  $('craftTiers').querySelectorAll('.craft-btn').forEach(b=>b.addEventListener('click',()=>craft(+b.dataset.t)));
  let html='';for(let t=0;t<3;t++){html+='<div class="coll-row-h">TIER '+(t+1)+'</div>';
-  for(const s of [0,1,2])for(const c of tierCards(t))if(C.S(c)===s){const n=st.owned[c]||0;html+='<button type="button" class="cc '+SUITN[s]+(n?' own':'')+'" data-c="'+c+'" aria-label="'+esc(C.VI(c))+(n?' owned x'+n:' not owned')+'">'+icon(SUITN[s],20)+C.N(c)+(n>1?'<span class="n">x'+n+'</span>':'')+'</button>'}}
+  for(const s of [0,1,2])for(const c of tierCards(t))if(C.S(c)===s){const n=st.owned[c]||0;html+='<button type="button" class="cc '+SUITN[s]+(n?' own':'')+'" data-c="'+c+'" aria-label="'+esc(C.VI(c))+(n?' owned x'+n:' not owned')+'">'+(n?tierStars(c):'')+icon(SUITN[s],20)+C.N(c)+(n>1?'<span class="n">x'+n+'</span>':'')+'</button>'}}
  $('coll').innerHTML=html;$('collCount').textContent=ownedCount()+' / 30';
  $('coll').querySelectorAll('.cc').forEach(b=>b.addEventListener('click',()=>st.owned[+b.dataset.c]>0?cardSheet(+b.dataset.c):missingSheet(+b.dataset.c)))}
 function render(){wallet();renderCampaign();renderCraft();renderChoose()}
@@ -258,6 +260,7 @@ function render(){wallet();renderCampaign();renderCraft();renderChoose()}
 function sheet(html,binds){$('sheetBox').innerHTML=html;$('sheet').hidden=false;for(const id in binds){const e=$(id);if(e)e.addEventListener('click',binds[id])}}
 function closeSheet(){$('sheet').hidden=true}
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
+const tierStars=c=>'<i class="fx-stars rt'+(C.tier(c)+1)+'" aria-hidden="true">'+'<u>★</u>'.repeat(C.tier(c)+1)+'</i>';
 function cardHTML(c){const s=SUITN[C.S(c)],f=C.FX[c];return '<div class="rcard '+s+' rt'+(C.tier(c)+1)+'"><i class="fx-stars" aria-hidden="true">'+'<u>★</u>'.repeat(C.tier(c)+1)+'</i>'+icon(s,38)+'<b>'+C.N(c)+'</b></div><div class="rfx"><small>'+esc(C.VI(c))+' · TIER '+(C.tier(c)+1)+' · '+esc(f[0])+'</small>'+esc(f[1])+'</div>'}
 /* ---- matches ---- */
 function parseKey(k){const [b,t,m]=k.split('-');return {b,t:+t-1,m:+m-1,B:BOSSES.find(x=>x.id===b)}}
@@ -297,7 +300,7 @@ function autoMelt(t,want){const own=tierCards(t).filter(c=>st.owned[c]>0),use={}
  while(left){const spare=own.filter(c=>st.owned[c]-(use[c]||0)>1).sort((a,b)=>st.owned[b]-(use[b]||0)-st.owned[a]+(use[a]||0));if(!spare.length)break;use[spare[0]]=(use[spare[0]]||0)+1;left--}
  for(const c of own.sort((a,b)=>(a===want)-(b===want)||C.N(a)-C.N(b)))if(left&&st.owned[c]-(use[c]||0)>0){use[c]=(use[c]||0)+1;left--}
  return use}
-const trCell=(c,cls,badge,lab)=>'<button type="button" class="cc '+SUITN[C.S(c)]+' '+cls+'" data-c="'+c+'" aria-label="'+esc(C.VI(c))+lab+'">'+icon(SUITN[C.S(c)],26)+C.N(c)+(badge?'<span class="n">'+badge+'</span>':'')+'</button>';
+const trCell=(c,cls,badge,lab)=>'<button type="button" class="cc '+SUITN[C.S(c)]+' '+cls+'" data-c="'+c+'" aria-label="'+esc(C.VI(c))+lab+'">'+tierStars(c)+icon(SUITN[C.S(c)],26)+C.N(c)+(badge?'<span class="n">'+badge+'</span>':'')+'</button>';
 /* the CHOOSE A CARD part: 1. pick the card to craft, 2. pick which of your cards to melt and how many copies of each */
 const CH={on:false,t:0,want:null,use:{}};
 const chSum=()=>Object.values(CH.use).reduce((a,b)=>a+b,0);
@@ -310,7 +313,7 @@ function renderChoose(){if(!CH.on)return;const t=CH.t;for(const c in CH.use){CH.
   '<div class="rfx tr-info">'+(f?'<small>'+esc(C.VI(w))+' · '+esc(f[0])+'</small>'+esc(f[1]):'<small>TIER '+(t+1)+'</small>Tap a card to choose it and read its effect.')+'</div>';
  $('chMelt').innerHTML='<h3 class="ch-t"><i>2</i>CARDS TO MELT<span class="'+(full?'ok':'')+'">'+sum+' / '+TRADE+'</span></h3>'+
   (own.length?'<div class="ch-tools"><small>Choose cards you own and how many copies.</small><button type="button" id="chAuto" data-f="auto"'+(have<TRADE?' disabled':'')+'>AUTO</button><button type="button" id="chClear" data-f="clear"'+(sum?'':' disabled')+'>CLEAR</button></div><div class="ch-list">'+own.map(c=>{const n=st.owned[c],u=CH.use[c]||0,last=u===n&&c!==w;
-   return '<div class="ch-row'+(u?' on':'')+'" data-c="'+c+'"><i class="chc '+SUITN[C.S(c)]+'">'+icon(SUITN[C.S(c)],17)+C.N(c)+'</i><span><b>'+esc(C.VI(c))+'</b><small'+(last?' class="warn"':'')+'>'+(last?'Last copy: effect lost':'Owned x'+n+(n>1?' · '+(n-1)+' duplicate'+(n>2?'s':''):' · no duplicate'))+'</small></span><div class="step"><button type="button" data-d="-1" data-f="m'+c+'" aria-label="Fewer '+esc(C.VI(c))+'"'+(u?'':' disabled')+'>−</button><b aria-live="polite">'+u+'</b><button type="button" data-d="1" data-f="p'+c+'" aria-label="More '+esc(C.VI(c))+'"'+(u<n&&!full?'':' disabled')+'>+</button></div></div>'}).join('')+'</div>'
+   return '<div class="ch-row'+(u?' on':'')+'" data-c="'+c+'"><i class="chc '+SUITN[C.S(c)]+'">'+tierStars(c)+icon(SUITN[C.S(c)],17)+C.N(c)+'</i><span><b>'+esc(C.VI(c))+'</b><small'+(last?' class="warn"':'')+'>'+(last?'Last copy: effect lost':'Owned x'+n+(n>1?' · '+(n-1)+' duplicate'+(n>2?'s':''):' · no duplicate'))+'</small></span><div class="step"><button type="button" data-d="-1" data-f="m'+c+'" aria-label="Fewer '+esc(C.VI(c))+'"'+(u?'':' disabled')+'>−</button><b aria-live="polite">'+u+'</b><button type="button" data-d="1" data-f="p'+c+'" aria-label="More '+esc(C.VI(c))+'"'+(u<n&&!full?'':' disabled')+'>+</button></div></div>'}).join('')+'</div>'
    :'<p class="hint" style="margin:6px 0">You own no Tier '+(t+1)+' cards yet. Craft random cards first.</p>');
  const ready=w!=null&&full;
  $('chBar').innerHTML='<button type="button" id="chGo" data-f="go"'+(ready?'':' disabled')+'>'+(ready?'CRAFT '+esc(C.VI(w)).toUpperCase():have<TRADE?'YOU NEED '+TRADE+' TIER '+(t+1)+' CARDS · YOU HAVE '+have:w==null?'CHOOSE THE CARD TO CRAFT':'CHOOSE '+(TRADE-sum)+' MORE CARD'+(TRADE-sum>1?'S':'')+' TO MELT')+'</button>';
